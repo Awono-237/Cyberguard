@@ -1,0 +1,9 @@
+{
+  "dataset": "cicids",
+  "available": false,
+  "data_dir": "data\\raw\\cicids2017",
+  "abs_dir": "C:\\Users\\Hp\\Desktop\\CyberGuard\\data\\raw\\cicids2017",
+  "file_count": 0,
+  "files": [],
+  "message": "Aucun fichier CSV trouvé dans 'data\\raw\\cicids2017'."
+}

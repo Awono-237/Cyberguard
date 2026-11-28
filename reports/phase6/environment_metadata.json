@@ -1,0 +1,42 @@
+{
+  "versions": {
+    "python": "3.12.4",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "imbalanced-learn": "0.14.2",
+    "streamlit": "1.67.0"
+  },
+  "default_cfg": {
+    "seed": 42,
+    "window": 10,
+    "split": [
+      0.7,
+      0.1,
+      0.2
+    ],
+    "batch_size": 256,
+    "lr": 0.001,
+    "patience": 5,
+    "max_epochs": 60,
+    "dropout_cnn": [
+      0.25,
+      0.5
+    ],
+    "dropout_lstm": 0.3,
+    "alpha_prio_weight": 0.85,
+    "prio_margin": 0.15,
+    "susp_threshold": 0.6,
+    "r0_quantile": 0.1,
+    "smote_floor_cicids": 20000,
+    "smote_floor_unsw": 8000,
+    "smote_floor_rare": 1000,
+    "benign_cap_cicids": 750000,
+    "benign_cap_unsw": 900000,
+    "n_features_cicids": 32,
+    "n_features_unsw": 30
+  }
+}

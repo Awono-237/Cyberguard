@@ -1,0 +1,9 @@
+{
+  "dataset": "unsw",
+  "available": false,
+  "data_dir": "data\\raw\\unsw_nb15",
+  "abs_dir": "C:\\Users\\Hp\\Desktop\\CyberGuard\\data\\raw\\unsw_nb15",
+  "file_count": 0,
+  "files": [],
+  "message": "Aucun fichier CSV trouvé dans 'data\\raw\\unsw_nb15'."
+}

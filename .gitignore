@@ -1,0 +1,32 @@
+# Environnements virtuels & caches Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example
+
+# Datasets volumineux et données générées
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/*.db
+
+# Sorties du laboratoire de simulation
+lab/output/*
+!lab/output/.gitkeep
+
+# Modèles entraînés & sorties expérimentales
+models/*
+!models/.gitkeep
+resultats_ids*/
+
+# Logs & Docker
+*.log
+pgdata/

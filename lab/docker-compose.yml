@@ -1,0 +1,60 @@
+services:
+  lab_web_target:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cyberguard_lab_web_target
+    command: ["python", "/app/lab/targets/web_target.py", "--host", "0.0.0.0", "--port", "8080", "--log-file", "/lab_logs/sim_http_access.jsonl"]
+    networks:
+      - cyberguard_lab_net
+    volumes:
+      - ./output:/lab_logs
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 0.50
+    restart: "no"
+
+  lab_net_target:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cyberguard_lab_net_target
+    command: ["python", "/app/lab/targets/net_target.py", "--host", "0.0.0.0", "--ports", "2221,2222,8081,8082,8083,8084,8085,8086"]
+    networks:
+      - cyberguard_lab_net
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 0.50
+    restart: "no"
+
+  lab_simulator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cyberguard_lab_simulator
+    depends_on:
+      - lab_web_target
+      - lab_net_target
+    command: ["python", "/app/lab/scenarios.py", "--web-url", "http://lab_web_target:8080", "--net-host", "lab_net_target", "--net-ports", "2221,2222,8081,8082,8083,8084,8085,8086", "--output-dir", "/lab_logs"]
+    networks:
+      - cyberguard_lab_net
+    volumes:
+      - ./output:/lab_logs
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 0.50
+    restart: "no"
+
+networks:
+  cyberguard_lab_net:
+    driver: bridge
+    internal: true
