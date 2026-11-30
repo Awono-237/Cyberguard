@@ -145,7 +145,23 @@ def test_network_transmission_to_cnn_lstm_pipeline() -> None:
         pytest.skip("Artefacts models/cicids absents.")
 
     bundle = load_pipeline(model_dir)
-    df_sim = generate_synthetic_dataset("cicids", n_total=350, seed=123)
+    real_ddos_pq = os.path.join("data", "raw", "cicids2017", "DDoS-Friday-no-metadata.parquet")
+    if not bundle.artifacts.is_synthetic and os.path.exists(real_ddos_pq):
+        import pandas as pd
+
+        df_sim = pd.read_parquet(real_ddos_pq).tail(150).drop(columns=["Label"], errors="ignore").reset_index(drop=True)
+    elif not bundle.artifacts.is_synthetic:
+        from cyberguard.pipeline import train_and_evaluate
+
+        with tempfile.TemporaryDirectory() as m_tmp:
+            res_tr = train_and_evaluate(
+                dataset="cicids", demo=True, n_demo=1800, epochs=2, models_dir=m_tmp, fast_mode=True
+            )
+            bundle = res_tr["bundle"]
+            df_sim = generate_synthetic_dataset("cicids", n_total=350, seed=123)
+    else:
+        df_sim = generate_synthetic_dataset("cicids", n_total=350, seed=123)
+
     with tempfile.TemporaryDirectory() as tmp:
         mgr = AlertManager(storage=AlertStorage(os.path.join(tmp, "alerts.db")))
         monitor = NetworkMonitor(bundle=bundle, alert_manager=mgr)

@@ -6,6 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from cyberguard.alerts import AlertManager
+from cyberguard.dashboard.resources import get_ui_snapshot
 from cyberguard.mitre import MITRE_CATALOG
 
 
@@ -15,7 +16,7 @@ def render_mitre_view(alert_manager: AlertManager) -> None:
         "Attribution stricte : aucune technique n'est associée sans justification technique suffisante."
     )
 
-    alerts = alert_manager.list_alerts(limit=500)
+    alerts = get_ui_snapshot(alert_manager)["alerts"]
     mapped_df = pd.DataFrame()
     unmapped_df = pd.DataFrame()
 

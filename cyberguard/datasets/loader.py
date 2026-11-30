@@ -21,20 +21,32 @@ _UNSW_SYNTH_COUNTS = [2218761, 44525, 24246, 18871, 16353, 13987, 2677, 2329, 15
 
 
 def load_cicids(path: str) -> pd.DataFrame:
-    """Charge et normalise les CSV CICIDS2017 en excluant les colonnes fuyantes."""
-    files = sorted(glob.glob(os.path.join(path, "*.csv")))
-    if not files:
-        raise FileNotFoundError(f"Aucun fichier CSV trouvé dans {path}")
-
-    df = pd.concat(
-        [pd.read_csv(f, encoding="latin1", low_memory=False) for f in files],
-        ignore_index=True,
-    )
+    """Charge et normalise les CSV ou Parquet CICIDS2017 en excluant les colonnes fuyantes."""
+    csv_files = sorted(glob.glob(os.path.join(path, "*.csv")))
+    parquet_files = sorted(glob.glob(os.path.join(path, "*.parquet")))
+    if csv_files:
+        df = pd.concat(
+            [pd.read_csv(f, encoding="latin1", low_memory=False) for f in csv_files],
+            ignore_index=True,
+        )
+    elif parquet_files:
+        df = pd.concat([pd.read_parquet(f) for f in parquet_files], ignore_index=True)
+    else:
+        raise FileNotFoundError(f"Aucun fichier CSV ou Parquet trouvé dans {path}")
     df.columns = [c.strip() for c in df.columns]
 
     dup_cols = [c for c in df.columns if c.endswith(".1")]
     if dup_cols:
         df = df.drop(columns=dup_cols)
+
+    # Alias pour schémas CICIDS2017 Parquet (no-metadata)
+    col_aliases = {
+        "Packet Length Min": "Min Packet Length",
+        "Init Fwd Win Bytes": "Init_Win_bytes_forward",
+    }
+    rename_map = {src: dst for src, dst in col_aliases.items() if src in df.columns and dst not in df.columns}
+    if rename_map:
+        df = df.rename(columns=rename_map)
 
     src_col = next((c for c in ("Source IP", "Src IP", "srcip") if c in df.columns), None)
     if src_col:
@@ -47,7 +59,11 @@ def load_cicids(path: str) -> pd.DataFrame:
     if "Label" in df.columns:
         df = df.rename(columns={"Label": "label"})
     df["label"] = (
-        df["label"].astype(str).str.replace("\ufffd", "-", regex=False).str.strip()
+        df["label"]
+        .astype(str)
+        .str.replace("\ufffd", "-", regex=False)
+        .str.strip()
+        .replace({"Benign": "BENIGN"})
     )
     df = df[df["label"].isin(CICIDS_CLASSES)].copy()
     return df.reset_index(drop=True)
@@ -68,6 +84,8 @@ def load_unsw(path: str) -> pd.DataFrame:
     df.columns = [c.strip() for c in df.columns]
 
     lab = "attack_cat" if "attack_cat" in df.columns else df.columns[-2]
+    if lab != "label" and "label" in df.columns:
+        df = df.drop(columns=["label"])
     df = df.rename(columns={lab: "label"})
     df["label"] = (
         df["label"]
@@ -80,7 +98,7 @@ def load_unsw(path: str) -> pd.DataFrame:
     if "srcip" in df.columns:
         df = df.rename(columns={"srcip": "src_id"})
 
-    drop_cols = [c for c in UNSW_DROP_COLS if c in df.columns]
+    drop_cols = [c for c in UNSW_DROP_COLS if c in df.columns and c != "label"]
     if drop_cols:
         df = df.drop(columns=drop_cols)
 

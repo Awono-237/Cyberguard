@@ -84,10 +84,12 @@ def collect_environment_metadata() -> dict[str, Any]:
 
 
 def audit_dataset_directory(dataset: str, data_dir: str) -> dict[str, Any]:
-    """Audite les fichiers CSV d'un dataset réel sans jamais modifier les originaux."""
+    """Audite les fichiers CSV ou Parquet d'un dataset réel sans jamais modifier les originaux."""
     abs_dir = os.path.abspath(data_dir)
     csv_files = sorted(glob.glob(os.path.join(data_dir, "*.csv"))) if os.path.isdir(data_dir) else []
-    if not csv_files:
+    parquet_files = sorted(glob.glob(os.path.join(data_dir, "*.parquet"))) if os.path.isdir(data_dir) else []
+    data_files = csv_files if csv_files else parquet_files
+    if not data_files:
         return {
             "dataset": dataset,
             "available": False,
@@ -95,7 +97,7 @@ def audit_dataset_directory(dataset: str, data_dir: str) -> dict[str, Any]:
             "abs_dir": abs_dir,
             "file_count": 0,
             "files": [],
-            "message": f"Aucun fichier CSV trouvé dans '{data_dir}'.",
+            "message": f"Aucun fichier CSV ou Parquet trouvé dans '{data_dir}'.",
         }
 
     expected_classes = set(CICIDS_CLASSES if dataset == "cicids" else UNSW_CLASSES)
@@ -105,9 +107,12 @@ def audit_dataset_directory(dataset: str, data_dir: str) -> dict[str, Any]:
     total_missing_or_inf = 0
     label_counts_total: dict[str, int] = {}
 
-    for fp in csv_files:
-        encoding = "latin1" if dataset == "cicids" else "utf-8"
-        df = pd.read_csv(fp, encoding=encoding, low_memory=False)
+    for fp in data_files:
+        if fp.endswith(".parquet"):
+            df = pd.read_parquet(fp)
+        else:
+            encoding = "latin1" if dataset == "cicids" else "utf-8"
+            df = pd.read_csv(fp, encoding=encoding, low_memory=False)
         cols = [c.strip() for c in df.columns]
         df.columns = cols
 
@@ -129,6 +134,8 @@ def audit_dataset_directory(dataset: str, data_dir: str) -> dict[str, Any]:
             .str.replace("\ufffd", "-", regex=False)
             .str.strip()
         )
+        if dataset == "cicids":
+            labels_norm = labels_norm.replace({"Benign": "BENIGN"})
         if dataset == "unsw":
             labels_norm = labels_norm.replace({"Backdoor": "Backdoors", "": "Normal"})
         vc = labels_norm.value_counts().to_dict()
@@ -155,7 +162,7 @@ def audit_dataset_directory(dataset: str, data_dir: str) -> dict[str, Any]:
         "available": True,
         "data_dir": data_dir,
         "abs_dir": abs_dir,
-        "file_count": len(csv_files),
+        "file_count": len(data_files),
         "total_rows_raw": total_rows,
         "total_missing_or_inf_events": total_missing_or_inf,
         "label_distribution_raw": dict(sorted(label_counts_total.items(), key=lambda kv: -kv[1])),

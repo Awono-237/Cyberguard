@@ -10,6 +10,7 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.preprocessing import LabelEncoder, MinMaxScaler
 
 from cyberguard.ai import HybridDeepClassifier, set_global_seed
@@ -34,6 +35,7 @@ from cyberguard.evaluation import (
     compute_per_class_report,
     decompose_far_reduction,
 )
+from cyberguard.evaluation.metrics import compute_global_metrics, compute_roc_macro
 from cyberguard.rules import AdaptiveFusion, ExpertRuleEngine
 
 
@@ -179,9 +181,9 @@ def train_and_evaluate(
     feature_columns = list(X_encoded_df.columns)
     X_raw = X_encoded_df.to_numpy(dtype=np.float64)
 
-    # 3. Normalisation MinMax apprise sur le train uniquement
+    # 3. Normalisation MinMax apprise sur le train uniquement (float32 pour limiter la RAM sur grands datasets)
     scaler = MinMaxScaler().fit(X_raw[i_tr])
-    X_scaled_all = scaler.transform(X_raw)
+    X_scaled_all = scaler.transform(X_raw).astype(np.float32)
 
     # 4. Sélection de caractéristiques sur le train uniquement
     n_keep_target = DEFAULT_CFG["n_features_cicids"] if dataset == "cicids" else DEFAULT_CFG["n_features_unsw"]
@@ -275,6 +277,46 @@ def train_and_evaluate(
         y_te, P_dl_te, P_rules_te, cov_te, w_te, rid_te, fusion, benign_idx, virt=virt_te
     )
 
+    # Baseline ML rapide (Random Forest sur le dernier flux des fenêtres d'entraînement)
+    rf_metrics: dict[str, Any] | None = None
+    rf_probs: np.ndarray | None = None
+    try:
+        n_rf_max = min(len(W_tr_bal), 80000)
+        rf_idx = np.random.RandomState(seed).choice(len(W_tr_bal), n_rf_max, replace=False)
+        rf_clf = RandomForestClassifier(
+            n_estimators=80, max_depth=18, n_jobs=-1, random_state=seed
+        ).fit(W_tr_bal[rf_idx, -1, :], y_tr_bal[rf_idx])
+        P_rf_raw = rf_clf.predict_proba(W_te[:, -1, :])
+        rf_probs = np.zeros((len(W_te), len(classes)), dtype=np.float64)
+        rf_probs[:, rf_clf.classes_] = P_rf_raw
+        rf_metrics = compute_global_metrics(y_te, rf_probs.argmax(axis=1), benign_idx)
+        _, _, rf_auc = compute_roc_macro(y_te, rf_probs, len(classes))
+        rf_metrics["AUC_macro"] = rf_auc
+    except Exception:
+        rf_metrics = None
+        rf_probs = None
+
+    # Courbes ROC macro pour affichage Matplotlib sur le dashboard
+    P_fixed_te = 0.5 * P_dl_te + 0.5 * P_rules_te
+    roc_sources: dict[str, np.ndarray] = {
+        "Hybride (CNN-LSTM + Règles)": S_hyb,
+        "CNN-LSTM seul": P_dl_te,
+        "Fusion fixe (alpha=0.5)": P_fixed_te,
+        "Règles expertes seules": P_rules_te,
+    }
+    if rf_probs is not None:
+        roc_sources["Random Forest"] = rf_probs
+
+    roc_payload: dict[str, dict[str, Any]] = {}
+    for label_roc, probs_roc in roc_sources.items():
+        grid_r, tpr_r, auc_r = compute_roc_macro(y_te, probs_roc, len(classes))
+        step = max(1, len(grid_r) // 100)
+        roc_payload[label_roc] = {
+            "fpr": [round(float(x), 4) for x in grid_r[::step]] + ([1.0] if grid_r[-1] != grid_r[::step][-1] else []),
+            "tpr": [round(float(x), 4) for x in tpr_r[::step]] + ([1.0] if grid_r[-1] != grid_r[::step][-1] else []),
+            "auc": round(float(auc_r), 4),
+        }
+
     # 11. Sauvegarde de tous les artefacts dans models/<dataset>/
     save_dir = os.path.join(models_dir, dataset)
     bundle = PipelineBundle(
@@ -287,6 +329,14 @@ def train_and_evaluate(
     fs_table.to_csv(os.path.join(save_dir, "feature_selection.csv"), index=False)
     comparison_df.to_csv(os.path.join(save_dir, "evaluation_comparison.csv"))
     per_class_df.to_csv(os.path.join(save_dir, "evaluation_per_class.csv"))
+    pd.DataFrame(conf_mat, index=list(le.classes_), columns=list(le.classes_)).to_csv(
+        os.path.join(save_dir, "evaluation_confusion_matrix_hybrid.csv")
+    )
+    with open(os.path.join(save_dir, "evaluation_roc_curves.json"), "w", encoding="utf-8") as f:
+        json.dump(roc_payload, f, indent=2, ensure_ascii=False)
+
+    raw_counts_vc = cleaned_df["label"].value_counts().to_dict()
+    raw_class_counts = {str(k): int(v) for k, v in sorted(raw_counts_vc.items(), key=lambda kv: -kv[1])}
 
     report_summary = {
         "dataset": dataset,
@@ -295,6 +345,7 @@ def train_and_evaluate(
         "seed": seed,
         "window": window,
         "clean_stats": clean_stats,
+        "raw_class_counts": raw_class_counts,
         "split_rows": {"train": int(len(i_tr)), "val": int(len(i_va)), "test": int(len(i_te))},
         "windows": {"train_raw": int(len(W_tr_raw)), "train_bal": int(len(W_tr_bal)), "val": int(len(W_va)), "test": int(len(W_te))},
         "pure_tr_ratio": float(pure_tr.mean()),
@@ -307,6 +358,7 @@ def train_and_evaluate(
         "latency_ms_per_window": {"cnn_lstm": round(dl_ms, 4), "rules": round(rules_ms, 4)},
         "far_decomposition_pct": far_decomp,
         "comparison": comparison_df.round(4).to_dict(orient="index"),
+        "rf_baseline": {k: round(float(v), 4) for k, v in rf_metrics.items()} if rf_metrics else None,
         "artifacts_dir": os.path.abspath(save_dir),
         "duration_s": round(time.time() - t_start, 2),
     }

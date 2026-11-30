@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 import json
+import os
 import re
 from typing import Any
 
@@ -13,6 +14,7 @@ from cyberguard.mitre import MitreMapping, map_detection_to_mitre
 from .models import SEVERITY_ORDER, AlertRecord, classify_severity, utc_now_iso
 from .notifiers import EmailNotifier, NotificationResult, SmsNotifier
 from .storage import AlertStorage
+from .supabase_storage import SupabaseStorage
 
 EMAIL_RE = re.compile(r"^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$")
 MAX_EMAIL_RECIPIENTS = 20
@@ -34,7 +36,7 @@ class AlertManager:
 
     def __init__(
         self,
-        storage: AlertStorage | None = None,
+        storage: AlertStorage | SupabaseStorage | None = None,
         email_notifier: EmailNotifier | None = None,
         sms_notifier: SmsNotifier | None = None,
         dedup_window_seconds: int | None = None,
@@ -44,7 +46,29 @@ class AlertManager:
         sms_max_per_session: int | None = None,
     ) -> None:
         settings = CyberGuardSettings.from_env()
-        self.storage = storage or AlertStorage(settings.alerts_db_path)
+        self.storage_backend = "sqlite"
+        self.storage_status = "SQLite local"
+        if storage is not None:
+            self.storage = storage
+            self.storage_backend = "supabase" if isinstance(storage, SupabaseStorage) else "sqlite"
+            self.storage_status = "Connecté" if self.storage_backend == "supabase" else "SQLite local"
+        else:
+            default_db = os.path.normpath("data/cyberguard_alerts.db")
+            is_custom_test_db = os.path.normpath(settings.alerts_db_path) != default_db
+            force_sb = os.getenv("CYBERGUARD_USE_SUPABASE", "").strip().lower() == "true"
+            if settings.supabase.is_configured and (force_sb or not is_custom_test_db):
+                sb = SupabaseStorage(settings.supabase.url, settings.supabase.key)
+                ok_sb, msg_sb = sb.check_connection()
+                if ok_sb:
+                    self.storage = sb
+                    self.storage_backend = "supabase"
+                    self.storage_status = "Supabase connecté"
+                else:
+                    self.storage = AlertStorage(settings.alerts_db_path)
+                    self.storage_backend = "sqlite_fallback"
+                    self.storage_status = f"SQLite (repli — {msg_sb})"
+            else:
+                self.storage = AlertStorage(settings.alerts_db_path)
         self.email_notifier = email_notifier or EmailNotifier(settings.smtp)
         self.sms_notifier = sms_notifier or SmsNotifier(settings.sms)
         if dedup_window_seconds is None:

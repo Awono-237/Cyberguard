@@ -15,11 +15,16 @@ from cyberguard.alerts import (
 )
 from cyberguard.alerts.models import utc_now_iso
 from cyberguard.dashboard.components import render_email_recipients_card
-from cyberguard.dashboard.resources import get_pipeline_bundle, list_available_models
+from cyberguard.dashboard.resources import (
+    get_cached_docker_status,
+    get_pipeline_bundle,
+    get_ui_snapshot,
+    invalidate_ui_cache,
+    list_available_models,
+)
 from lab.manage_lab import (
     cleanup_lab_outputs,
     docker_lab_action,
-    is_docker_available,
     run_isolated_simulation,
 )
 
@@ -27,7 +32,7 @@ from lab.manage_lab import (
 def render_settings_view(alert_manager: AlertManager) -> None:
     st.header("Paramètres, Notifications & Laboratoire isolé")
     settings = CyberGuardSettings.from_env()
-    docker_ok, _docker_msg = is_docker_available()
+    docker_ok, _docker_msg = get_cached_docker_status()
     models_avail = list_available_models()
 
     tab_notif, tab_lab, tab_sys = st.tabs([
@@ -39,7 +44,7 @@ def render_settings_view(alert_manager: AlertManager) -> None:
     with tab_notif:
         render_email_recipients_card(alert_manager, key_prefix="settings_recips", include_test_button=False)
 
-        active_recips = alert_manager.get_email_recipients()
+        active_recips = get_ui_snapshot(alert_manager)["recipients"]
         email_ready = bool(settings.smtp.host and settings.smtp.sender and active_recips)
 
         with st.container(border=True):
@@ -153,6 +158,7 @@ def render_settings_view(alert_manager: AlertManager) -> None:
                                 scenarios=selected,
                                 notify=sim_notify,
                             )
+                        invalidate_ui_cache()
                         st.success("Simulation terminée.")
                         r1, r2, r3 = st.columns(3)
                         if sim_res.get("network_analysis"):
@@ -176,10 +182,17 @@ def render_settings_view(alert_manager: AlertManager) -> None:
 
     with tab_sys:
         st.subheader("État général du service")
+        db_state = getattr(alert_manager, "storage_status", "Opérationnel")
+        if "repli" in db_state.lower() or "absentes" in db_state.lower():
+            db_label = "Base locale active (tables distantes en attente de création)"
+        elif getattr(alert_manager, "storage_backend", "") == "supabase":
+            db_label = "Base distante connectée"
+        else:
+            db_label = "Opérationnel"
         comp_rows = [
             ("Moteur d'analyse IA", "Opérationnel" if HAS_TF else "Mode standard"),
             ("Modèles de détection", "Prêts" if models_avail else "Absents"),
-            ("Historique des alertes", "Opérationnel"),
+            ("Stockage des alertes", db_label),
             ("Notifications e-mail", "Actives" if email_ready else "Incomplètes"),
             ("Laboratoire de simulation", "Disponible (isolé)" if docker_ok else "Mode local isolé"),
         ]

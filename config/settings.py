@@ -86,6 +86,26 @@ class SmsConfig:
 
 
 @dataclass(frozen=True)
+class SupabaseConfig:
+    """Paramètres de connexion Supabase REST (PostgREST) lus depuis l'environnement."""
+
+    url: str
+    key: str
+
+    @property
+    def is_configured(self) -> bool:
+        return bool(self.url and self.key)
+
+    @classmethod
+    def from_env(cls) -> "SupabaseConfig":
+        load_dotenv(override=False)
+        return cls(
+            url=os.getenv("SUPABASE_URL", "").strip().rstrip("/"),
+            key=os.getenv("SUPABASE_KEY", "").strip(),
+        )
+
+
+@dataclass(frozen=True)
 class CyberGuardSettings:
     """Configuration globale de la plateforme."""
 
@@ -97,6 +117,7 @@ class CyberGuardSettings:
     sms_max_per_session: int
     smtp: SmtpConfig
     sms: SmsConfig
+    supabase: SupabaseConfig = SupabaseConfig("", "")
 
     @classmethod
     def from_env(cls) -> "CyberGuardSettings":
@@ -110,6 +131,7 @@ class CyberGuardSettings:
             sms_max_per_session=int(os.getenv("SMS_MAX_PER_SESSION", "1")),
             smtp=SmtpConfig.from_env(),
             sms=SmsConfig.from_env(),
+            supabase=SupabaseConfig.from_env(),
         )
 
 

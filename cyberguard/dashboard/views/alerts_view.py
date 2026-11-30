@@ -7,13 +7,15 @@ import streamlit as st
 
 from cyberguard.alerts import SEVERITY_ORDER, VALID_ORIGINS, AlertManager
 from cyberguard.dashboard.components import format_severity_badge, render_email_recipients_card
+from cyberguard.dashboard.resources import get_cached_notifications, get_ui_snapshot, invalidate_ui_cache
 
 
 def render_alerts_view(alert_manager: AlertManager) -> None:
     st.header("Gestion des alertes et notifications")
 
-    alerts = alert_manager.list_alerts(limit=500)
-    notifications = alert_manager.list_notifications(limit=500)
+    snap = get_ui_snapshot(alert_manager)
+    alerts = snap["alerts"]
+    notifications = get_cached_notifications(alert_manager, limit=500)
 
     filtered = pd.DataFrame()
     if alerts:
@@ -107,6 +109,7 @@ def render_alerts_view(alert_manager: AlertManager) -> None:
                     new_status = st.selectbox("Statut de traitement", options=status_options, index=cur_idx)
                     if st.button("Mettre à jour le statut", type="primary", use_container_width=True):
                         if alert_manager.update_alert_status(sel_id, new_status):
+                            invalidate_ui_cache()
                             st.success(f"Statut de l'alerte {sel_id} mis à jour : {new_status}")
                             st.rerun()
 

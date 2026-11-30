@@ -2,20 +2,29 @@
 
 from __future__ import annotations
 
+import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
 
 from cyberguard.alerts import AlertManager
+from cyberguard.dashboard.charts import (
+    plot_attack_categories_barh,
+    plot_incidents_timeline,
+    plot_origin_bar,
+    plot_severity_bar,
+)
 from cyberguard.dashboard.components import format_severity_badge
+from cyberguard.dashboard.resources import get_ui_snapshot
 
 
 def render_overview(alert_manager: AlertManager) -> None:
     st.header("Tableau de bord — Supervision CyberGuard")
-    st.caption("Vue consolidée des flux analysés, détections actives et notifications enregistrées dans SQLite.")
+    st.caption("Vue consolidée des flux analysés, détections actives et notifications enregistrées.")
 
-    stats = alert_manager.get_stats()
-    alerts = alert_manager.list_alerts(limit=500)
-    runs = alert_manager.list_analysis_runs(limit=100)
+    snap = get_ui_snapshot(alert_manager)
+    stats = snap["stats"]
+    alerts = snap["alerts"]
+    runs = snap["runs"]
 
     by_sev = stats.get("by_severity", {})
     by_orig = stats.get("by_origin", {})
@@ -59,46 +68,38 @@ def render_overview(alert_manager: AlertManager) -> None:
         col_left, col_right = st.columns(2)
         with col_left:
             with st.container(border=True):
-                st.subheader("Alertes par niveau de gravité")
                 if by_sev:
-                    sev_order = ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"]
-                    sev_df = pd.DataFrame({
-                        "Gravité": [s for s in sev_order if s in by_sev],
-                        "Nombre": [by_sev[s] for s in sev_order if s in by_sev],
-                    }).set_index("Gravité")
-                    st.bar_chart(sev_df)
+                    fig = plot_severity_bar(by_sev)
+                    st.pyplot(fig, use_container_width=True)
+                    plt.close(fig)
                 else:
+                    st.subheader("Alertes par niveau de gravité")
                     st.caption("Aucune alerte.")
 
         with col_right:
             with st.container(border=True):
-                st.subheader("Répartition des détections par origine")
                 if by_orig:
-                    orig_df = pd.DataFrame({
-                        "Origine": list(by_orig.keys()),
-                        "Nombre": list(by_orig.values()),
-                    }).set_index("Origine")
-                    st.bar_chart(orig_df)
+                    fig = plot_origin_bar(by_orig)
+                    st.pyplot(fig, use_container_width=True)
+                    plt.close(fig)
                 else:
+                    st.subheader("Répartition des détections par origine")
                     st.caption("Aucune détection.")
 
         col_c1, col_c2 = st.columns(2)
         with col_c1:
             with st.container(border=True):
-                st.subheader("Statistiques par catégorie d'attaque")
                 by_type = stats.get("by_attack_type", {})
                 if by_type:
-                    cat_df = pd.DataFrame({
-                        "Catégorie": list(by_type.keys()),
-                        "Alertes": list(by_type.values()),
-                    }).sort_values("Alertes", ascending=False).set_index("Catégorie")
-                    st.bar_chart(cat_df)
+                    fig = plot_attack_categories_barh(by_type)
+                    st.pyplot(fig, use_container_width=True)
+                    plt.close(fig)
                 else:
+                    st.subheader("Statistiques par catégorie d'attaque")
                     st.caption("Aucune catégorie.")
 
         with col_c2:
             with st.container(border=True):
-                st.subheader("Évolution temporelle des incidents")
                 if alerts:
                     df_al = pd.DataFrame(alerts)
                     df_al["horodatage"] = pd.to_datetime(df_al["timestamp"], errors="coerce")
@@ -110,10 +111,14 @@ def render_overview(alert_manager: AlertManager) -> None:
                             .sum()
                             .rename("Occurrences")
                         )
-                        st.line_chart(ts_df)
+                        fig = plot_incidents_timeline(ts_df)
+                        st.pyplot(fig, use_container_width=True)
+                        plt.close(fig)
                     else:
+                        st.subheader("Évolution temporelle des incidents")
                         st.caption("Horodatages indisponibles.")
                 else:
+                    st.subheader("Évolution temporelle des incidents")
                     st.caption("Aucun incident.")
 
     with tab_recent:

@@ -5,7 +5,13 @@ from __future__ import annotations
 import streamlit as st
 
 from config.settings import CyberGuardSettings
-from cyberguard.dashboard.resources import get_alert_manager, list_available_models
+from cyberguard.dashboard.components import inject_responsive_css
+from cyberguard.dashboard.resources import (
+    get_alert_manager,
+    get_ui_snapshot,
+    invalidate_ui_cache,
+    list_available_models,
+)
 from cyberguard.dashboard.views import (
     render_alerts_view,
     render_evaluation_view,
@@ -22,8 +28,9 @@ def main() -> None:
         page_title="CyberGuard — Détection Hybride d'Intrusions",
         page_icon="🛡️",
         layout="wide",
-        initial_sidebar_state="expanded",
+        initial_sidebar_state="auto",
     )
+    inject_responsive_css()
 
     alert_manager = get_alert_manager()
 
@@ -44,20 +51,24 @@ def main() -> None:
 
     st.sidebar.divider()
     models_avail = list_available_models()
-    stats = alert_manager.get_stats()
+    snap = get_ui_snapshot(alert_manager)
+    stats = snap["stats"]
     by_sev = stats.get("by_severity", {})
     crit_high = int(by_sev.get("CRITICAL", 0)) + int(by_sev.get("HIGH", 0))
-    email_recips = alert_manager.get_email_recipients()
+    email_recips = snap["recipients"]
     smtp_host = CyberGuardSettings.from_env().smtp.host
 
     with st.sidebar.container(border=True):
         st.markdown("**État du système**")
         st.caption(f"Modèles IA : `{', '.join(models_avail) if models_avail else 'aucun'}`")
-        st.caption(f"Alertes SQLite : `{stats['total_alerts']}` (Crit/High : `{crit_high}`)")
+        st.caption(f"Alertes enregistrées : `{stats['total_alerts']}` (Crit/High : `{crit_high}`)")
         st.caption(
             f"Notifications E-mail : `{len(email_recips)}` destinataire(s) "
             f"({'Prêt' if smtp_host and email_recips else 'à configurer'})"
         )
+        if st.button("Actualiser les données", key="sidebar_refresh_btn", use_container_width=True):
+            invalidate_ui_cache()
+            st.rerun()
 
     st.sidebar.caption(
         "Parcours recommandé : 1) Destinataires (Paramètres) → 2) Analyse ou Laboratoire → 3) Alertes & MITRE."

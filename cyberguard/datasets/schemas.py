@@ -67,6 +67,7 @@ CICIDS_LEAKAGE_COLS: tuple[str, ...] = (
 UNSW_DROP_COLS: tuple[str, ...] = (
     "id",
     "Label",
+    "label",
     "dstip",
     "stime",
     "ltime",

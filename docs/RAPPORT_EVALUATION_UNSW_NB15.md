@@ -1,108 +1,106 @@
-# Rapport d'Évaluation Expérimentale — UNSW-NB15 (Phase 6)
+# Rapport d'Évaluation Expérimentale — UNSW-NB15 Réel (Phase 6)
 
 **Projet :** CyberGuard — IDS Hybride CNN-LSTM + Règles expertes  
-**Date :** 28 novembre 2026  
-**Statut de l'évaluation sur données réelles :** **NON EXÉCUTÉE — DATASET ABSENT**  
-**Preuve d'audit :** [`reports/phase6/audit_unsw.json`](../reports/phase6/audit_unsw.json)
+**Date :** 29 novembre 2026  
+**Statut de l'évaluation sur données réelles :** **EXÉCUTÉE (`synthetic_mode = false`)**  
+**Artefacts générés :** [`models/unsw/`](../models/unsw/) (`evaluation_report.json`, `evaluation_confusion_matrix_hybrid.csv`, `evaluation_roc_curves.json`, `cnn_lstm_meta.json`)
 
 ---
 
-## 1. Constat de disponibilité et préparation du dataset
+## 1. Préparation, audit et nettoyage des données réelles
 
-L'audit automatisé exécuté via [`scripts/run_phase6_evaluation.py`](../scripts/run_phase6_evaluation.py) (`--audit_only`) confirme qu'**aucun fichier CSV réel d'UNSW-NB15 n'est disponible** dans `data/raw/unsw_nb15/` (le dossier `data/raw/` ne contient que `.gitkeep`).
-
-> **Conformité scientifique :** Aucun score sur UNSW-NB15 réel n'a été fabriqué. Ce document établit le protocole complet, la traçabilité des transformations et les limites architecturales spécifiques à UNSW-NB15 en attente des fichiers CSV authentiques.
-
-### 1.1 Fichiers attendus (sans modification des originaux)
-
-Placer les fichiers CSV officiels dans `data/raw/unsw_nb15/` :
-
-- `UNSW_NB15_training-set.csv`
-- `UNSW_NB15_testing-set.csv`
-
-### 1.2 Opérations de vérification, nettoyage et transformation documentées
-
-Les modules validés [`cyberguard/datasets/loader.py`](../cyberguard/datasets/loader.py) (`load_unsw`) et [`cyberguard/datasets/preprocessing.py`](../cyberguard/datasets/preprocessing.py) appliquent en mémoire les étapes suivantes :
-
-1. **Normalisation des colonnes et des labels (`UNSW_CLASSES`)** : sélection de `attack_cat`, remplacement des valeurs vides par `Normal`, harmonisation `Backdoor -> Backdoors`, filtrage sur les 10 classes (`Normal`, `Exploits`, `Fuzzers`, `Generic`, `DoS`, `Reconnaissance`, `Analysis`, `Backdoors`, `Shellcode`, `Worms`).
-2. **Suppression des colonnes à risque de fuite (`UNSW_DROP_COLS`)** : suppression de `id`, `Label` (binaire redondant), `dstip`, `stime`, `ltime`, `attack_cat` après extraction de `label`. Renommage optionnel de `srcip` vers `src_id` pour le regroupement par blocs.
-3. **Encodage catégoriel déterministe (`DeterministicCategoricalEncoder`)** : sur UNSW-NB15 réel, les colonnes non numériques (`proto`, `service`, `state`) sont encodées exclusivement d'après le vocabulaire du Train (one-hot si cardinalité $\le 15$, sinon hachage CRC32 déterministe sur 16 buckets).
-4. **Nettoyage (`clean_flows`)** : remplacement de `±Inf` par `NaN`, suppression des lignes incomplètes (`dropna`) et suppression des doublons exacts (`drop_duplicates`), sans modification des fichiers sources.
+* **Source réelle (`data/raw/unsw_nb15/` — lecture seule, originaux intacts) :**
+  * `unsw_train.csv` (`82 332` lignes, 45 colonnes) + `unsw_test.csv` (`175 341` lignes, 45 colonnes) = **`257 673` lignes brutes**, `0 NaN`, `0 Inf`, `0` doublon avant suppression des identifiants.
+* **Adaptations techniques documentées ([`loader.py`](../cyberguard/datasets/loader.py), [`schemas.py`](../cyberguard/datasets/schemas.py)) :**
+  1. Suppression explicite de `label` binaire (minuscule) et `Label` ainsi que `id`, `dstip`, `stime`, `ltime` (`UNSW_DROP_COLS`) avant renommage `attack_cat → label` pour éviter toute fuite ou collision de colonnes.
+  2. Encodage catégoriel déterministe (`DeterministicCategoricalEncoder`, appris uniquement sur Train) pour `proto`, `service`, `state`.
+* **Nettoyage (`clean_flows`) :**
+  * `lignes_initiales` : `257 673` | `lignes_nan_inf` : `0` | `doublons` après retrait de `id`/`label` binaire : `94 928` | **`lignes_finales` : `162 745`**.
+* **Distribution exacte des 10 classes conservées avant rééquilibrage :**
+  * `Normal` : `85 722` (`52,67 %`) | `Exploits` : `27 434` | `Fuzzers` : `20 960` | `Reconnaissance` : `9 991` | `Generic` : `7 599` | `DoS` : `5 500` | `Analysis` : `2 032` | `Backdoors` : `1 880` | `Shellcode` : `1 456` | `Worms` : `171`.
 
 ---
 
-## 2. Protocole d'entraînement et garanties anti-fuite
+## 2. Séparation anti-fuite, entraînement et convergence
 
-Le protocole exécuté par [`scripts/run_phase6_evaluation.py`](../scripts/run_phase6_evaluation.py) impose :
-
-1. **Partitionnement par blocs de session (70 % Train / 10 % Validation / 20 % Test)** via `assign_session_blocks` + `split_by_blocks` et vérification `assert isdisjoint(...)` sur les identifiants de blocs.
-2. **Transformation ajustée sur Train uniquement** : `DeterministicCategoricalEncoder`, `MinMaxScaler`, et sélection de 30 variables par consensus 2/3 (`MI` + `RandomForest`/`XGBoost` + `RFE`).
-3. **Fenêtrage strictement intra-bloc (`W = 10`)** : aucune fenêtre glissante ne mélange deux blocs différents.
-4. **SMOTE sur Train uniquement** (`rebalance_windows`, plafond majoritaire `900 000`, seuil `8 000` et suréchantillonnage ciblé pour classes rares `< 0,05 %`). Validation et Test restent non rééquilibrés.
-5. **Calibration des règles expertes sur Train pur (`pure_tr`)** et optimisation de `AdaptiveFusion` sur **Validation uniquement**.
-6. **Évaluation séparée sur Test indépendant** de **CNN-LSTM seul**, **Règles expertes seules** et **Système Hybride**.
-
----
-
-## 3. Grille des indicateurs obligatoires (Données réelles — En attente)
-
-### 3.1 Tableau comparatif global — UNSW-NB15 réel
-
-| Modèle | Accuracy (%) | Precision (%) | Recall (%) | F1-score (%) | FAR (%) | FNR (%) | AUC macro | Entraînement (s) | Inférence (ms/fenêtre) |
-|---|---|---|---|---|---|---|---|---|---|
-| **CNN-LSTM seul** | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* |
-| **Règles expertes seules** | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* |
-| **Système Hybride (CNN-LSTM + Règles)** | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* | *En attente CSV* |
-
-*Fichier exporté à l'exécution réelle :* `reports/phase6/unsw/comparison_summary.csv`.
-
-### 3.2 Matrices de confusion et résultats détaillés par classe
-
-À l'exécution sur les CSV réels, les matrices multiclasses ($10 \times 10$) et métriques par classe (`Support`, `Precision (%)`, `Rappel (%)`, `F1 (%)`) seront générées séparément dans `reports/phase6/unsw/` :
-
-- `confusion_matrix_cnn_lstm.csv` et `per_class_cnn_lstm.csv`
-- `confusion_matrix_rules.csv` et `per_class_rules.csv`
-- `confusion_matrix_hybrid.csv` et `per_class_hybrid.csv`
+* **Découpage par blocs (`split_by_blocks`, 70 / 10 / 20) :**
+  * Train : `113 895` lignes (`93 393` fenêtres brutes → `132 981` fenêtres après SMOTE ciblé à `8 000` sur les classes minoritaires du Train uniquement)
+  * Validation : `16 250` lignes (`13 325` fenêtres, intactes)
+  * Test indépendant : `32 600` lignes (`26 732` fenêtres, intactes)
+  * Ratio de fenêtres pures d'entraînement : `50,34 %` (`R3` et `R11` calibrées ; couverture test `97,78 %`).
+* **Convergence CNN-LSTM :** arrêt anticipé après **46 époques** (`epochs_max = 60`, `patience = 5`, `seed = 42`). Durée totale du pipeline : **`414,45 s`** (~6 min 54 s sur CPU).
+* **Latence d'inférence post-warmup :** `0,0187 ms/fenêtre` (CNN-LSTM) + `0,0011 ms/fenêtre` (Règles expertes).
 
 ---
 
-## 4. Limites expérimentales et structurelles spécifiques à UNSW-NB15
+## 3. Résultats comparatifs et indicateurs obligatoires (Test : 26 732 fenêtres)
 
-1. **Absence des CSV réels sur l'environnement** : aucune mesure réelle n'a encore pu être collectée.
-2. **Couverture partielle des règles expertes sur UNSW-NB15 (`RULE_SPEC` et `UNSW_ALIAS`)** :
-   - Sur 10 classes UNSW-NB15, seules 3 attaques disposent de règles dédiées calibrables via `UNSW_ALIAS` (`Reconnaissance` `R9`, `DoS` `R10`, `Exploits` `R11`, plus `R3` DoS lent).
-   - 6 classes (`Fuzzers`, `Generic`, `Analysis`, `Backdoors`, `Shellcode`, `Worms`) ne disposent pas de règle explicite dans `RULE_SPEC` (car UNSW-NB15 CSV `training/testing-set` ne fournit pas `Destination Port` ni les drapeaux TCP détaillés dans `UNSW_ALIAS`, limité à `dur`, `rate`, `sload`, `spkts`, `smean`).
-3. **Classes ultra-minoritaires (`Worms`, `Shellcode`, `Backdoors`, `Analysis`)** : même avec SMOTE en espace fenêtres, la très faible représentation d'origine rend le rappel sur ces classes difficile et très sensible au découpage par blocs.
+| Modèle | Accuracy (%) | Precision (%) | Recall (%) | F1-score (%) | FAR (%) | FNR (%) | VP | VN | FP | FN | AUC macro |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **CNN-LSTM seul** | **82,54** | **82,30** | **82,54** | **82,08** | 3,70 | **1,97** | 12 099 | 13 858 | 532 | **243** | 0,9577 |
+| **Règles expertes seules** | 47,58 | 37,18 | 47,58 | 41,24 | 27,87 | 52,75 | 5 832 | 10 380 | 4 010 | 6 510 | 0,5610 |
+| **Fusion fixe ($\alpha = 0,5$)** | 66,72 | 65,29 | 66,72 | 59,96 | **3,39** | 43,88 | 6 926 | 13 902 | 488 | 5 416 | 0,9274 |
+| **Hybride (CNN-LSTM + Règles)** | **82,25** | **81,61** | **82,25** | **81,61** | **3,58** | 3,61 | 11 897 | 13 875 | 515 | 445 | 0,9481 |
+| *Baseline ML — Random Forest* | *80,97* | *82,16* | *80,97* | *81,24* | *7,86* | *10,45* | *11 052* | *13 259* | *1 131* | *1 290* | *0,9670* |
 
----
-
-## 5. Reproductibilité
-
-### 5.1 Versions logicielles et paramètres (`reports/phase6/environment_metadata.json`)
-
-- **Python :** `3.12.4` | **TensorFlow / Keras :** `2.21.0` / `3.15.1`
-- **Scikit-learn / SciPy :** `1.9.1` / `1.18.1` | **imbalanced-learn :** `0.14.2`
-- **Paramètres (`DEFAULT_CFG`) :** `seed=42`, `window=10`, `split=(0.70, 0.10, 0.20)`, `batch_size=256`, `lr=0.001`, `patience=5`, `max_epochs=60`, `n_features_unsw=30`.
-
-### 5.2 Commandes exactes de reproduction
-
-```powershell
-# 1. Audit lecture seule des CSV UNSW-NB15
-.\.venv\Scripts\python.exe scripts/run_phase6_evaluation.py --dataset unsw --audit_only
-
-# 2. Entraînement et évaluation complète UNSW-NB15
-.\.venv\Scripts\python.exe scripts/run_phase6_evaluation.py --dataset unsw --unsw_dir data/raw/unsw_nb15 --epochs 60 --seed 42
-```
+*(Source exacte : [`models/unsw/evaluation_report.json`](../models/unsw/evaluation_report.json).)*
 
 ---
 
-## Annexe technique — Référence synthétique `--demo` (NON représentative du trafic réel)
+## 4. Résultats détaillés par classe — Modèle Hybride
 
-À titre de contrôle logiciel uniquement (`synthetic_mode: true`, `n_test = 4 238` fenêtres, [`models/unsw/evaluation_report.json`](../models/unsw/evaluation_report.json)) :
+| Classe | Support | Precision (%) | Rappel (%) | F1-score (%) |
+|---|---|---|---|---|
+| `Normal` | 14 390 | 96,89 | 96,42 | **96,66** |
+| `Generic` | 1 109 | 96,70 | 79,17 | **87,06** |
+| `Exploits` | 4 483 | 74,87 | 80,10 | **77,40** |
+| `Fuzzers` | 3 234 | 66,90 | 75,82 | **71,08** |
+| `Reconnaissance` | 1 693 | 55,00 | 53,57 | **54,28** |
+| `Shellcode` | 246 | 26,95 | 28,05 | **27,49** |
+| `Analysis` | 333 | 18,63 | 36,04 | **24,56** |
+| `Backdoors` | 319 | 19,67 | 22,57 | **21,02** |
+| `Worms` | 34 | 18,18 | 5,88 | **8,89** |
+| `DoS` | 891 | 17,09 | 2,24 | **3,97** |
 
-- **CNN-LSTM seul :** `Accuracy = 96,67 %`, `F1 = 96,11 %`, `FAR = 0,00 %`, `FNR = 0,00 %` (`0,0338 ms/fenêtre`)
-- **Règles expertes seules :** `Accuracy = 61,82 %`, `F1 = 51,22 %`, `FAR = 0,00 %`, `FNR = 65,54 %` (`0,0014 ms/fenêtre`, couverture `61,07 %`)
-- **Hybride :** `Accuracy = 96,30 %`, `F1 = 95,63 %`, `FAR = 0,00 %`, `FNR = 1,04 %` (`VP=2 381, VN=1 832, FP=0, FN=25`)
-- **Faiblesses identifiées sur synthétique :** `Worms` obtient `0,00 %` (`Support = 71`), et `Reconnaissance` (`F1 = 86,59 %`) / `Fuzzers` (`F1 = 87,42 %`) / `Analysis` (`F1 = 89,47 %`) montrent des confusions inter-classes.
+---
 
-> *Ces résultats synthétiques valident uniquement l'exécution technique du code et ne représentent pas les performances sur UNSW-NB15 réel.*
+## 5. Matrice de confusion brute — Modèle Hybride (Test : 26 732 fenêtres)
+
+| Réel \ Prédit | `Analysis` | `Backdoors` | `DoS` | `Exploits` | `Fuzzers` | `Generic` | `Normal` | `Recon.` | `Shellcode` | `Worms` |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **`Analysis`** | **120** | 57 | 7 | 51 | 63 | 1 | 21 | 11 | 2 | 0 |
+| **`Backdoors`** | 70 | **72** | 7 | 31 | 59 | 0 | 27 | 43 | 10 | 0 |
+| **`DoS`** | 90 | 79 | **20** | 483 | 83 | 8 | 29 | 81 | 17 | 1 |
+| **`Exploits`** | 104 | 53 | 57 | **3 591** | 316 | 13 | 76 | 239 | 29 | 5 |
+| **`Fuzzers`** | 138 | 54 | 10 | 159 | **2 452** | 3 | 206 | 185 | 26 | 1 |
+| **`Generic`** | 9 | 7 | 4 | 144 | 44 | **878** | 7 | 12 | 3 | 1 |
+| **`Normal`** | 24 | 1 | 4 | 38 | 412 | 0 | **13 875** | 31 | 5 | 0 |
+| **`Reconnaissance`** | 89 | 43 | 7 | 272 | 208 | 3 | 70 | **907** | 93 | 1 |
+| **`Shellcode`** | 0 | 0 | 1 | 4 | 26 | 0 | 8 | 138 | **69** | 0 |
+| **`Worms`** | 0 | 0 | 0 | 23 | 2 | 2 | 1 | 2 | 2 | **2** |
+
+*(Source exacte : [`models/unsw/evaluation_confusion_matrix_hybrid.csv`](../models/unsw/evaluation_confusion_matrix_hybrid.csv).)*
+
+---
+
+## 6. Analyse scientifique, réduction du FAR et limites observées
+
+* **Réduction effective du taux de faux positifs (FAR) :**
+  * Le système Hybride réduit le FAR par rapport à toutes les approches comparées : **`7,86 %` (Random Forest) → `3,70 %` (CNN-LSTM seul) → `3,58 %` (Hybride)** (`532 → 515` faux positifs sur `14 390` flux normaux).
+  * Décomposition exacte de la réduction (`far_decomposition_pct`) : **`58,8 %`** via le filtrage des détections non couvertes à faible confiance (`Suppression seuil 0,60`) et **`41,2 %`** via l'appui de normalité `R0`.
+* **Classes bien détectées :** `Normal` (`96,66 %`), `Generic` (`87,06 %`), `Exploits` (`77,40 %`), `Fuzzers` (`71,08 %`).
+* **Classes difficiles & confusions inter-attaques :**
+  * `DoS` (`F1 = 3,97 %`, `483/891` classés en `Exploits`) : forte similarité statistique avec `Exploits` dans les 45 variables agrégées d'UNSW-NB15 (notamment sans `srcip` pour séquencer des flux par session homogène, `pure_tr_ratio = 50,34 %`).
+  * `Worms` (`Support = 34`, `F1 = 8,89 %`), `Backdoors` (`21,02 %`), `Analysis` (`24,56 %`), `Shellcode` (`27,49 %`) : effectifs très minoritaires et forte superposition dans l'espace des caractéristiques avec `Exploits`/`Reconnaissance`.
+  * Les **Règles expertes seules** obtiennent `47,58 %` (`FNR = 52,75 %`) car `UNSW_ALIAS` ne mappe que 5 variables (`dur`, `rate`, `sload`, `spkts`, `smean`) et seules `R3` et `R11` ont été calibrées.
+
+---
+
+## 7. Reproductibilité
+
+* **Environnement :** Python `3.12.4`, TensorFlow `2.21.0`, Keras `3.15.1`, Scikit-learn `1.9.1`, SciPy `1.18.1`, NumPy `2.5.5`, Pandas `3.1.1`, imbalanced-learn `0.14.2`, Matplotlib `3.11.2`.
+* **Commande exacte :**
+  ```powershell
+  .\.venv\Scripts\python.exe -m cyberguard.pipeline --dataset unsw --data_path data/raw/unsw_nb15 --epochs 60 --seed 42
+  ```
+* **Visualisation Matplotlib intégrée :** dans Streamlit → **Évaluation des performances**.

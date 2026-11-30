@@ -423,3 +423,110 @@ def test_professional_email_includes_html_evidence_mitre_and_actions() -> None:
     assert "<script>" not in html_part
     assert "&lt;script&gt;" in html_part
     assert "Actions recommandées" in html_part
+
+
+def test_supabase_storage_crud_and_fallback(monkeypatch) -> None:
+    import json
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    from urllib.parse import parse_qs, urlparse
+    from cyberguard.alerts import SupabaseStorage
+
+    state: dict[str, list[dict]] = {
+        "alerts": [],
+        "notification_history": [],
+        "analysis_runs": [],
+        "app_settings": [],
+    }
+
+    class MockSupabase(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            u = urlparse(self.path)
+            tbl = u.path.rsplit("/", 1)[-1]
+            if tbl not in state:
+                self.send_response(404)
+                self.end_headers()
+                return
+            qs = parse_qs(u.query)
+            rows = list(state[tbl])
+            if tbl == "app_settings" and "key" in qs:
+                k = qs["key"][0].replace("eq.", "")
+                rows = [r for r in rows if r["key"] == k]
+            elif tbl == "alerts" and "fingerprint" in qs:
+                fp = qs["fingerprint"][0].replace("eq.", "")
+                rows = [r for r in rows if r["fingerprint"] == fp]
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps(rows).encode("utf-8"))
+
+        def do_POST(self) -> None:
+            u = urlparse(self.path)
+            tbl = u.path.rsplit("/", 1)[-1]
+            n = int(self.headers.get("Content-Length", "0"))
+            body = json.loads(self.rfile.read(n).decode("utf-8"))
+            if tbl == "app_settings":
+                state[tbl] = [r for r in state[tbl] if r["key"] != body["key"]]
+            state[tbl].append(body)
+            self.send_response(201)
+            self.end_headers()
+
+        def do_PATCH(self) -> None:
+            u = urlparse(self.path)
+            tbl = u.path.rsplit("/", 1)[-1]
+            qs = parse_qs(u.query)
+            n = int(self.headers.get("Content-Length", "0"))
+            body = json.loads(self.rfile.read(n).decode("utf-8"))
+            aid = qs["alert_id"][0].replace("eq.", "")
+            updated = []
+            for r in state[tbl]:
+                if r["alert_id"] == aid:
+                    r.update(body)
+                    updated.append(r)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps(updated).encode("utf-8"))
+
+        def log_message(self, format: str, *args: object) -> None:
+            return
+
+    srv = HTTPServer(("127.0.0.1", 0), MockSupabase)
+    port = srv.server_address[1]
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    try:
+        sb = SupabaseStorage(f"http://127.0.0.1:{port}", "sb_publishable_test_only")
+        ok, msg = sb.check_connection()
+        assert ok is True and msg == "Connecté"
+
+        mgr = AlertManager(storage=sb, dedup_window_seconds=300)
+        assert mgr.storage_backend == "supabase"
+        mgr.set_setting_email = mgr.add_email_recipient("soc@exemple.com")
+        assert "soc@exemple.com" in mgr.get_email_recipients()
+
+        r1 = mgr.process_detection(
+            origin="surveillance_web",
+            attack_type="SQL Injection",
+            confidence=0.95,
+            description="Test Supabase",
+            src_ip="10.0.0.20",
+            endpoint="/search",
+            evidence={"matched_patterns": ["union_select"]},
+            notify=False,
+        )
+        assert r1["deduplicated"] is False
+        assert mgr.update_alert_status(r1["alert_id"], "confirmee") is True
+        assert mgr.list_alerts()[0]["status"] == "confirmee"
+
+        # Repli SQLite propre si port inaccessible / tables manquantes
+        monkeypatch.setenv("SUPABASE_URL", "http://127.0.0.1:1")
+        monkeypatch.setenv("SUPABASE_KEY", "sb_publishable_test_only")
+        monkeypatch.setenv("CYBERGUARD_USE_SUPABASE", "true")
+        with tempfile.TemporaryDirectory() as tmp:
+            monkeypatch.setenv("CYBERGUARD_ALERTS_DB", os.path.join(tmp, "repli.db"))
+            mgr_fb = AlertManager()
+            assert mgr_fb.storage_backend == "sqlite_fallback"
+    finally:
+        srv.shutdown()
+        srv.server_close()

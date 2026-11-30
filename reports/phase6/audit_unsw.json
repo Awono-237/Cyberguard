@@ -1,9 +1,55 @@
 {
   "dataset": "unsw",
-  "available": false,
+  "available": true,
   "data_dir": "data\\raw\\unsw_nb15",
   "abs_dir": "C:\\Users\\Hp\\Desktop\\CyberGuard\\data\\raw\\unsw_nb15",
-  "file_count": 0,
-  "files": [],
-  "message": "Aucun fichier CSV trouvé dans 'data\\raw\\unsw_nb15'."
+  "file_count": 2,
+  "total_rows_raw": 257673,
+  "total_missing_or_inf_events": 0,
+  "label_distribution_raw": {
+    "Normal": 93000,
+    "Generic": 58871,
+    "Exploits": 44525,
+    "Fuzzers": 24246,
+    "DoS": 16353,
+    "Reconnaissance": 13987,
+    "Analysis": 2677,
+    "Backdoors": 2329,
+    "Shellcode": 1511,
+    "Worms": 174
+  },
+  "files": [
+    {
+      "filename": "unsw_test.csv",
+      "size_bytes": 32293018,
+      "rows": 175341,
+      "columns": 45,
+      "duplicate_dot1_cols": [],
+      "leakage_cols_detected": [
+        "attack_cat",
+        "id"
+      ],
+      "rows_with_nan": 0,
+      "inf_cells": 0,
+      "exact_duplicate_rows": 0,
+      "label_column": "attack_cat",
+      "unknown_labels": []
+    },
+    {
+      "filename": "unsw_train.csv",
+      "size_bytes": 15380800,
+      "rows": 82332,
+      "columns": 45,
+      "duplicate_dot1_cols": [],
+      "leakage_cols_detected": [
+        "attack_cat",
+        "id"
+      ],
+      "rows_with_nan": 0,
+      "inf_cells": 0,
+      "exact_duplicate_rows": 0,
+      "label_column": "attack_cat",
+      "unknown_labels": []
+    }
+  ]
 }

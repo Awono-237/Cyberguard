@@ -9,7 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from cyberguard.alerts import AlertManager
-from cyberguard.dashboard.resources import validate_uploaded_bytes
+from cyberguard.dashboard.resources import get_ui_snapshot, invalidate_ui_cache, validate_uploaded_bytes
 from cyberguard.web import WebMonitor
 
 
@@ -20,7 +20,7 @@ def render_web_view(alert_manager: AlertManager) -> None:
         "et n'applique pas le modèle CNN-LSTM réseau aux requêtes web."
     )
 
-    n_recips = len(alert_manager.get_email_recipients())
+    n_recips = len(get_ui_snapshot(alert_manager)["recipients"])
     with st.container(border=True):
         st.markdown("#### Étape 1 — Configuration & Import des journaux HTTP")
         col1, col2 = st.columns(2)
@@ -75,6 +75,7 @@ def render_web_view(alert_manager: AlertManager) -> None:
                 detections_count=res["total_detections"],
                 engine_used="Règles HTTP dédiées (WebMonitor)",
             )
+            invalidate_ui_cache()
 
             st.markdown("#### Étape 2 — Résultats de l'analyse HTTP")
             with st.container(border=True):
