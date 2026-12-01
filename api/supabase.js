@@ -20,10 +20,17 @@ function normalizeSupabaseUrl(raw) {
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
 
+  const query =
+    req.query && Object.keys(req.query).length > 0
+      ? req.query
+      : Object.fromEntries(
+          new URL(req.url || "/", "http://localhost").searchParams.entries()
+        );
+
   const supabaseUrl = normalizeSupabaseUrl(process.env.SUPABASE_URL);
   const supabaseKey = (process.env.SUPABASE_KEY || "").trim();
 
-  if (req.method === "GET" && req.query && req.query.action === "status") {
+  if (req.method === "GET" && query.action === "status") {
     return res.status(200).json({
       configured: Boolean(supabaseUrl && supabaseKey),
       hasUrl: Boolean(supabaseUrl),
@@ -42,12 +49,12 @@ module.exports = async function handler(req, res) {
 
   try {
     if (req.method === "GET") {
-      const table = String((req.query && req.query.table) || "alerts");
+      const table = String(query.table || "alerts");
       if (!ALLOWED_TABLES.has(table)) {
         return res.status(400).json({ error: "Table non autorisée." });
       }
 
-      const limitRaw = Number((req.query && req.query.limit) || 100);
+      const limitRaw = Number(query.limit || 100);
       const limit = Number.isFinite(limitRaw)
         ? Math.min(Math.max(Math.trunc(limitRaw), 1), 250)
         : 100;

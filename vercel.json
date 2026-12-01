@@ -1,8 +1,52 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "echo skip-install",
-  "buildCommand": "mkdir -p public/reports && cp -f docs/CyberGuard_IDS_Hybride_Scientifique.html public/notebook.html && cp -f CyberGuard_IDS_Hybride_Scientifique.ipynb public/CyberGuard_IDS_Hybride_Scientifique.ipynb && cp -f docs/RAPPORT_*.md public/reports/",
-  "outputDirectory": "public",
-  "cleanUrls": true
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/supabase.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "public/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "docs/CyberGuard_IDS_Hybride_Scientifique.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "docs/RAPPORT_*.md",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "CyberGuard_IDS_Hybride_Scientifique.ipynb",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/supabase",
+      "dest": "/api/supabase.js"
+    },
+    {
+      "src": "/notebook.html",
+      "dest": "/docs/CyberGuard_IDS_Hybride_Scientifique.html"
+    },
+    {
+      "src": "/CyberGuard_IDS_Hybride_Scientifique.ipynb",
+      "dest": "/CyberGuard_IDS_Hybride_Scientifique.ipynb"
+    },
+    {
+      "src": "/reports/(.*)",
+      "dest": "/docs/$1"
+    },
+    {
+      "src": "/",
+      "dest": "/public/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/public/$1"
+    }
+  ]
 }
