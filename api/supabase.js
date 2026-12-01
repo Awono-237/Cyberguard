@@ -1,0 +1,138 @@
+const ALLOWED_TABLES = new Set([
+  "alerts",
+  "analysis_runs",
+  "notification_history",
+]);
+
+function normalizeSupabaseUrl(raw) {
+  if (!raw || typeof raw !== "string") return null;
+  const trimmed = raw.trim().replace(/\/+$/, "");
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "https:") return null;
+    if (!parsed.hostname.endsWith(".supabase.co")) return null;
+    return `${parsed.protocol}//${parsed.host}`;
+  } catch {
+    return null;
+  }
+}
+
+module.exports = async function handler(req, res) {
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+
+  const supabaseUrl = normalizeSupabaseUrl(process.env.SUPABASE_URL);
+  const supabaseKey = (process.env.SUPABASE_KEY || "").trim();
+
+  if (req.method === "GET" && req.query && req.query.action === "status") {
+    return res.status(200).json({
+      configured: Boolean(supabaseUrl && supabaseKey),
+      hasUrl: Boolean(supabaseUrl),
+      hasKey: Boolean(supabaseKey),
+      runtime: "vercel-nodejs",
+    });
+  }
+
+  if (!supabaseUrl || !supabaseKey) {
+    return res.status(200).json({
+      configured: false,
+      message:
+        "Variables SUPABASE_URL et SUPABASE_KEY non configurées sur Vercel.",
+    });
+  }
+
+  try {
+    if (req.method === "GET") {
+      const table = String((req.query && req.query.table) || "alerts");
+      if (!ALLOWED_TABLES.has(table)) {
+        return res.status(400).json({ error: "Table non autorisée." });
+      }
+
+      const limitRaw = Number((req.query && req.query.limit) || 100);
+      const limit = Number.isFinite(limitRaw)
+        ? Math.min(Math.max(Math.trunc(limitRaw), 1), 250)
+        : 100;
+
+      const orderCol =
+        table === "alerts"
+          ? "last_seen.desc"
+          : table === "analysis_runs"
+          ? "id.desc"
+          : "id.desc";
+
+      const endpoint = `${supabaseUrl}/rest/v1/${table}?select=*&order=${encodeURIComponent(
+        orderCol
+      )}&limit=${limit}`;
+
+      const upstream = await fetch(endpoint, {
+        headers: {
+          apikey: supabaseKey,
+          Authorization: `Bearer ${supabaseKey}`,
+          Accept: "application/json",
+        },
+      });
+
+      const text = await upstream.text();
+      if (!upstream.ok) {
+        return res.status(upstream.status).json({
+          configured: true,
+          error: `Erreur Supabase HTTP ${upstream.status}`,
+          detail: text.slice(0, 300),
+        });
+      }
+
+      const rows = text ? JSON.parse(text) : [];
+      return res.status(200).json({
+        configured: true,
+        table,
+        count: Array.isArray(rows) ? rows.length : 0,
+        rows,
+      });
+    }
+
+    if (req.method === "PATCH") {
+      const body =
+        typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
+      const alertId = String(body.alert_id || "").trim();
+      const status = String(body.status || "").trim();
+      const allowedStatuses = new Set([
+        "OPEN",
+        "ACKNOWLEDGED",
+        "RESOLVED",
+        "FALSE_POSITIVE",
+      ]);
+      if (!alertId || !allowedStatuses.has(status)) {
+        return res.status(400).json({ error: "Paramètres invalides." });
+      }
+
+      const endpoint = `${supabaseUrl}/rest/v1/alerts?alert_id=eq.${encodeURIComponent(
+        alertId
+      )}`;
+      const upstream = await fetch(endpoint, {
+        method: "PATCH",
+        headers: {
+          apikey: supabaseKey,
+          Authorization: `Bearer ${supabaseKey}`,
+          "Content-Type": "application/json",
+          Prefer: "return=representation",
+        },
+        body: JSON.stringify({ status }),
+      });
+
+      const text = await upstream.text();
+      if (!upstream.ok) {
+        return res.status(upstream.status).json({
+          error: `Erreur mise à jour Supabase HTTP ${upstream.status}`,
+          detail: text.slice(0, 300),
+        });
+      }
+      return res.status(200).json({ ok: true, alert_id: alertId, status });
+    }
+
+    return res.status(405).json({ error: "Méthode non supportée." });
+  } catch (err) {
+    return res.status(500).json({
+      error: "Erreur interne passerelle Vercel-Supabase",
+      detail: String(err && err.message ? err.message : err),
+    });
+  }
+};

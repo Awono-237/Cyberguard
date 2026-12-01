@@ -30,3 +30,8 @@ resultats_ids*/
 # Logs & Docker
 *.log
 pgdata/
+
+# Artefacts copiés au moment du build Vercel
+public/notebook.html
+public/CyberGuard_IDS_Hybride_Scientifique.ipynb
+public/reports/

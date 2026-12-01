@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberGuard — Portail SOC &amp; IDS Hybride Scientifique</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">CG</div>
+        <div>
+          <h1>CyberGuard SOC — IDS Hybride Intelligent</h1>
+          <p>CNN-LSTM + Règles expertes (R0–R11) · MITRE ATT&amp;CK · Supabase Live</p>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span class="pill info">Portail Vercel · Responsive</span>
+        <span id="supabase-pill" class="pill warn">Vérification Supabase…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" aria-label="Sections principales">
+      <button class="tab-btn active" data-tab="soc">1. Monitoring SOC Live</button>
+      <button class="tab-btn" data-tab="eval">2. Résultats Réels (Phase 6)</button>
+      <button class="tab-btn" data-tab="notebook">3. Notebook &amp; Rapports</button>
+      <button class="tab-btn" data-tab="arch">4. Architecture &amp; Règles</button>
+    </nav>
+
+    <!-- ONGLET 1 : SOC LIVE SUPABASE -->
+    <section id="tab-soc" class="panel active">
+      <div class="notice">
+        <strong>Architecture déployée :</strong> Ce portail Vercel héberge l'interface SOC réactive connectée à votre base <strong>Supabase</strong> ainsi que le <strong>Notebook scientifique compilé</strong>.
+        Le moteur d'inférence Python lourd (<code>TensorFlow 2.21.0</code> + <code>Streamlit</code> dans <code>app.py</code>) s'exécute sur Streamlit Cloud / Docker / poste local en raison de la limite serverless de 250 Mo sur Vercel.
+      </div>
+
+      <div id="browser-supabase-card" class="card" style="margin-bottom: 1.25rem;">
+        <h2>Connexion Supabase temps réel</h2>
+        <p class="muted">
+          Renseignez <code>SUPABASE_URL</code> et <code>SUPABASE_KEY</code> dans <strong>Vercel → Settings → Environment Variables</strong> (recommandé) ou connectez-vous directement depuis ce navigateur (stocké localement dans votre navigateur uniquement).
+        </p>
+        <div class="form-grid">
+          <div>
+            <label for="sb-url-input">SUPABASE_URL</label>
+            <input id="sb-url-input" type="url" placeholder="https://votre-projet.supabase.co" />
+          </div>
+          <div>
+            <label for="sb-key-input">Clé publique (sb_publishable_... / anon)</label>
+            <input id="sb-key-input" type="password" placeholder="sb_publishable_..." />
+          </div>
+          <div class="btn-row">
+            <button id="sb-save-btn" class="btn primary" type="button">Connecter</button>
+            <button id="sb-clear-btn" class="btn" type="button">Effacer</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="supabase-error" class="notice" style="display: none; border-color: rgba(239,68,68,0.45); color: #fca5a5;"></div>
+
+      <div class="kpi-grid">
+        <div class="card">
+          <div class="kpi-label">Alertes Supabase</div>
+          <div id="kpi-total-alerts" class="kpi-value">0</div>
+          <div class="kpi-sub">Total chargé (max 120)</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Alertes ouvertes</div>
+          <div id="kpi-open-alerts" class="kpi-value" style="color: #fcd34d;">0</div>
+          <div class="kpi-sub">Statut OPEN</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Critiques / Hautes</div>
+          <div id="kpi-critical-alerts" class="kpi-value" style="color: #fca5a5;">0</div>
+          <div class="kpi-sub">CRITICAL + HIGH</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Analyses enregistrées</div>
+          <div id="kpi-runs" class="kpi-value" style="color: #6ee7b7;">0</div>
+          <div class="kpi-sub">Table analysis_runs</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.25rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.85rem;">
+          <h2 style="margin:0;">Journal des alertes hybrides</h2>
+          <div class="btn-row">
+            <select id="filter-severity" style="width:auto;" aria-label="Filtrer par sévérité">
+              <option value="ALL">Toutes sévérités</option>
+              <option value="CRITICAL">CRITICAL</option>
+              <option value="HIGH">HIGH</option>
+              <option value="MEDIUM">MEDIUM</option>
+              <option value="LOW">LOW</option>
+            </select>
+            <select id="filter-status" style="width:auto;" aria-label="Filtrer par statut">
+              <option value="ALL">Tous statuts</option>
+              <option value="OPEN">OPEN</option>
+              <option value="ACKNOWLEDGED">ACKNOWLEDGED</option>
+              <option value="RESOLVED">RESOLVED</option>
+              <option value="FALSE_POSITIVE">FALSE_POSITIVE</option>
+            </select>
+            <button id="refresh-btn" class="btn primary" type="button">Actualiser</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID Alerte</th>
+                <th>Type d'attaque</th>
+                <th>Sévérité</th>
+                <th>Confiance</th>
+                <th>MITRE ATT&amp;CK</th>
+                <th>Dernière vue</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody id="alerts-tbody">
+              <tr><td colspan="7" class="muted">En attente de connexion Supabase…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Historique récent des exécutions (<span class="mono">analysis_runs</span>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Horodatage</th>
+                <th>Origine</th>
+                <th>Source</th>
+                <th>Événements / Détections</th>
+                <th>Moteur utilisé</th>
+              </tr>
+            </thead>
+            <tbody id="runs-tbody">
+              <tr><td colspan="5" class="muted">En attente de connexion Supabase…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 : EVALUATION SCIENTIFIQUE REELLE -->
+    <section id="tab-eval" class="panel">
+      <div class="kpi-grid">
+        <div class="card">
+          <div class="kpi-label">CICIDS2017 Réel — Exactitude</div>
+          <div class="kpi-value" style="color: #6ee7b7;">99,65 %</div>
+          <div class="kpi-sub">363 957 fenêtres de test · FAR 0,19 %</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">CICIDS2017 Réel — F1 / AUC</div>
+          <div class="kpi-value">99,64 %</div>
+          <div class="kpi-sub">AUC macro 0,9798 · FNR 1,27 %</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">UNSW-NB15 Réel — Exactitude</div>
+          <div class="kpi-value" style="color: #7dd3fc;">82,25 %</div>
+          <div class="kpi-sub">26 732 fenêtres de test · F1 81,61 %</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Réduction FAR (UNSW-NB15)</div>
+          <div class="kpi-value" style="color: #fcd34d;">3,58 %</div>
+          <div class="kpi-sub">vs 3,70 % CNN-LSTM &amp; 7,86 % Random Forest</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div id="chart-cicids-acc"></div>
+        </div>
+        <div class="card">
+          <div id="chart-unsw-far"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.25rem;">
+        <h2>CICIDS2017 Réel (8 fichiers Parquet · 363 957 fenêtres de test · <span class="mono">synthetic_mode = false</span>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Modèle</th>
+                <th>Accuracy</th>
+                <th>F1-score</th>
+                <th>FAR</th>
+                <th>FNR</th>
+                <th>AUC macro</th>
+              </tr>
+            </thead>
+            <tbody id="cicids-metrics-tbody"></tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin-top:0.75rem;">
+          Note scientifique : sur le schéma <code>-no-metadata</code> des fichiers Parquet (sans IP source ni port destination), <code>DDoS</code> atteint F1 = 99,86 % et <code>DoS Hulk</code> F1 = 99,25 %, tandis que <code>PortScan</code> (66,10 %) et <code>Bot</code> (60,95 %) sont pénalisés par l'absence de <code>Destination Port</code>.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>UNSW-NB15 Réel (2 fichiers CSV · 26 732 fenêtres de test · <span class="mono">synthetic_mode = false</span>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Modèle</th>
+                <th>Accuracy</th>
+                <th>F1-score</th>
+                <th>FAR</th>
+                <th>FNR</th>
+                <th>AUC macro</th>
+              </tr>
+            </thead>
+            <tbody id="unsw-metrics-tbody"></tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin-top:0.75rem;">
+          Décomposition de la réduction du FAR sur UNSW-NB15 : <strong>58,8 %</strong> par filtrage des alertes non couvertes à faible confiance (&lt; 0,60) et <strong>41,2 %</strong> par appui de normalité <code>R0</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : NOTEBOOK & RAPPORTS -->
+    <section id="tab-notebook" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Jupyter Notebook Scientifique Compilé</h2>
+          <p class="muted">
+            Contient l'exécution complète vérifiable (7 cellules, 19 graphiques Matplotlib embarqués, audit des données réelles, calibration des règles R0–R11, fusion L-BFGS-B et matrices de confusion).
+          </p>
+          <div class="btn-row">
+            <a class="btn primary" href="/notebook.html" target="_blank" rel="noopener">Ouvrir la version HTML interactive</a>
+            <a class="btn success" href="/CyberGuard_IDS_Hybride_Scientifique.ipynb" download>Télécharger le fichier .ipynb</a>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Rapports scientifiques détaillés (Phase 6)</h2>
+          <p class="muted">Rapports générés directement à partir des artefacts JSON/CSV d'évaluation sur données réelles.</p>
+          <div class="btn-row">
+            <a class="btn" href="/reports/RAPPORT_COMPARATIF_MODELES.md" download>Comparatif CICIDS vs UNSW (.md)</a>
+            <a class="btn" href="/reports/RAPPORT_EVALUATION_CICIDS2017.md" download>Rapport CICIDS2017 (.md)</a>
+            <a class="btn" href="/reports/RAPPORT_EVALUATION_UNSW_NB15.md" download>Rapport UNSW-NB15 (.md)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 4 : ARCHITECTURE & REGLES -->
+    <section id="tab-arch" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Base de règles expertes (R0–R11)</h2>
+          <ul style="padding-left: 1.15rem; margin: 0;">
+            <li><strong>R0</strong> — Profil de normalité (quantiles sur fenêtres bénignes pures)</li>
+            <li><strong>R1</strong> — <code>PortScan</code> (<code>Flow Duration</code>, <code>Total Fwd Packets</code>, <code>SYN Flag Count</code>, <code>Flow Packets/s</code>)</li>
+            <li><strong>R2</strong> — <code>DDoS</code> (<code>Flow Packets/s</code>, <code>Total Fwd Packets</code>, <code>Flow Bytes/s</code>, <code>Flow Duration</code>)</li>
+            <li><strong>R3</strong> — <code>DoS lent</code> (<code>Flow Duration</code> élevé, <code>Flow Bytes/s</code> faible, <code>FIN Flag Count</code>)</li>
+            <li><strong>R4 / R5 / R6</strong> — <code>FTP-Patator</code>, <code>SSH-Patator</code>, <code>Bot</code></li>
+            <li><strong>R7 / R8</strong> — <code>DoS Hulk</code>, <code>DoS GoldenEye</code></li>
+            <li><strong>R9 / R10 / R11</strong> — <code>Reconnaissance</code>, <code>DoS</code>, <code>Exploits</code> (UNSW-NB15)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Référentiel MITRE ATT&amp;CK intégré</h2>
+          <ul style="padding-left: 1.15rem; margin: 0;">
+            <li><strong>T1046</strong> (TA0007 Discovery) — Network Service Discovery</li>
+            <li><strong>T1110 / T1110.001</strong> (TA0006 Credential Access) — Brute Force / Password Guessing</li>
+            <li><strong>T1498</strong> (TA0040 Impact) — Network Denial of Service</li>
+            <li><strong>T1499</strong> (TA0040 Impact) — Endpoint Denial of Service</li>
+            <li><strong>T1071</strong> (TA0011 Command and Control) — Application Layer Protocol</li>
+            <li><strong>T1190</strong> (TA0001 Initial Access) — Exploit Public-Facing Application</li>
+            <li><strong>T1059.007 / T1083</strong> — Execution (JS/XSS) &amp; File/Directory Discovery</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>CyberGuard IDS Hybride · Dépôt GitHub : <a href="https://github.com/Awono-237/Cyberguard" target="_blank" rel="noopener">Awono-237/Cyberguard</a></span>
+      <span>Moteur Streamlit + TensorFlow 2.21.0 · Portail Vercel + Supabase</span>
+    </footer>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
