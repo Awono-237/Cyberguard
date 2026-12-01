@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "installCommand": "echo skip-install",
   "buildCommand": "mkdir -p public/reports && cp docs/CyberGuard_IDS_Hybride_Scientifique.html public/notebook.html && cp CyberGuard_IDS_Hybride_Scientifique.ipynb public/CyberGuard_IDS_Hybride_Scientifique.ipynb && cp docs/RAPPORT_*.md public/reports/",
   "outputDirectory": "public",
   "cleanUrls": true

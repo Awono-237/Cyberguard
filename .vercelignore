@@ -1,0 +1,21 @@
+# Exclut le runtime Python/TensorFlow pour éviter la détection zero-config Python de Vercel
+app.py
+requirements.txt
+ids_hybride_cnn_lstm.py
+cyberguard/
+config/
+lab/
+models/
+data/
+reports/
+scripts/
+tests/
+.venv/
+venv/
+.streamlit/
+.pytest_cache/
+__pycache__/
+.env
+.env.*
+*.db
+*.log
