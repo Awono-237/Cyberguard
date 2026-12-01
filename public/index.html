@@ -86,8 +86,14 @@
 
       <div class="card" style="margin-bottom: 1.25rem;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.85rem;">
-          <h2 style="margin:0;">Journal des alertes hybrides</h2>
+          <div>
+            <h2 style="margin:0;">Journal des alertes — Appareils connectés &amp; Capteurs réseau</h2>
+            <p class="muted" style="margin:0.2rem 0 0;">Flux collectés depuis les appareils connectés et analyses hybrides enregistrées dans Supabase.</p>
+          </div>
           <div class="btn-row">
+            <select id="filter-origin" style="width:auto;" aria-label="Filtrer par origine">
+              <option value="ALL">Toutes origines</option>
+            </select>
             <select id="filter-severity" style="width:auto;" aria-label="Filtrer par sévérité">
               <option value="ALL">Toutes sévérités</option>
               <option value="CRITICAL">CRITICAL</option>
@@ -110,16 +116,18 @@
             <thead>
               <tr>
                 <th>ID Alerte</th>
+                <th>Origine</th>
+                <th>Appareil / Flux</th>
                 <th>Type d'attaque</th>
                 <th>Sévérité</th>
-                <th>Confiance</th>
+                <th>Confiance / Règle</th>
                 <th>MITRE ATT&amp;CK</th>
-                <th>Dernière vue</th>
+                <th>Dernière vue (Occ.)</th>
                 <th>Statut</th>
               </tr>
             </thead>
             <tbody id="alerts-tbody">
-              <tr><td colspan="7" class="muted">En attente de connexion Supabase…</td></tr>
+              <tr><td colspan="9" class="muted">En attente de connexion Supabase…</td></tr>
             </tbody>
           </table>
         </div>

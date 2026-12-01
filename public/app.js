@@ -117,19 +117,46 @@ function renderKpis(alerts, runs) {
   document.getElementById("kpi-runs").textContent = String(runs.length);
 }
 
+function populateOriginFilter(alerts) {
+  const select = document.getElementById("filter-origin");
+  if (!select) return;
+  const previous = select.value || "ALL";
+  const origins = Array.from(
+    new Set(alerts.map((a) => String(a.origin || "").trim()).filter(Boolean))
+  ).sort();
+  select.innerHTML = `<option value="ALL">Toutes origines</option>` +
+    origins.map((o) => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("");
+  if (origins.includes(previous)) {
+    select.value = previous;
+  }
+}
+
+function formatDeviceEndpoint(alertRow) {
+  const src = alertRow.src_ip ? String(alertRow.src_ip) : "";
+  const dst = alertRow.dst_ip ? String(alertRow.dst_ip) : "";
+  const port = alertRow.dst_port !== null && alertRow.dst_port !== undefined ? `:${alertRow.dst_port}` : "";
+  const ep = alertRow.endpoint ? ` (${alertRow.endpoint})` : "";
+  if (src && dst) return `${src} -> ${dst}${port}${ep}`;
+  if (src) return `${src}${ep}`;
+  if (dst) return `${dst}${port}${ep}`;
+  return alertRow.endpoint ? String(alertRow.endpoint) : "Capteur réseau";
+}
+
 function renderAlertsTable() {
   const tbody = document.getElementById("alerts-tbody");
+  const filterOrigin = document.getElementById("filter-origin").value;
   const filterSev = document.getElementById("filter-severity").value;
   const filterStatus = document.getElementById("filter-status").value;
 
   const filtered = currentAlerts.filter((a) => {
+    if (filterOrigin !== "ALL" && String(a.origin || "") !== filterOrigin) return false;
     if (filterSev !== "ALL" && a.severity !== filterSev) return false;
     if (filterStatus !== "ALL" && a.status !== filterStatus) return false;
     return true;
   });
 
   if (filtered.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7" class="muted">Aucune alerte trouvée pour les filtres actuels.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="9" class="muted">Aucune alerte trouvée pour les filtres actuels.</td></tr>`;
     return;
   }
 
@@ -137,18 +164,25 @@ function renderAlertsTable() {
     .slice(0, 60)
     .map((a) => {
       const conf = Number(a.confidence || 0).toFixed(2);
+      const rule = a.rule_id ? ` · ${escapeHtml(a.rule_id)}` : "";
       const sev = escapeHtml(a.severity || "MEDIUM");
       const mitre = escapeHtml(a.mitre_technique_id || "—");
       const st = escapeHtml(a.status || "OPEN");
       const id = escapeHtml(a.alert_id || "");
+      const origin = escapeHtml(a.origin || "NETWORK");
+      const device = escapeHtml(formatDeviceEndpoint(a));
+      const occ = Number(a.occurrence_count || 1);
+      const seen = escapeHtml(String(a.last_seen || a.timestamp || "").slice(0, 19).replace("T", " "));
       return `
         <tr>
           <td class="mono">${id}</td>
+          <td><span class="pill info" style="padding:0.15rem 0.5rem; font-size:0.75rem;">${origin}</span></td>
+          <td class="mono">${device}</td>
           <td>${escapeHtml(a.attack_type || "")}</td>
           <td><span class="badge sev-${sev}">${sev}</span></td>
-          <td class="mono">${conf}</td>
+          <td class="mono">${conf}${rule}</td>
           <td class="mono">${mitre}</td>
-          <td class="mono">${escapeHtml(String(a.last_seen || a.timestamp || "").slice(0, 19).replace("T", " "))}</td>
+          <td class="mono">${seen} (x${occ})</td>
           <td>
             <select class="status-select" data-alert-id="${id}" aria-label="Statut ${id}">
               ${["OPEN", "ACKNOWLEDGED", "RESOLVED", "FALSE_POSITIVE"]
@@ -262,6 +296,7 @@ async function refreshLiveSupabase() {
     ]);
     currentAlerts = Array.isArray(alerts) ? alerts : [];
     currentRuns = Array.isArray(runs) ? runs : [];
+    populateOriginFilter(currentAlerts);
     renderKpis(currentAlerts, currentRuns);
     renderAlertsTable();
     renderRunsTable(currentRuns);
@@ -321,6 +356,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderBarComparisonSvg("chart-cicids-acc", "CICIDS2017 Réel — Exactitude (%)", REAL_METRICS.cicids, "acc");
   renderBarComparisonSvg("chart-unsw-far", "UNSW-NB15 Réel — Taux de faux positifs FAR (%)", REAL_METRICS.unsw, "far");
 
+  document.getElementById("filter-origin").addEventListener("change", renderAlertsTable);
   document.getElementById("filter-severity").addEventListener("change", renderAlertsTable);
   document.getElementById("filter-status").addEventListener("change", renderAlertsTable);
   document.getElementById("refresh-btn").addEventListener("click", refreshLiveSupabase);
