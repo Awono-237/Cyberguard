@@ -103,6 +103,18 @@ h3 { font-size: clamp(1.02rem, 1.5vw, 1.3rem) !important; }
         min-height: 2.6rem !important;
     }
 }
+
+/* Masque la barre d'outils en haut à droite (File change, Rerun, Always rerun, menu Streamlit) */
+[data-testid="stToolbar"],
+[data-testid="stToolbarActions"],
+[data-testid="stAppDeployButton"],
+[data-testid="stMainMenu"],
+[data-testid="stStatusWidget"],
+#MainMenu,
+footer {
+    display: none !important;
+    visibility: hidden !important;
+}
 </style>
 """
 
