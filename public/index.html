@@ -3,99 +3,246 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CyberGuard — Portail SOC &amp; IDS Hybride Scientifique</title>
+  <title>CyberGuard — Détection Hybride d'Intrusions</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <div class="brand-badge">CG</div>
-        <div>
-          <h1>CyberGuard SOC — IDS Hybride Intelligent</h1>
-          <p>CNN-LSTM + Règles expertes (R0–R11) · MITRE ATT&amp;CK · Supabase Live</p>
+  <div class="mobile-bar">
+    <strong>🛡️ CyberGuard</strong>
+    <button id="mobile-menu-btn" class="mobile-toggle" type="button">☰ Menu</button>
+  </div>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <h1>🛡️ CyberGuard</h1>
+        <p class="sidebar-caption">IDS Hybride CNN-LSTM + Règles expertes</p>
+      </div>
+
+      <div>
+        <div class="nav-label">Navigation</div>
+        <nav class="nav-list" aria-label="Navigation CyberGuard">
+          <button class="nav-item active" data-page="overview" type="button"><span class="radio-dot"></span><span>Tableau de bord</span></button>
+          <button class="nav-item" data-page="network" type="button"><span class="radio-dot"></span><span>Surveillance réseau</span></button>
+          <button class="nav-item" data-page="web" type="button"><span class="radio-dot"></span><span>Surveillance web</span></button>
+          <button class="nav-item" data-page="alerts" type="button"><span class="radio-dot"></span><span>Gestion des alertes</span></button>
+          <button class="nav-item" data-page="mitre" type="button"><span class="radio-dot"></span><span>Référentiel MITRE ATT&amp;CK</span></button>
+          <button class="nav-item" data-page="eval" type="button"><span class="radio-dot"></span><span>Évaluation des performances</span></button>
+          <button class="nav-item" data-page="settings" type="button"><span class="radio-dot"></span><span>Paramètres &amp; Laboratoire</span></button>
+        </nav>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="sys-card">
+        <h3>État du système</h3>
+        <p class="sys-line">Modèles IA : <code>cicids, unsw</code></p>
+        <p class="sys-line">Alertes enregistrées : <code id="sb-alerts-count">0</code> (Crit/High : <code id="sb-crit-high">0</code>)</p>
+        <p class="sys-line">Synchronisation : <code id="sb-sync-state">En attente</code></p>
+        <button id="sidebar-refresh-btn" class="btn full" type="button" style="margin-top:0.6rem;">Actualiser les données</button>
+      </div>
+
+      <p class="sidebar-caption">
+        Parcours recommandé : 1) Paramètres → 2) Surveillance réseau/web → 3) Alertes &amp; MITRE.
+      </p>
+    </aside>
+
+    <main class="main">
+      <!-- PAGE 1 : TABLEAU DE BORD -->
+      <section id="page-overview" class="page active">
+        <h2 class="page-title">Tableau de bord — Supervision CyberGuard</h2>
+        <p class="page-subtitle">Vue consolidée des flux analysés, détections actives et notifications enregistrées.</p>
+
+        <div id="connect-prompt" class="alert-banner warn" style="display:none;">
+          <span>Connectez votre source de données pour afficher les événements et alertes en temps réel.</span>
+          <button id="goto-settings-btn" class="btn primary" type="button">Configurer dans Paramètres</button>
         </div>
-      </div>
-      <div class="status-pills">
-        <span class="pill info">Portail Vercel · Responsive</span>
-        <span id="supabase-pill" class="pill warn">Vérification Supabase…</span>
-      </div>
-    </div>
-  </header>
 
-  <main class="container">
-    <nav class="tabs" aria-label="Sections principales">
-      <button class="tab-btn active" data-tab="soc">1. Monitoring SOC Live</button>
-      <button class="tab-btn" data-tab="eval">2. Résultats Réels (Phase 6)</button>
-      <button class="tab-btn" data-tab="notebook">3. Notebook &amp; Rapports</button>
-      <button class="tab-btn" data-tab="arch">4. Architecture &amp; Règles</button>
-    </nav>
-
-    <!-- ONGLET 1 : SOC LIVE SUPABASE -->
-    <section id="tab-soc" class="panel active">
-      <div class="notice">
-        <strong>Architecture déployée :</strong> Ce portail Vercel héberge l'interface SOC réactive connectée à votre base <strong>Supabase</strong> ainsi que le <strong>Notebook scientifique compilé</strong>.
-        Le moteur d'inférence Python lourd (<code>TensorFlow 2.21.0</code> + <code>Streamlit</code> dans <code>app.py</code>) s'exécute sur Streamlit Cloud / Docker / poste local en raison de la limite serverless de 250 Mo sur Vercel.
-      </div>
-
-      <div id="browser-supabase-card" class="card" style="margin-bottom: 1.25rem;">
-        <h2>Connexion Supabase temps réel</h2>
-        <p class="muted">
-          Renseignez <code>SUPABASE_URL</code> et <code>SUPABASE_KEY</code> dans <strong>Vercel → Settings → Environment Variables</strong> (recommandé) ou connectez-vous directement depuis ce navigateur (stocké localement dans votre navigateur uniquement).
-        </p>
-        <div class="form-grid">
+        <div class="box kpi-bar">
           <div>
-            <label for="sb-url-input">SUPABASE_URL</label>
-            <input id="sb-url-input" type="url" placeholder="https://votre-projet.supabase.co" />
+            <div class="kpi-title">Événements analysés</div>
+            <div id="kpi-events" class="kpi-val">0</div>
           </div>
           <div>
-            <label for="sb-key-input">Clé publique (sb_publishable_... / anon)</label>
-            <input id="sb-key-input" type="password" placeholder="sb_publishable_..." />
+            <div class="kpi-title">Alertes enregistrées</div>
+            <div id="kpi-alerts" class="kpi-val">0</div>
           </div>
+          <div>
+            <div class="kpi-title">Critiques / Élevées</div>
+            <div id="kpi-crithigh" class="kpi-val">0 / 0</div>
+          </div>
+          <div>
+            <div class="kpi-title">Réseau / Web</div>
+            <div id="kpi-netweb" class="kpi-val">0 / 0</div>
+          </div>
+          <div>
+            <div class="kpi-title">Simulation / Dataset</div>
+            <div id="kpi-simds" class="kpi-val">0 / 0</div>
+          </div>
+        </div>
+
+        <div class="st-tabs" role="tablist">
+          <button class="st-tab active" data-subtab="viz" type="button">📊 Synthèse visuelle</button>
+          <button class="st-tab" data-subtab="recent" type="button">🚨 Dernières alertes (<span id="recent-count">0</span>)</button>
+          <button class="st-tab" data-subtab="runs" type="button">🧾 Journal des analyses (<span id="runs-count">0</span>)</button>
+        </div>
+
+        <div id="subtab-viz" class="subtab-panel active">
+          <div class="grid-2" style="margin-bottom: 1rem;">
+            <div class="chart-box">
+              <div class="chart-paper" id="chart-severity"></div>
+            </div>
+            <div class="chart-box">
+              <div class="chart-paper" id="chart-origin"></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="chart-box">
+              <div class="chart-paper" id="chart-attacks"></div>
+            </div>
+            <div class="chart-box">
+              <div class="chart-paper" id="chart-timeline"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="subtab-recent" class="subtab-panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Horodatage</th>
+                  <th>Origine</th>
+                  <th>Gravité</th>
+                  <th>Type d'attaque</th>
+                  <th>Confiance</th>
+                  <th>Source IP</th>
+                  <th>MITRE</th>
+                  <th>Occ.</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="recent-tbody">
+                <tr><td colspan="9" class="muted">Aucune alerte récente.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="subtab-runs" class="subtab-panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Horodatage</th>
+                  <th>Origine</th>
+                  <th>Source</th>
+                  <th>Événements</th>
+                  <th>Détections</th>
+                  <th>Moteur</th>
+                </tr>
+              </thead>
+              <tbody id="runs-tbody">
+                <tr><td colspan="6" class="muted">Aucune analyse enregistrée.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2 : SURVEILLANCE RESEAU -->
+      <section id="page-network" class="page">
+        <h2 class="page-title">Surveillance réseau — Détections &amp; Flux</h2>
+        <p class="page-subtitle">Suivi des flux réseau collectés depuis les appareils connectés et analyse rapide de fichiers CSV.</p>
+
+        <div class="box">
+          <h3 style="margin-top:0;">Inspection rapide d'un fichier de flux (CSV)</h3>
           <div class="btn-row">
-            <button id="sb-save-btn" class="btn primary" type="button">Connecter</button>
-            <button id="sb-clear-btn" class="btn" type="button">Effacer</button>
+            <input id="net-csv-input" type="file" accept=".csv" style="max-width:360px;" />
+            <button id="net-scan-btn" class="btn primary" type="button">Analyser les flux</button>
+          </div>
+          <p id="net-scan-result" class="muted" style="margin-top:0.75rem;"></p>
+        </div>
+
+        <div class="box">
+          <h3 style="margin-top:0;">Alertes réseau enregistrées</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Horodatage</th>
+                  <th>Appareil / Flux</th>
+                  <th>Type d'attaque</th>
+                  <th>Gravité</th>
+                  <th>Confiance</th>
+                  <th>MITRE</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="net-alerts-tbody">
+                <tr><td colspan="7" class="muted">Aucune alerte réseau chargée.</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div id="supabase-error" class="notice" style="display: none; border-color: rgba(239,68,68,0.45); color: #fca5a5;"></div>
+      <!-- PAGE 3 : SURVEILLANCE WEB -->
+      <section id="page-web" class="page">
+        <h2 class="page-title">Surveillance web — Protection applicative HTTP</h2>
+        <p class="page-subtitle">Détection des attaques SQLi, XSS, Path Traversal et Force Brute HTTP sur les requêtes enregistrées.</p>
 
-      <div class="kpi-grid">
-        <div class="card">
-          <div class="kpi-label">Alertes Supabase</div>
-          <div id="kpi-total-alerts" class="kpi-value">0</div>
-          <div class="kpi-sub">Total chargé (max 120)</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Alertes ouvertes</div>
-          <div id="kpi-open-alerts" class="kpi-value" style="color: #fcd34d;">0</div>
-          <div class="kpi-sub">Statut OPEN</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Critiques / Hautes</div>
-          <div id="kpi-critical-alerts" class="kpi-value" style="color: #fca5a5;">0</div>
-          <div class="kpi-sub">CRITICAL + HIGH</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Analyses enregistrées</div>
-          <div id="kpi-runs" class="kpi-value" style="color: #6ee7b7;">0</div>
-          <div class="kpi-sub">Table analysis_runs</div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom: 1.25rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.85rem;">
-          <div>
-            <h2 style="margin:0;">Journal des alertes — Appareils connectés &amp; Capteurs réseau</h2>
-            <p class="muted" style="margin:0.2rem 0 0;">Flux collectés depuis les appareils connectés et analyses hybrides enregistrées dans Supabase.</p>
+        <div class="box">
+          <h3 style="margin-top:0;">Tester une requête HTTP</h3>
+          <div class="form-grid" style="margin-bottom:0.75rem;">
+            <div>
+              <label for="web-url-input">URL / Paramètre</label>
+              <input id="web-url-input" type="text" placeholder="/login?user=admin' OR 1=1--" />
+            </div>
+            <div>
+              <label for="web-ua-input">User-Agent / Charge utile</label>
+              <input id="web-ua-input" type="text" placeholder="Mozilla/5.0 ou <script>alert(1)</script>" />
+            </div>
           </div>
-          <div class="btn-row">
+          <button id="web-test-btn" class="btn primary" type="button">Analyser la requête</button>
+          <p id="web-test-result" class="muted" style="margin-top:0.75rem;"></p>
+        </div>
+
+        <div class="box">
+          <h3 style="margin-top:0;">Alertes web enregistrées</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Horodatage</th>
+                  <th>Endpoint / Source</th>
+                  <th>Type d'attaque</th>
+                  <th>Gravité</th>
+                  <th>Confiance</th>
+                  <th>MITRE</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="web-alerts-tbody">
+                <tr><td colspan="7" class="muted">Aucune alerte web chargée.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4 : GESTION DES ALERTES -->
+      <section id="page-alerts" class="page">
+        <h2 class="page-title">Gestion des alertes</h2>
+        <p class="page-subtitle">Filtrage, qualification et suivi des incidents détectés.</p>
+
+        <div class="box">
+          <div class="btn-row" style="margin-bottom:0.9rem;">
             <select id="filter-origin" style="width:auto;" aria-label="Filtrer par origine">
               <option value="ALL">Toutes origines</option>
             </select>
-            <select id="filter-severity" style="width:auto;" aria-label="Filtrer par sévérité">
-              <option value="ALL">Toutes sévérités</option>
+            <select id="filter-severity" style="width:auto;" aria-label="Filtrer par gravité">
+              <option value="ALL">Toutes gravités</option>
               <option value="CRITICAL">CRITICAL</option>
               <option value="HIGH">HIGH</option>
               <option value="MEDIUM">MEDIUM</option>
@@ -108,191 +255,146 @@
               <option value="RESOLVED">RESOLVED</option>
               <option value="FALSE_POSITIVE">FALSE_POSITIVE</option>
             </select>
-            <button id="refresh-btn" class="btn primary" type="button">Actualiser</button>
+            <button id="alerts-refresh-btn" class="btn primary" type="button">Actualiser</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Alerte</th>
+                  <th>Origine</th>
+                  <th>Appareil / Flux</th>
+                  <th>Type d'attaque</th>
+                  <th>Gravité</th>
+                  <th>Confiance</th>
+                  <th>MITRE</th>
+                  <th>Dernière vue</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="alerts-tbody">
+                <tr><td colspan="9" class="muted">Aucune alerte chargée.</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ID Alerte</th>
-                <th>Origine</th>
-                <th>Appareil / Flux</th>
-                <th>Type d'attaque</th>
-                <th>Sévérité</th>
-                <th>Confiance / Règle</th>
-                <th>MITRE ATT&amp;CK</th>
-                <th>Dernière vue (Occ.)</th>
-                <th>Statut</th>
-              </tr>
-            </thead>
-            <tbody id="alerts-tbody">
-              <tr><td colspan="9" class="muted">En attente de connexion Supabase…</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+      </section>
 
-      <div class="card">
-        <h2>Historique récent des exécutions (<span class="mono">analysis_runs</span>)</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Horodatage</th>
-                <th>Origine</th>
-                <th>Source</th>
-                <th>Événements / Détections</th>
-                <th>Moteur utilisé</th>
-              </tr>
-            </thead>
-            <tbody id="runs-tbody">
-              <tr><td colspan="5" class="muted">En attente de connexion Supabase…</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+      <!-- PAGE 5 : MITRE ATT&CK -->
+      <section id="page-mitre" class="page">
+        <h2 class="page-title">Référentiel MITRE ATT&amp;CK</h2>
+        <p class="page-subtitle">Cartographie des tactiques et techniques associées aux détections CyberGuard.</p>
 
-    <!-- ONGLET 2 : EVALUATION SCIENTIFIQUE REELLE -->
-    <section id="tab-eval" class="panel">
-      <div class="kpi-grid">
-        <div class="card">
-          <div class="kpi-label">CICIDS2017 Réel — Exactitude</div>
-          <div class="kpi-value" style="color: #6ee7b7;">99,65 %</div>
-          <div class="kpi-sub">363 957 fenêtres de test · FAR 0,19 %</div>
+        <div class="box">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Technique</th>
+                  <th>Nom technique</th>
+                  <th>Tactique</th>
+                  <th>Description</th>
+                  <th>Détections actives</th>
+                </tr>
+              </thead>
+              <tbody id="mitre-tbody"></tbody>
+            </table>
+          </div>
         </div>
-        <div class="card">
-          <div class="kpi-label">CICIDS2017 Réel — F1 / AUC</div>
-          <div class="kpi-value">99,64 %</div>
-          <div class="kpi-sub">AUC macro 0,9798 · FNR 1,27 %</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">UNSW-NB15 Réel — Exactitude</div>
-          <div class="kpi-value" style="color: #7dd3fc;">82,25 %</div>
-          <div class="kpi-sub">26 732 fenêtres de test · F1 81,61 %</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Réduction FAR (UNSW-NB15)</div>
-          <div class="kpi-value" style="color: #fcd34d;">3,58 %</div>
-          <div class="kpi-sub">vs 3,70 % CNN-LSTM &amp; 7,86 % Random Forest</div>
-        </div>
-      </div>
+      </section>
 
-      <div class="grid-2">
-        <div class="card">
-          <div id="chart-cicids-acc"></div>
-        </div>
-        <div class="card">
-          <div id="chart-unsw-far"></div>
-        </div>
-      </div>
+      <!-- PAGE 6 : EVALUATION DES PERFORMANCES -->
+      <section id="page-eval" class="page">
+        <h2 class="page-title">Évaluation des performances scientifiques</h2>
+        <p class="page-subtitle">Résultats expérimentaux réels sur CICIDS2017 (363 957 fenêtres) et UNSW-NB15 (26 732 fenêtres).</p>
 
-      <div class="card" style="margin-bottom: 1.25rem;">
-        <h2>CICIDS2017 Réel (8 fichiers Parquet · 363 957 fenêtres de test · <span class="mono">synthetic_mode = false</span>)</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Modèle</th>
-                <th>Accuracy</th>
-                <th>F1-score</th>
-                <th>FAR</th>
-                <th>FNR</th>
-                <th>AUC macro</th>
-              </tr>
-            </thead>
-            <tbody id="cicids-metrics-tbody"></tbody>
-          </table>
+        <div class="box kpi-bar" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+          <div>
+            <div class="kpi-title">CICIDS2017 — Exactitude</div>
+            <div class="kpi-val" style="color:#6ee7b7;">99,65 %</div>
+          </div>
+          <div>
+            <div class="kpi-title">CICIDS2017 — FAR / AUC</div>
+            <div class="kpi-val">0,19 % / 0,98</div>
+          </div>
+          <div>
+            <div class="kpi-title">UNSW-NB15 — Exactitude</div>
+            <div class="kpi-val" style="color:#93c5fd;">82,25 %</div>
+          </div>
+          <div>
+            <div class="kpi-title">UNSW-NB15 — FAR Hybride</div>
+            <div class="kpi-val" style="color:#fde047;">3,58 %</div>
+          </div>
         </div>
-        <p class="muted" style="margin-top:0.75rem;">
-          Note scientifique : sur le schéma <code>-no-metadata</code> des fichiers Parquet (sans IP source ni port destination), <code>DDoS</code> atteint F1 = 99,86 % et <code>DoS Hulk</code> F1 = 99,25 %, tandis que <code>PortScan</code> (66,10 %) et <code>Bot</code> (60,95 %) sont pénalisés par l'absence de <code>Destination Port</code>.
-        </p>
-      </div>
 
-      <div class="card">
-        <h2>UNSW-NB15 Réel (2 fichiers CSV · 26 732 fenêtres de test · <span class="mono">synthetic_mode = false</span>)</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Modèle</th>
-                <th>Accuracy</th>
-                <th>F1-score</th>
-                <th>FAR</th>
-                <th>FNR</th>
-                <th>AUC macro</th>
-              </tr>
-            </thead>
-            <tbody id="unsw-metrics-tbody"></tbody>
-          </table>
-        </div>
-        <p class="muted" style="margin-top:0.75rem;">
-          Décomposition de la réduction du FAR sur UNSW-NB15 : <strong>58,8 %</strong> par filtrage des alertes non couvertes à faible confiance (&lt; 0,60) et <strong>41,2 %</strong> par appui de normalité <code>R0</code>.
-        </p>
-      </div>
-    </section>
-
-    <!-- ONGLET 3 : NOTEBOOK & RAPPORTS -->
-    <section id="tab-notebook" class="panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>Jupyter Notebook Scientifique Compilé</h2>
-          <p class="muted">
-            Contient l'exécution complète vérifiable (7 cellules, 19 graphiques Matplotlib embarqués, audit des données réelles, calibration des règles R0–R11, fusion L-BFGS-B et matrices de confusion).
-          </p>
+        <div class="box">
+          <h3 style="margin-top:0;">Notebook scientifique &amp; Rapports téléchargeables</h3>
           <div class="btn-row">
-            <a class="btn primary" href="/notebook.html" target="_blank" rel="noopener">Ouvrir la version HTML interactive</a>
-            <a class="btn success" href="/CyberGuard_IDS_Hybride_Scientifique.ipynb" download>Télécharger le fichier .ipynb</a>
+            <a class="btn primary" href="/notebook.html" target="_blank" rel="noopener">Ouvrir le Notebook compilé (HTML)</a>
+            <a class="btn" href="/CyberGuard_IDS_Hybride_Scientifique.ipynb" download>Télécharger le Notebook (.ipynb)</a>
+            <a class="btn" href="/reports/RAPPORT_COMPARATIF_MODELES.md" download>Comparatif (.md)</a>
+            <a class="btn" href="/reports/RAPPORT_EVALUATION_CICIDS2017.md" download>CICIDS2017 (.md)</a>
+            <a class="btn" href="/reports/RAPPORT_EVALUATION_UNSW_NB15.md" download>UNSW-NB15 (.md)</a>
           </div>
         </div>
-        <div class="card">
-          <h2>Rapports scientifiques détaillés (Phase 6)</h2>
-          <p class="muted">Rapports générés directement à partir des artefacts JSON/CSV d'évaluation sur données réelles.</p>
+
+        <div class="box">
+          <h3 style="margin-top:0;">Comparatif CICIDS2017 (données réelles)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Approche</th><th>Accuracy</th><th>F1-score</th><th>FAR</th><th>FNR</th><th>AUC macro</th></tr>
+              </thead>
+              <tbody id="cicids-metrics-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3 style="margin-top:0;">Comparatif UNSW-NB15 (données réelles)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Approche</th><th>Accuracy</th><th>F1-score</th><th>FAR</th><th>FNR</th><th>AUC macro</th></tr>
+              </thead>
+              <tbody id="unsw-metrics-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 7 : PARAMETRES -->
+      <section id="page-settings" class="page">
+        <h2 class="page-title">Paramètres &amp; Connexion aux données</h2>
+        <p class="page-subtitle">Configuration de la connexion de supervision en temps réel.</p>
+
+        <div id="settings-conn-box" class="box">
+          <h3 style="margin-top:0;">Source de données distante</h3>
+          <p id="settings-conn-desc" class="muted">Renseignez l'adresse de votre projet et la clé d'accès publique pour charger les alertes en temps réel.</p>
+          <div class="form-grid" style="margin-bottom:0.85rem;">
+            <div>
+              <label for="sb-url-input">Adresse du service de données</label>
+              <input id="sb-url-input" type="url" placeholder="https://votre-projet.supabase.co" />
+            </div>
+            <div>
+              <label for="sb-key-input">Clé d'accès</label>
+              <input id="sb-key-input" type="password" placeholder="sb_publishable_..." />
+            </div>
+          </div>
           <div class="btn-row">
-            <a class="btn" href="/reports/RAPPORT_COMPARATIF_MODELES.md" download>Comparatif CICIDS vs UNSW (.md)</a>
-            <a class="btn" href="/reports/RAPPORT_EVALUATION_CICIDS2017.md" download>Rapport CICIDS2017 (.md)</a>
-            <a class="btn" href="/reports/RAPPORT_EVALUATION_UNSW_NB15.md" download>Rapport UNSW-NB15 (.md)</a>
+            <button id="sb-save-btn" class="btn primary" type="button">Enregistrer et connecter</button>
+            <button id="sb-clear-btn" class="btn" type="button">Déconnecter</button>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ONGLET 4 : ARCHITECTURE & REGLES -->
-    <section id="tab-arch" class="panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>Base de règles expertes (R0–R11)</h2>
-          <ul style="padding-left: 1.15rem; margin: 0;">
-            <li><strong>R0</strong> — Profil de normalité (quantiles sur fenêtres bénignes pures)</li>
-            <li><strong>R1</strong> — <code>PortScan</code> (<code>Flow Duration</code>, <code>Total Fwd Packets</code>, <code>SYN Flag Count</code>, <code>Flow Packets/s</code>)</li>
-            <li><strong>R2</strong> — <code>DDoS</code> (<code>Flow Packets/s</code>, <code>Total Fwd Packets</code>, <code>Flow Bytes/s</code>, <code>Flow Duration</code>)</li>
-            <li><strong>R3</strong> — <code>DoS lent</code> (<code>Flow Duration</code> élevé, <code>Flow Bytes/s</code> faible, <code>FIN Flag Count</code>)</li>
-            <li><strong>R4 / R5 / R6</strong> — <code>FTP-Patator</code>, <code>SSH-Patator</code>, <code>Bot</code></li>
-            <li><strong>R7 / R8</strong> — <code>DoS Hulk</code>, <code>DoS GoldenEye</code></li>
-            <li><strong>R9 / R10 / R11</strong> — <code>Reconnaissance</code>, <code>DoS</code>, <code>Exploits</code> (UNSW-NB15)</li>
-          </ul>
+        <div class="box">
+          <h3 style="margin-top:0;">État général du service</h3>
+          <p class="muted" style="margin:0;">Modèles chargés : <strong>CICIDS2017</strong> et <strong>UNSW-NB15</strong> · Cartographie MITRE ATT&amp;CK active.</p>
         </div>
-        <div class="card">
-          <h2>Référentiel MITRE ATT&amp;CK intégré</h2>
-          <ul style="padding-left: 1.15rem; margin: 0;">
-            <li><strong>T1046</strong> (TA0007 Discovery) — Network Service Discovery</li>
-            <li><strong>T1110 / T1110.001</strong> (TA0006 Credential Access) — Brute Force / Password Guessing</li>
-            <li><strong>T1498</strong> (TA0040 Impact) — Network Denial of Service</li>
-            <li><strong>T1499</strong> (TA0040 Impact) — Endpoint Denial of Service</li>
-            <li><strong>T1071</strong> (TA0011 Command and Control) — Application Layer Protocol</li>
-            <li><strong>T1190</strong> (TA0001 Initial Access) — Exploit Public-Facing Application</li>
-            <li><strong>T1059.007 / T1083</strong> — Execution (JS/XSS) &amp; File/Directory Discovery</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <span>CyberGuard IDS Hybride · Dépôt GitHub : <a href="https://github.com/Awono-237/Cyberguard" target="_blank" rel="noopener">Awono-237/Cyberguard</a></span>
-      <span>Moteur Streamlit + TensorFlow 2.21.0 · Portail Vercel + Supabase</span>
-    </footer>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <script src="/app.js"></script>
 </body>

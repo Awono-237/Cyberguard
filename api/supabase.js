@@ -54,10 +54,10 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({ error: "Table non autorisée." });
       }
 
-      const limitRaw = Number(query.limit || 100);
+      const limitRaw = Number(query.limit || 250);
       const limit = Number.isFinite(limitRaw)
-        ? Math.min(Math.max(Math.trunc(limitRaw), 1), 250)
-        : 100;
+        ? Math.min(Math.max(Math.trunc(limitRaw), 1), 1000)
+        : 250;
 
       const orderCol =
         table === "alerts"
