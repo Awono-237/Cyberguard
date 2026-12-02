@@ -507,6 +507,8 @@ async function initConnection() {
       if (info.configured) {
         mode = "proxy";
         document.getElementById("settings-conn-desc").textContent = "Connexion serveur active.";
+        const controls = document.getElementById("settings-conn-controls");
+        if (controls) controls.style.display = "none";
         await refreshAllData();
         return;
       }

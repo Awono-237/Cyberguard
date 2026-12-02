@@ -372,19 +372,21 @@
         <div id="settings-conn-box" class="box">
           <h3 style="margin-top:0;">Source de données distante</h3>
           <p id="settings-conn-desc" class="muted">Renseignez l'adresse de votre projet et la clé d'accès publique pour charger les alertes en temps réel.</p>
-          <div class="form-grid" style="margin-bottom:0.85rem;">
-            <div>
-              <label for="sb-url-input">Adresse du service de données</label>
-              <input id="sb-url-input" type="url" placeholder="https://votre-projet.supabase.co" />
+          <div id="settings-conn-controls">
+            <div class="form-grid" style="margin-bottom:0.85rem;">
+              <div>
+                <label for="sb-url-input">Adresse du service de données</label>
+                <input id="sb-url-input" type="url" placeholder="https://votre-projet.supabase.co" />
+              </div>
+              <div>
+                <label for="sb-key-input">Clé d'accès</label>
+                <input id="sb-key-input" type="password" placeholder="sb_publishable_..." />
+              </div>
             </div>
-            <div>
-              <label for="sb-key-input">Clé d'accès</label>
-              <input id="sb-key-input" type="password" placeholder="sb_publishable_..." />
+            <div class="btn-row">
+              <button id="sb-save-btn" class="btn primary" type="button">Enregistrer et connecter</button>
+              <button id="sb-clear-btn" class="btn" type="button">Déconnecter</button>
             </div>
-          </div>
-          <div class="btn-row">
-            <button id="sb-save-btn" class="btn primary" type="button">Enregistrer et connecter</button>
-            <button id="sb-clear-btn" class="btn" type="button">Déconnecter</button>
           </div>
         </div>
 
