@@ -52,6 +52,18 @@ function getBrowserCreds() {
   return null;
 }
 
+function buildSupabaseHeaders(key, extra = {}) {
+  const headers = {
+    apikey: key,
+    Accept: "application/json",
+    ...extra
+  };
+  if (!String(key).startsWith("sb_publishable_")) {
+    headers.Authorization = `Bearer ${key}`;
+  }
+  return headers;
+}
+
 async function fetchTable(table, limit = 500) {
   if (mode === "proxy") {
     const resp = await fetch(`/api/supabase?table=${encodeURIComponent(table)}&limit=${limit}`);
@@ -65,11 +77,7 @@ async function fetchTable(table, limit = 500) {
   const resp = await fetch(
     `${creds.url}/rest/v1/${table}?select=*&order=${encodeURIComponent(orderCol)}&limit=${limit}`,
     {
-      headers: {
-        apikey: creds.key,
-        Authorization: `Bearer ${creds.key}`,
-        Accept: "application/json"
-      }
+      headers: buildSupabaseHeaders(creds.key)
     }
   );
   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -92,11 +100,9 @@ async function updateAlertStatus(alertId, status) {
     `${creds.url}/rest/v1/alerts?alert_id=eq.${encodeURIComponent(alertId)}`,
     {
       method: "PATCH",
-      headers: {
-        apikey: creds.key,
-        Authorization: `Bearer ${creds.key}`,
+      headers: buildSupabaseHeaders(creds.key, {
         "Content-Type": "application/json"
-      },
+      }),
       body: JSON.stringify({ status })
     }
   );

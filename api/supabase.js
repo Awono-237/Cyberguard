@@ -4,9 +4,14 @@ const ALLOWED_TABLES = new Set([
   "notification_history",
 ]);
 
+function stripQuotes(raw) {
+  if (!raw || typeof raw !== "string") return "";
+  return raw.trim().replace(/^['"]+|['"]+$/g, "").trim();
+}
+
 function normalizeSupabaseUrl(raw) {
-  if (!raw || typeof raw !== "string") return null;
-  const trimmed = raw.trim().replace(/\/+$/, "");
+  const trimmed = stripQuotes(raw).replace(/\/+$/, "");
+  if (!trimmed) return null;
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol !== "https:") return null;
@@ -15,6 +20,18 @@ function normalizeSupabaseUrl(raw) {
   } catch {
     return null;
   }
+}
+
+function buildSupabaseHeaders(apiKey, extra = {}) {
+  const headers = {
+    apikey: apiKey,
+    Accept: "application/json",
+    ...extra,
+  };
+  if (!apiKey.startsWith("sb_publishable_")) {
+    headers.Authorization = `Bearer ${apiKey}`;
+  }
+  return headers;
 }
 
 module.exports = async function handler(req, res) {
@@ -27,8 +44,19 @@ module.exports = async function handler(req, res) {
           new URL(req.url || "/", "http://localhost").searchParams.entries()
         );
 
-  const supabaseUrl = normalizeSupabaseUrl(process.env.SUPABASE_URL);
-  const supabaseKey = (process.env.SUPABASE_KEY || "").trim();
+  const supabaseUrl = normalizeSupabaseUrl(
+    process.env.SUPABASE_URL ||
+      process.env.NEXT_PUBLIC_SUPABASE_URL ||
+      process.env.VITE_SUPABASE_URL
+  );
+  const supabaseKey = stripQuotes(
+    process.env.SUPABASE_KEY ||
+      process.env.SUPABASE_ANON_KEY ||
+      process.env.SUPABASE_PUBLISHABLE_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  );
 
   if (req.method === "GET" && query.action === "status") {
     return res.status(200).json({
@@ -71,11 +99,7 @@ module.exports = async function handler(req, res) {
       )}&limit=${limit}`;
 
       const upstream = await fetch(endpoint, {
-        headers: {
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
-          Accept: "application/json",
-        },
+        headers: buildSupabaseHeaders(supabaseKey),
       });
 
       const text = await upstream.text();
@@ -116,12 +140,10 @@ module.exports = async function handler(req, res) {
       )}`;
       const upstream = await fetch(endpoint, {
         method: "PATCH",
-        headers: {
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
+        headers: buildSupabaseHeaders(supabaseKey, {
           "Content-Type": "application/json",
           Prefer: "return=representation",
-        },
+        }),
         body: JSON.stringify({ status }),
       });
 
