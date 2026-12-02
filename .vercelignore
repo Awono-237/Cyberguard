@@ -19,3 +19,7 @@ __pycache__/
 .env.*
 *.db
 *.log
+Dockerfile
+.dockerignore
+render.yaml
+runtime.txt

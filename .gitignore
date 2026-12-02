@@ -22,9 +22,13 @@ data/*.db
 lab/output/*
 !lab/output/.gitkeep
 
-# Modèles entraînés & sorties expérimentales
+# Modèles entraînés & sorties expérimentales (conserve cicids & unsw pour le cloud)
 models/*
 !models/.gitkeep
+!models/cicids/
+!models/cicids/*
+!models/unsw/
+!models/unsw/*
 resultats_ids*/
 
 # Logs & Docker

@@ -1,0 +1,152 @@
+{
+  "dataset": "cicids",
+  "synthetic_mode": false,
+  "backend": "tensorflow",
+  "seed": 42,
+  "window": 10,
+  "clean_stats": {
+    "lignes_initiales": 2301007,
+    "lignes_nan_inf": 0,
+    "doublons": 82004,
+    "lignes_finales": 2219003
+  },
+  "raw_class_counts": {
+    "BENIGN": 1895314,
+    "DoS Hulk": 172846,
+    "DDoS": 128014,
+    "DoS GoldenEye": 10286,
+    "FTP-Patator": 5931,
+    "SSH-Patator": 3219,
+    "PortScan": 1956,
+    "Bot": 1437
+  },
+  "split_rows": {
+    "train": 1553253,
+    "val": 221900,
+    "test": 443850
+  },
+  "windows": {
+    "train_raw": 1273668,
+    "train_bal": 1024047,
+    "val": 181958,
+    "test": 363957
+  },
+  "pure_tr_ratio": 0.9187826026876705,
+  "rebalance_stats": {
+    "avant": {
+      "0": 1086500,
+      "1": 786,
+      "2": 74421,
+      "3": 5931,
+      "4": 99626,
+      "5": 3492,
+      "6": 991,
+      "7": 1921
+    },
+    "apres": {
+      "0": 750000,
+      "1": 20000,
+      "2": 74421,
+      "3": 20000,
+      "4": 99626,
+      "5": 20000,
+      "6": 20000,
+      "7": 20000
+    }
+  },
+  "n_features_selected": 32,
+  "rules_calibrated": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R7",
+    "R8"
+  ],
+  "rules_coverage_test_pct": 96.92,
+  "fusion_beta": [
+    1.7724,
+    1.7692,
+    1.4341,
+    0.0082
+  ],
+  "fusion_val_loss": 0.0266,
+  "latency_ms_per_window": {
+    "cnn_lstm": 0.0169,
+    "rules": 0.0016
+  },
+  "far_decomposition_pct": {
+    "R0 (appui symbolique)": 0.0,
+    "Suppression (seuil 0.60)": 0.0,
+    "Alpha adaptatif (+ priorité)": 0.0
+  },
+  "comparison": {
+    "CNN-LSTM seul": {
+      "Accuracy": 99.6469,
+      "Precision": 99.6437,
+      "Recall": 99.6469,
+      "F1": 99.6448,
+      "FAR": 0.1903,
+      "FNR": 1.2799,
+      "VP": 52142.0,
+      "VN": 310547.0,
+      "FP": 592.0,
+      "FN": 676.0,
+      "AUC_macro": 0.9954
+    },
+    "Règles expertes seules": {
+      "Accuracy": 50.3988,
+      "Precision": 85.8476,
+      "Recall": 50.3988,
+      "F1": 60.4498,
+      "FAR": 53.5092,
+      "FNR": 18.9159,
+      "VP": 42827.0,
+      "VN": 144651.0,
+      "FP": 166488.0,
+      "FN": 9991.0,
+      "AUC_macro": 0.6173
+    },
+    "Fusion fixe (alpha=0.5)": {
+      "Accuracy": 99.3631,
+      "Precision": 99.4954,
+      "Recall": 99.3631,
+      "F1": 99.4118,
+      "FAR": 0.4628,
+      "FNR": 1.4124,
+      "VP": 52072.0,
+      "VN": 309699.0,
+      "FP": 1440.0,
+      "FN": 746.0,
+      "AUC_macro": 0.9643
+    },
+    "Hybride (CNN-LSTM + Règles)": {
+      "Accuracy": 99.645,
+      "Precision": 99.642,
+      "Recall": 99.645,
+      "F1": 99.643,
+      "FAR": 0.1944,
+      "FNR": 1.2685,
+      "VP": 52148.0,
+      "VN": 310534.0,
+      "FP": 605.0,
+      "FN": 670.0,
+      "AUC_macro": 0.9798
+    }
+  },
+  "rf_baseline": {
+    "Accuracy": 99.8244,
+    "Precision": 99.8352,
+    "Recall": 99.8244,
+    "F1": 99.8279,
+    "FAR": 0.0938,
+    "FNR": 0.5983,
+    "VP": 52502.0,
+    "VN": 310847.0,
+    "FP": 292.0,
+    "FN": 316.0,
+    "AUC_macro": 0.9981
+  },
+  "artifacts_dir": "C:\\Users\\Hp\\Desktop\\CyberGuard\\models\\cicids",
+  "duration_s": 1648.55
+}

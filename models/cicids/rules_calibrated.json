@@ -1,0 +1,272 @@
+{
+  "classes": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "DoS GoldenEye",
+    "DoS Hulk",
+    "FTP-Patator",
+    "PortScan",
+    "SSH-Patator"
+  ],
+  "key_names": [
+    "Flow Duration",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Total Fwd Packets",
+    "SYN Flag Count",
+    "ACK Flag Count",
+    "FIN Flag Count",
+    "Packet Length Mean",
+    "Packet Length Std",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Fwd Packet Length Mean",
+    "Init_Win_bytes_forward",
+    "Bwd Packet Length Std",
+    "Min Packet Length",
+    "Fwd Packet Length Max"
+  ],
+  "benign_idx": 0,
+  "r0_quantile": 0.1,
+  "r0_lo": [
+    51.900001525878906,
+    0.0,
+    0.15100926160812378,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.2818181812763214,
+    0.0,
+    23.033334732055664,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "r0_hi": [
+    116822168.0,
+    20192028.0,
+    460867.875,
+    361.0,
+    0.8999999761581421,
+    1.0,
+    0.30000001192092896,
+    1248.4847412109375,
+    2545.799072265625,
+    28816698.0,
+    23520796.0,
+    2046.4451904296875,
+    65535.0,
+    940.3653564453125,
+    87.12210083007812,
+    7987.5
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "cls": "PortScan",
+      "cls_name": "PortScan",
+      "w": 0.9,
+      "j": [
+        0,
+        3,
+        4,
+        2
+      ],
+      "cols": [
+        "Flow Duration",
+        "Total Fwd Packets",
+        "SYN Flag Count",
+        "Flow Packets/s"
+      ],
+      "lo": [
+        -591105.4375,
+        0.9699975252151489,
+        -9.999999974752427e-07,
+        -1000.22216796875
+      ],
+      "hi": [
+        30147056.0,
+        2.5300025939941406,
+        9.999999974752427e-07,
+        201153.734375
+      ],
+      "ports": false,
+      "min_ports": 0,
+      "virtuel": false,
+      "dynamic": false,
+      "text": "SI Flow Duration in [-5.91e+05, 3.01e+07] ET Total Fwd Packets in [0.97, 2.53] ET SYN Flag Count in [-1e-06, 1e-06] ET Flow Packets/s in [-1e+03, 2.01e+05] ALORS PortScan (confiance 0.90)"
+    },
+    {
+      "id": "R2",
+      "cls": "DDoS",
+      "cls_name": "DDoS",
+      "w": 0.92,
+      "j": [
+        2,
+        3,
+        1,
+        0
+      ],
+      "cols": [
+        "Flow Packets/s",
+        "Total Fwd Packets",
+        "Flow Bytes/s",
+        "Flow Duration"
+      ],
+      "lo": [
+        -2.711641311645508,
+        3.143994092941284,
+        -4480.06591796875,
+        -293294.6875
+      ],
+      "hi": [
+        166.2228546142578,
+        6.056005954742432,
+        228645.71875,
+        51855944.0
+      ],
+      "ports": false,
+      "min_ports": 0,
+      "virtuel": false,
+      "dynamic": false,
+      "text": "SI Flow Packets/s in [-2.71, 166] ET Total Fwd Packets in [3.14, 6.06] ET Flow Bytes/s in [-4.48e+03, 2.29e+05] ET Flow Duration in [-2.93e+05, 5.19e+07] ALORS DDoS (confiance 0.92)"
+    },
+    {
+      "id": "R3",
+      "cls": -1,
+      "cls_name": "DoS lent",
+      "w": 0.85,
+      "j": [
+        0,
+        1,
+        6
+      ],
+      "cols": [
+        "Flow Duration",
+        "Flow Bytes/s",
+        "FIN Flag Count"
+      ],
+      "lo": [
+        92701160.0,
+        0.0,
+        0.0
+      ],
+      "hi": [
+        null,
+        91.03938293457031,
+        0.5
+      ],
+      "ports": false,
+      "min_ports": 0,
+      "virtuel": true,
+      "dynamic": false,
+      "text": "SI Flow Duration in [9.27e+07, inf] ET Flow Bytes/s in [0, 91] ET FIN Flag Count in [0, 0.5] ALORS DoS lent : attaque lente hors périmètre multiclasse, évidence d'attaque (confiance 0.85)"
+    },
+    {
+      "id": "R4",
+      "cls": "FTP-Patator",
+      "cls_name": "FTP-Patator",
+      "w": 0.88,
+      "j": [
+        10,
+        7,
+        8
+      ],
+      "cols": [
+        "Flow IAT Std",
+        "Packet Length Mean",
+        "Packet Length Std"
+      ],
+      "lo": [
+        400245.3125,
+        8.766477584838867,
+        9.787782669067383
+      ],
+      "hi": [
+        780244.5625,
+        10.782785415649414,
+        11.73126220703125
+      ],
+      "ports": false,
+      "min_ports": 0,
+      "virtuel": false,
+      "dynamic": false,
+      "text": "SI Flow IAT Std in [4e+05, 7.8e+05] ET Packet Length Mean in [8.77, 10.8] ET Packet Length Std in [9.79, 11.7] ALORS FTP-Patator (confiance 0.88)"
+    },
+    {
+      "id": "R7",
+      "cls": "DoS Hulk",
+      "cls_name": "DoS Hulk",
+      "w": 0.87,
+      "j": [
+        1,
+        5,
+        15,
+        9
+      ],
+      "cols": [
+        "Flow Bytes/s",
+        "ACK Flag Count",
+        "Fwd Packet Length Max",
+        "Flow IAT Mean"
+      ],
+      "lo": [
+        -1424.302490234375,
+        -0.018000999465584755,
+        -2.3463621139526367,
+        -173660.078125
+      ],
+      "hi": [
+        78809.046875,
+        0.9180009961128235,
+        369.2463684082031,
+        9050228.0
+      ],
+      "ports": false,
+      "min_ports": 0,
+      "virtuel": false,
+      "dynamic": false,
+      "text": "SI Flow Bytes/s in [-1.42e+03, 7.88e+04] ET ACK Flag Count in [-0.018, 0.918] ET Fwd Packet Length Max in [-2.35, 369] ET Flow IAT Mean in [-1.74e+05, 9.05e+06] ALORS DoS Hulk (confiance 0.87)"
+    },
+    {
+      "id": "R8",
+      "cls": "DoS GoldenEye",
+      "cls_name": "DoS GoldenEye",
+      "w": 0.85,
+      "j": [
+        6,
+        5,
+        0,
+        9
+      ],
+      "cols": [
+        "FIN Flag Count",
+        "ACK Flag Count",
+        "Flow Duration",
+        "Flow IAT Mean"
+      ],
+      "lo": [
+        -9.999999974752427e-07,
+        -0.002001000102609396,
+        10458200.0,
+        869180.8125
+      ],
+      "hi": [
+        9.999999974752427e-07,
+        0.10200100392103195,
+        20513980.0,
+        1736211.75
+      ],
+      "ports": false,
+      "min_ports": 0,
+      "virtuel": false,
+      "dynamic": false,
+      "text": "SI FIN Flag Count in [-1e-06, 1e-06] ET ACK Flag Count in [-0.002, 0.102] ET Flow Duration in [1.05e+07, 2.05e+07] ET Flow IAT Mean in [8.69e+05, 1.74e+06] ALORS DoS GoldenEye (confiance 0.85)"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "dataset": "unsw",
+  "synthetic_mode": false,
+  "backend": "tensorflow",
+  "seed": 42,
+  "window": 10,
+  "clean_stats": {
+    "lignes_initiales": 257673,
+    "lignes_nan_inf": 0,
+    "doublons": 94928,
+    "lignes_finales": 162745
+  },
+  "raw_class_counts": {
+    "Normal": 85722,
+    "Exploits": 27434,
+    "Fuzzers": 20960,
+    "Reconnaissance": 9991,
+    "Generic": 7599,
+    "DoS": 5500,
+    "Analysis": 2032,
+    "Backdoors": 1880,
+    "Shellcode": 1456,
+    "Worms": 171
+  },
+  "split_rows": {
+    "train": 113895,
+    "val": 16250,
+    "test": 32600
+  },
+  "windows": {
+    "train_raw": 93393,
+    "train_bal": 132981,
+    "val": 13325,
+    "test": 26732
+  },
+  "pure_tr_ratio": 0.5034424421530521,
+  "rebalance_stats": {
+    "avant": {
+      "0": 1216,
+      "1": 1082,
+      "2": 3091,
+      "3": 15669,
+      "4": 12076,
+      "5": 4419,
+      "6": 49236,
+      "7": 5674,
+      "8": 839,
+      "9": 91
+    },
+    "apres": {
+      "0": 8000,
+      "1": 8000,
+      "2": 8000,
+      "3": 15669,
+      "4": 12076,
+      "5": 8000,
+      "6": 49236,
+      "7": 8000,
+      "8": 8000,
+      "9": 8000
+    }
+  },
+  "n_features_selected": 30,
+  "rules_calibrated": [
+    "R3",
+    "R11"
+  ],
+  "rules_coverage_test_pct": 97.78,
+  "fusion_beta": [
+    1.8227,
+    1.2998,
+    1.4815,
+    -0.0855
+  ],
+  "fusion_val_loss": 0.5595,
+  "latency_ms_per_window": {
+    "cnn_lstm": 0.0187,
+    "rules": 0.0011
+  },
+  "far_decomposition_pct": {
+    "R0 (appui symbolique)": 41.2,
+    "Suppression (seuil 0.60)": 58.8,
+    "Alpha adaptatif (+ priorité)": 0.0
+  },
+  "comparison": {
+    "CNN-LSTM seul": {
+      "Accuracy": 82.5415,
+      "Precision": 82.2961,
+      "Recall": 82.5415,
+      "F1": 82.085,
+      "FAR": 3.697,
+      "FNR": 1.9689,
+      "VP": 12099.0,
+      "VN": 13858.0,
+      "FP": 532.0,
+      "FN": 243.0,
+      "AUC_macro": 0.9577
+    },
+    "Règles expertes seules": {
+      "Accuracy": 47.5834,
+      "Precision": 37.1786,
+      "Recall": 47.5834,
+      "F1": 41.2416,
+      "FAR": 27.8666,
+      "FNR": 52.7467,
+      "VP": 5832.0,
+      "VN": 10380.0,
+      "FP": 4010.0,
+      "FN": 6510.0,
+      "AUC_macro": 0.561
+    },
+    "Fusion fixe (alpha=0.5)": {
+      "Accuracy": 66.7178,
+      "Precision": 65.2878,
+      "Recall": 66.7178,
+      "F1": 59.961,
+      "FAR": 3.3912,
+      "FNR": 43.8827,
+      "VP": 6926.0,
+      "VN": 13902.0,
+      "FP": 488.0,
+      "FN": 5416.0,
+      "AUC_macro": 0.9274
+    },
+    "Hybride (CNN-LSTM + Règles)": {
+      "Accuracy": 82.246,
+      "Precision": 81.6111,
+      "Recall": 82.246,
+      "F1": 81.6131,
+      "FAR": 3.5789,
+      "FNR": 3.6056,
+      "VP": 11897.0,
+      "VN": 13875.0,
+      "FP": 515.0,
+      "FN": 445.0,
+      "AUC_macro": 0.9481
+    }
+  },
+  "rf_baseline": {
+    "Accuracy": 80.9704,
+    "Precision": 82.1574,
+    "Recall": 80.9704,
+    "F1": 81.2408,
+    "FAR": 7.8596,
+    "FNR": 10.4521,
+    "VP": 11052.0,
+    "VN": 13259.0,
+    "FP": 1131.0,
+    "FN": 1290.0,
+    "AUC_macro": 0.967
+  },
+  "artifacts_dir": "C:\\Users\\Hp\\Desktop\\CyberGuard\\models\\unsw",
+  "duration_s": 414.45
+}

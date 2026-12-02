@@ -156,3 +156,25 @@ def test_docker_isolated_lab_end_to_end(monkeypatch) -> None:
         assert ok_ps
         assert "cyberguard_lab" not in ps_out
         assert cleanup_lab_outputs() >= 2
+
+
+def test_settings_streamlit_secrets_fallback(monkeypatch) -> None:
+    import streamlit as st
+    import config.settings as settings_mod
+
+    fake_secrets = {
+        "SUPABASE_URL": "https://demo-cloud.supabase.co/",
+        "supabase": {"key": "sb_publishable_demo_key"},
+        "SMTP_HOST": "smtp.example.org",
+    }
+    monkeypatch.setattr(settings_mod, "load_dotenv", lambda *a, **kw: False)
+    monkeypatch.setattr(st, "secrets", fake_secrets, raising=False)
+    monkeypatch.delenv("SUPABASE_URL", raising=False)
+    monkeypatch.delenv("SUPABASE_KEY", raising=False)
+    monkeypatch.setenv("SMTP_HOST", "smtp.env-override.org")
+
+    cfg = settings_mod.CyberGuardSettings.from_env()
+    assert cfg.supabase.url == "https://demo-cloud.supabase.co"
+    assert cfg.supabase.key == "sb_publishable_demo_key"
+    assert cfg.smtp.host == "smtp.env-override.org"
+

@@ -1,0 +1,97 @@
+{
+  "classes": [
+    "Analysis",
+    "Backdoors",
+    "DoS",
+    "Exploits",
+    "Fuzzers",
+    "Generic",
+    "Normal",
+    "Reconnaissance",
+    "Shellcode",
+    "Worms"
+  ],
+  "key_names": [
+    "Flow Duration",
+    "Flow Packets/s",
+    "Flow Bytes/s",
+    "Total Fwd Packets",
+    "Packet Length Mean"
+  ],
+  "benign_idx": 6,
+  "r0_quantile": 0.1,
+  "r0_lo": [
+    5.80000005356851e-06,
+    1.2165162563323975,
+    423.4633483886719,
+    2.0,
+    39.0
+  ],
+  "r0_hi": [
+    16.663299560546875,
+    339369.71875,
+    874168960.0,
+    153.53221130371094,
+    857.3660888671875
+  ],
+  "rules": [
+    {
+      "id": "R3",
+      "cls": -1,
+      "cls_name": "DoS lent",
+      "w": 0.85,
+      "j": [
+        0,
+        2
+      ],
+      "cols": [
+        "Flow Duration",
+        "Flow Bytes/s"
+      ],
+      "lo": [
+        6.251348972320557,
+        0.0
+      ],
+      "hi": [
+        null,
+        5325.830078125
+      ],
+      "ports": false,
+      "min_ports": 0,
+      "virtuel": true,
+      "dynamic": false,
+      "text": "SI Flow Duration in [6.25, inf] ET Flow Bytes/s in [0, 5.33e+03] ALORS DoS lent : attaque lente hors périmètre multiclasse, évidence d'attaque (confiance 0.85)"
+    },
+    {
+      "id": "R11",
+      "cls": "Exploits",
+      "cls_name": "Exploits",
+      "w": 0.8,
+      "j": [
+        4,
+        2,
+        0
+      ],
+      "cols": [
+        "Packet Length Mean",
+        "Flow Bytes/s",
+        "Flow Duration"
+      ],
+      "lo": [
+        79.24185180664062,
+        -3321934.75,
+        0.43741101026535034
+      ],
+      "hi": [
+        354.7281494140625,
+        170388512.0,
+        1.7193753719329834
+      ],
+      "ports": false,
+      "min_ports": 0,
+      "virtuel": false,
+      "dynamic": false,
+      "text": "SI Packet Length Mean in [79.2, 355] ET Flow Bytes/s in [-3.32e+06, 1.7e+08] ET Flow Duration in [0.437, 1.72] ALORS Exploits (confiance 0.80)"
+    }
+  ]
+}
