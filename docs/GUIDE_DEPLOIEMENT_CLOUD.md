@@ -1,12 +1,12 @@
-# Guide de déploiement Cloud — CyberGuard (Application Streamlit complète)
+# Guide de déploiement Cloud — CyberGuard (Sans Docker obligatoire)
 
-Ce guide explique comment déployer **exactement la même application CyberGuard qu'en local** (`app.py`, les 7 onglets Streamlit, le moteur CNN-LSTM TensorFlow `cicids` / `unsw` inclus dans `models/`, les graphiques Matplotlib et la base Supabase).
+Ce guide explique comment déployer **exactement la même application CyberGuard qu'en local** (`app.py`, les 7 onglets Streamlit, le moteur CNN-LSTM TensorFlow `cicids` / `unsw` inclus dans `models/`, les graphiques Matplotlib et la base Supabase) **directement en Python, sans avoir besoin de Docker**.
 
-> **Note Vercel :** Vercel ne peut pas exécuter `streamlit run app.py` ni embarquer `tensorflow==2.21.0` (absence de WebSocket persistant Streamlit et limite serverless de ~250 Mo). Utilisez **Streamlit Community Cloud** ou un conteneur **Docker** (Render, Railway, Hugging Face Spaces, VPS).
+> **À noter :** Aucun test Docker n'est nécessaire pour le déploiement en ligne ni pour la page **Laboratoire isolé** (qui exécute automatiquement les scénarios réseau et web directement en Python isolé).
 
 ---
 
-## Option A — Streamlit Community Cloud (gratuit, recommandé, 2 minutes)
+## Option A — Streamlit Community Cloud (gratuit, sans Docker, 2 minutes)
 
 1. Ouvrez [https://share.streamlit.io](https://share.streamlit.io) et connectez votre compte GitHub.
 2. Cliquez sur **Create app → Yup, I have an app** :
@@ -33,16 +33,16 @@ Ce guide explique comment déployer **exactement la même application CyberGuard
 
 ---
 
-## Option B — Conteneur Docker (Render, Railway, Hugging Face Spaces, VPS)
+## Option B — Render en Python natif (sans Docker)
 
-Le dépôt inclut désormais [Dockerfile](../Dockerfile), [.dockerignore](../.dockerignore) et [render.yaml](../render.yaml) basés sur `python:3.12-slim`.
+Le fichier [render.yaml](../render.yaml) est configuré en **Python natif** (`runtime: python`, sans Docker) :
 
-### Test local Docker
-```powershell
-docker build -t cyberguard-soc .
-docker run --rm -p 8501:8501 --env-file .env cyberguard-soc
-```
-
-### Déploiement Render / Railway
-1. Connectez le dépôt `Awono-237/Cyberguard` en tant que **Web Service (Docker)** (ou utilisez [render.yaml](../render.yaml) sur Render ; prévoir au moins `2 Go` de RAM pour `TensorFlow 2.21.0`).
-2. Ajoutez les mêmes variables d'environnement (`SUPABASE_URL`, `SUPABASE_KEY`, paramètres `SMTP_*`) dans les **Environment Variables** du service.
+1. Dans Render, créez un **Web Service** connecté à `Awono-237/Cyberguard` (branche `main`).
+2. Paramètres de build et démarrage :
+   - **Runtime :** `Python 3`
+   - **Build Command :** `pip install -r requirements.txt`
+   - **Start Command :** `streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`
+3. Dans **Environment Variables**, ajoutez :
+   - `PYTHON_VERSION` = `3.12.4`
+   - `SUPABASE_URL`, `SUPABASE_KEY` et vos variables `SMTP_*` / `ALERT_EMAIL_TO`.
+4. Choisissez un plan disposant d'au moins **2 Go de RAM** (`Standard`) pour exécuter `TensorFlow 2.21.0` sans erreur mémoire.
