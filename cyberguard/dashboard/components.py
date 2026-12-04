@@ -121,6 +121,8 @@ header.stAppHeader,
     display: inline-flex !important;
 }
 
+[data-testid="stExpandSidebarButton"],
+[data-testid="collapsedControl"],
 [data-testid="stExpandSidebarButton"] button,
 [data-testid="collapsedControl"] button {
     background: rgba(38, 39, 48, 0.92) !important;
