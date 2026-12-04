@@ -23,9 +23,9 @@ def build_notebook(output_path: str = "CyberGuard_IDS_Hybride_Scientifique.ipynb
     md("""
 # CyberGuard - Notebook Scientifique & Démonstration de l'IDS Hybride Intelligent
 
-Ce notebook exécutable sous **VS Code** (noyau `Python 3.12 (CyberGuard .venv)`) rassemble :
+Ce notebook exécutable sous **Google Colab** et **VS Code** (noyau `Python 3.12`) rassemble :
 1. **Les fondements mathématiques** (CNN 1D, LSTM, Règles expertes `R0-R11`, Fusion adaptative $S_{\\text{final}}(y)$ et métriques IDS).
-2. **Tous les résultats scientifiques vérifiables** obtenus sur les jeux de données réels **CICIDS2017** (`2 313 810` flux Parquet) et **UNSW-NB15** (`257 673` flux CSV), avec **le code Matplotlib complet exécuté dans chaque cellule** pour régénérer toutes les figures à chaque exécution (`Run All`).
+2. **Tous les résultats scientifiques vérifiables** obtenus sur les jeux de données réels **CICIDS2017** (`2 313 810` flux Parquet) et **UNSW-NB15** (`257 673` flux CSV), avec **le code Matplotlib complet exécuté dans chaque cellule** pour régénérer toutes les figures à chaque exécution (`Run All` / `Tout exécuter`).
 3. **La démonstration complète de toutes les fonctionnalités du nouvel IDS hybride proposé** :
    - Rechargement sans `pickle` (`scaler.json`) et inférence temps réel ;
    - Surveillance réseau comportementale (`NetworkMonitor`, journaux Zeek `conn.log`) ;
@@ -33,7 +33,7 @@ Ce notebook exécutable sous **VS Code** (noyau `Python 3.12 (CyberGuard .venv)`
    - Attribution **MITRE ATT&CK** strictement justifiée, déduplication et aperçu de notification professionnelle (`AlertManager` / `EmailNotifier`) ;
    - Simulation isolée contrôlée (`lab/manage_lab.py`) en environnement temporaire sans exposition externe.
 
-> **Option de ré-entraînement complet :** par défaut (`RUN_FULL_TRAINING = False`), le notebook recharge instantanément les artefacts et rapports réels déjà évalués dans `models/cicids/` et `models/unsw/`. Passez `RUN_FULL_TRAINING = True` si vous souhaitez ré-exécuter l'entraînement complet sur CPU.
+> **Compatibilité Google Colab & VS Code :** la première cellule détecte automatiquement Google Colab, clone le dépôt public GitHub (`Awono-237/Cyberguard`), installe les dépendances légères manquantes et recharge les modèles déjà entraînés (`models/cicids/` et `models/unsw/`). Passez `RUN_FULL_TRAINING = True` uniquement si vous disposez des datasets bruts dans `data/raw/` et souhaitez ré-entraîner de zéro.
 """)
 
     code("""
@@ -42,17 +42,42 @@ Ce notebook exécutable sous **VS Code** (noyau `Python 3.12 (CyberGuard .venv)`
 import importlib.metadata
 import json
 import os
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
-import matplotlib.pyplot as plt
-import numpy as np
-import pandas as pd
-
 # Evite qu'un proxy systeme n'intercepte le laboratoire local 127.0.0.1
 os.environ["NO_PROXY"] = "127.0.0.1,localhost"
 os.environ["no_proxy"] = "127.0.0.1,localhost"
+
+# Support automatique Google Colab : clone le depot public si non present
+REPO_URL = "https://github.com/Awono-237/Cyberguard.git"
+if not (Path.cwd() / "cyberguard").exists():
+    base_dir = Path("/content") if Path("/content").exists() else Path.cwd()
+    colab_dir = base_dir / "Cyberguard"
+    if not colab_dir.exists():
+        print("Environnement autonome detecte : clonage du depot CyberGuard...")
+        subprocess.run(["git", "clone", "--depth", "1", REPO_URL, str(colab_dir)], check=True)
+    os.chdir(colab_dir)
+
+# Installe uniquement les paquets legers absents sur Colab (sans toucher TensorFlow deja present)
+for mod_name, pip_name in [
+    ("streamlit", "streamlit"),
+    ("dotenv", "python-dotenv"),
+    ("imblearn", "imbalanced-learn"),
+    ("pyarrow", "pyarrow"),
+    ("tensorflow", "tensorflow"),
+]:
+    try:
+        __import__(mod_name)
+    except ImportError:
+        print(f"Installation de {pip_name}...")
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", pip_name])
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 
 ROOT = Path.cwd()
 if str(ROOT) not in sys.path:
@@ -67,7 +92,7 @@ from cyberguard.dashboard.resources import load_evaluation_artifacts
 from cyberguard.datasets import generate_synthetic_dataset
 from cyberguard.datasets.schemas import DEFAULT_CFG
 from cyberguard.mitre import map_detection_to_mitre
-from cyberguard.network import NetworkMonitor
+from cyberguard.network import NetworkMonitor, parse_zeek_conn_log, zeek_to_canonical_flows
 from cyberguard.pipeline import analyze_dataframe, load_pipeline, train_and_evaluate
 from cyberguard.web import WebMonitor
 from lab.manage_lab import cleanup_lab_outputs, run_isolated_simulation
@@ -448,19 +473,20 @@ Cette section vérifie de manière exécutable toutes les briques opérationnell
 """)
 
     code("""
-# 4.1 Inférence temps réel sur échantillon CICIDS2017 (réel si disponible, sinon généré)
+# 4.1 Inférence temps réel sur échantillon CICIDS2017 (réel BENIGN + DDoS si disponible, sinon généré)
 ben_p = Path("data/raw/cicids2017/Benign-Monday-no-metadata.parquet")
 ddos_p = Path("data/raw/cicids2017/DDoS-Friday-no-metadata.parquet")
 if ben_p.exists() and ddos_p.exists():
     ben_sample = pd.read_parquet(ben_p).head(120)
-    ddos_sample = pd.read_parquet(ddos_p).tail(120)
+    ddos_full = pd.read_parquet(ddos_p)
+    ddos_sample = ddos_full[ddos_full["Label"] == "DDoS"].head(120)
     sample_df = pd.concat([ben_sample, ddos_sample], ignore_index=True).rename(columns={
         "Packet Length Min": "Min Packet Length",
         "Init Fwd Win Bytes": "Init_Win_bytes_forward",
         "Label": "label",
     })
     sample_df["label"] = sample_df["label"].replace({"Benign": "BENIGN"})
-    sample_title = "Échantillon réel CICIDS2017"
+    sample_title = "Échantillon réel CICIDS2017 (BENIGN + DDoS)"
 else:
     sample_df = generate_synthetic_dataset("cicids", n_total=240, seed=42)
     sample_title = "Échantillon CICIDS2017 (repli autonome)"
@@ -503,20 +529,26 @@ plt.show()
 with tempfile.TemporaryDirectory() as tmp_dir:
     mgr = AlertManager(storage=AlertStorage(os.path.join(tmp_dir, "demo_alerts.db")), dedup_window_seconds=300)
 
-    # A) Zeek conn.log simulé (bénin + PortScan + Brute Force)
+    # A) Zeek conn.log simulé (bénin + PortScan + SSH-Patator + DoS)
     zeek_lines = [
-        "#separator \\x09",
-        "#fields\\tts\\tid.orig_h\\tid.resp_h\\tid.resp_p\\tproto\\tduration\\torig_bytes\\tresp_bytes\\tconn_state\\torig_pkts",
-        "1700000001.0\\t10.0.1.10\\t10.0.2.20\\t443\\ttcp\\t0.25\\t400\\t1200\\tSF\\t4",
+        r"#separator \\x09",
+        "#set_separator\\t,",
+        "#empty_field\\t(empty)",
+        "#unset_field\\t-",
+        "#fields\\tts\\tuid\\tid.orig_h\\tid.orig_p\\tid.resp_h\\tid.resp_p\\tproto\\tservice\\tduration\\torig_bytes\\tresp_bytes\\tconn_state\\thistory\\torig_pkts\\tresp_pkts",
+        "1700000000.0\\tb0\\t10.0.1.10\\t39001\\t10.0.0.10\\t443\\ttcp\\tssl\\t0.25\\t400\\t1200\\tSF\\tShADaf\\t4\\t4",
     ] + [
-        f"170000000{i}.0\\t10.0.9.99\\t10.0.2.20\\t{200 + i}\\ttcp\\t0.01\\t60\\t0\\tS0\\t1"
-        for i in range(2, 10)
+        f"170000000{i}.0\\tu{i}\\t10.0.0.50\\t4000{i}\\t10.0.0.10\\t{20 + i * 10}\\ttcp\\t-\\t0.01\\t0\\t0\\tS0\\tS\\t1\\t0"
+        for i in range(7)
     ] + [
-        f"170000001{i}.0\\t10.0.8.88\\t10.0.2.20\\t22\\ttcp\\t0.05\\t120\\t40\\tREJ\\t3"
-        for i in range(1, 7)
+        f"170000001{i}.0\\tbf{i}\\t10.0.0.60\\t5000{i}\\t10.0.0.10\\t22\\ttcp\\tssh\\t0.10\\t120\\t80\\tREJ\\tSr\\t3\\t2"
+        for i in range(6)
+    ] + [
+        "1700000020.0\\tdos1\\t10.0.0.70\\t60001\\t10.0.0.10\\t80\\ttcp\\thttp\\t0.50\\t2000000\\t1000\\tSF\\tShADaf\\t5000\\t10",
     ]
+    zeek_canon = zeek_to_canonical_flows(parse_zeek_conn_log(zeek_lines))
     net_mon = NetworkMonitor(alert_manager=mgr)
-    net_res = net_mon.analyze(zeek_lines, origin="surveillance_reseau", fmt="zeek", notify=False)
+    net_res = net_mon.analyze(zeek_canon, origin="surveillance_reseau", notify=False)
     print(f"Zeek NetworkMonitor : {net_res['n_flows']} flux -> {net_res['total_detections']} détections comportementales")
     display(pd.DataFrame(net_res["behavioral_detections"]))
 
