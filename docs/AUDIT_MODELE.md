@@ -1,4 +1,4 @@
-# Rapport d'audit technique — Modèle hybride existant (`ids_hybride_cnn_lstm.py`)
+# Rapport d'audit technique - Modèle hybride existant (`ids_hybride_cnn_lstm.py`)
 
 **Fichier audité :** `ids_hybride_cnn_lstm.py` (1 363 lignes)  
 **Statut :** Conservé intact (aucune suppression ni réécriture effectuée lors de cette phase).
@@ -61,7 +61,7 @@ Le fichier `ids_hybride_cnn_lstm.py` implémente un pipeline expérimental auton
 
 ## 3. Inventaire des règles expertes implémentées
 
-Les spécifications sont définies dans `RULE_SPEC` (lignes 540–555) et `ExpertRuleEngine` (lignes 560–678) :
+Les spécifications sont définies dans `RULE_SPEC` (lignes 540-555) et `ExpertRuleEngine` (lignes 560-678) :
 
 | ID | Classe cible | Poids | Variables clés utilisées | Particularité |
 |---|---|---|---|---|
@@ -98,24 +98,24 @@ Les spécifications sont définies dans `RULE_SPEC` (lignes 540–555) et `Exper
 ## 5. Erreurs, limitations et améliorations nécessaires
 
 ### Erreurs et biais critiques identifiés
-1. **Fuite de données et rupture temporelle lors du split** (lignes 881–886) :
+1. **Fuite de données et rupture temporelle lors du split** (lignes 881-886) :
    `train_test_split` aléatoire découpe les flux individuellement avant `make_windows`. Des flux d'une même rafale se retrouvent dans `train`, `val` et `test`, et les fenêtres de test relient des flux non contigus à l'origine.
-2. **Fenêtrage sur données SMOTE sans groupes** (lignes 903–913) :
+2. **Fenêtrage sur données SMOTE sans groupes** (lignes 903-913) :
    `rebalance()` empile les flux synthétiques classés par étiquette en fin de tableau, puis `make_windows(..., None)` génère des fenêtres de 10 flux synthétiques homogènes, ce qui ne reflète pas les séquences réelles en validation/test.
-3. **Désalignement du masque `pure_tr`** (lignes 923 et 975–977) :
+3. **Désalignement du masque `pure_tr`** (lignes 923 et 975-977) :
    `Wtr_key` est fenêtré avec `groups=g_tr` (qui écarte les transitions de source et séquences `< W`), mais `_ix` indexe linéairement `0..len(ytr_key)-1` dans `y_all[i_tr]`. Dès qu'une colonne `src_id` existe, `pure_tr` est décalé.
-4. **Comportement inversé de la règle virtuelle `R3`** (lignes 661–665) :
+4. **Comportement inversé de la règle virtuelle `R3`** (lignes 661-665) :
    `R3` attribue `1 - 0.85 = 0.15` à `BENIGN` et `0.85 / (C - 1)` à chaque classe d'attaque (`0.121` pour `C=8`, `0.094` pour `C=10`). `BENIGN` devient donc la probabilité maximale de `Pr`, ce qui pousse `AdaptiveFusion` vers `BENIGN` au lieu de signaler une anomalie.
-5. **Double comptage dans la décomposition du FAR** (lignes 1104–1110) :
+5. **Double comptage dans la décomposition du FAR** (lignes 1104-1110) :
    `far_nor0` est calculé avec `use_suppression=False`, mais comparé à `far_hyb` (suppression active) au lieu de `far_ns`, incluant deux fois l'effet de la suppression dans `part_r0`.
 
 ### Bugs techniques et limitations pour la mise en production
 6. **Hachage catégoriel non déterministe** (ligne 313) : `hash(s) % 16` varie à chaque démarrage de l'interpréteur Python (`PYTHONHASHSEED`). À remplacer par `zlib.crc32` ou `hashlib.md5`.
-7. **Callback `ReduceLROnPlateau` mort** (lignes 504–506) : `patience=10` est supérieur à `EarlyStopping(patience=5)` et ne se déclenche donc jamais.
-8. **Benchmark d'inférence biaisé** (lignes 964–970) : mesure de débit par lots (`batch_size=1024`) divisée par `N`, avec compilation/tracing TensorFlow comptabilisée sur le premier modèle (`LSTM`).
+7. **Callback `ReduceLROnPlateau` mort** (lignes 504-506) : `patience=10` est supérieur à `EarlyStopping(patience=5)` et ne se déclenche donc jamais.
+8. **Benchmark d'inférence biaisé** (lignes 964-970) : mesure de débit par lots (`batch_size=1024`) divisée par `N`, avec compilation/tracing TensorFlow comptabilisée sur le premier modèle (`LSTM`).
 9. **Couplage monolithique & absence de persistance** : le script ré-entraîne tout à chaque lancement sans sauvegarder les artefacts (`model.keras`, `scaler`, `chosen_features`, règles calibrées, vecteur `beta`). De plus, il mélange l'exercice pédagogique `tp_lstm_exercice4` (ligne 853) avec le pipeline IDS.
 10. **Règles purement statiques sur percentiles** : les règles actuelles ne gèrent pas encore l'ajout/mise à jour dynamique (règles SOC, IP/ports suspects, signatures web HTTP).
-11. **Fallback `MLPClassifier` incomplet** (lignes 514–527) : lorsque TensorFlow est absent, `best_w` est initialisé à `None` mais n'est jamais sauvegardé ni restauré à l'arrêt anticipé, et l'alternance `partial_fit` (`ep == 0`) / `fit` (`ep > 0`) dépend du comportement interne de `warm_start`.
+11. **Fallback `MLPClassifier` incomplet** (lignes 514-527) : lorsque TensorFlow est absent, `best_w` est initialisé à `None` mais n'est jamais sauvegardé ni restauré à l'arrêt anticipé, et l'alternance `partial_fit` (`ep == 0`) / `fit` (`ep > 0`) dépend du comportement interne de `warm_start`.
 12. **Remplacement identitaire sans effet** (ligne 199) : dans `load_cicids`, `replace({"DoS Hulk": "DoS Hulk", "DoS GoldenEye": "DoS GoldenEye"})` est un no-op résiduel.
 
 ---
@@ -129,7 +129,7 @@ L'audit montre qu'une grande partie du cœur algorithmique de `ids_hybride_cnn_l
 | `load_cicids`, `load_unsw`, `clean`, `encode_categoricals` | **Élevée** | `cyberguard/datasets` | Supprimer `Flow ID`/`Timestamp`/`Destination IP` sur CICIDS complet ; remplacer `hash(s)` par un hachage déterministe (`zlib.crc32`) ; persister les schémas de colonnes. |
 | `select_features`, `rebalance`, `make_windows` | **Moyenne / à corriger** | `cyberguard/datasets` & `cyberguard/ai` | Corriger le split par sessions/blocs avant fenêtrage, éviter les fenêtres SMOTE artificielles, retourner les indices exacts pour `pure_tr`. |
 | `build_cnn_lstm`, `DeepModel` | **Élevée** | `cyberguard/ai` | Séparer `fit` (offline) et `predict_proba` (online), ajouter `save`/`load` (`.keras` + `scaler.pkl`), corriger `ReduceLROnPlateau` (`patience < EarlyStopping`), prévoir un warmup au chargement. |
-| `RULE_SPEC`, `UNSW_ALIAS`, `ExpertRuleEngine` | **Élevée** | `cyberguard/rules` | Conserver `R0–R11`, corriger la distribution de `R3` (ne pas donner la proba max à `BENIGN`), sérialiser/charger les seuils calibrés en JSON et étendre avec des règles dynamiques et web. |
+| `RULE_SPEC`, `UNSW_ALIAS`, `ExpertRuleEngine` | **Élevée** | `cyberguard/rules` | Conserver `R0-R11`, corriger la distribution de `R3` (ne pas donner la proba max à `BENIGN`), sérialiser/charger les seuils calibrés en JSON et étendre avec des règles dynamiques et web. |
 | `norm_entropy_confidence`, `AdaptiveFusion` | **Élevée** | `cyberguard/rules` & `cyberguard/alerts` | Réutiliser directement la fusion $S = \alpha P_{DL} + (1-\alpha)P_{\text{règles}}$ et les statuts (`benin`, `alerte`, `suspect_non_confirme`), en sérialisant $\beta$ et en ajoutant la gravité + mapping MITRE ATT&CK. |
 | `far_fnr`, `global_metrics`, `roc_macro`, `plot_*` | **Élevée** | `cyberguard/ai` & `cyberguard/dashboard` | Réutiliser les métriques et adapter les graphiques pour l'affichage interactif dans Streamlit (corrigé pour `part_r0`). |
 | `tp_lstm_exercice4`, `REF_MEMOIRE`, `concordance_memoire` | **Hors périmètre plateforme** | Conservé dans le script d'origine | Spécifique au mémoire/TP ; ne pas embarquer dans l'application Streamlit. |
@@ -140,6 +140,6 @@ L'audit montre qu'une grande partie du cœur algorithmique de `ids_hybride_cnn_l
 
 1. **Séparer l'entraînement (offline) de l'inférence (online)** et persister tous les artefacts (`model.keras`, `MinMaxScaler`, indices de features, `rules.json`, `beta`).
 2. **Corriger la méthodologie d'entraînement** : split par sessions/blocs temporels, alignement exact de `pure_tr` dans `make_windows`, correction de `R3`, hachage déterministe, correction de `part_r0`.
-3. **Industrialiser le moteur de règles** : conserver les règles calibrées `R0–R11` et permettre l'ajout de règles dynamiques (seuils, listes IP/ports, signatures web HTTP).
+3. **Industrialiser le moteur de règles** : conserver les règles calibrées `R0-R11` et permettre l'ajout de règles dynamiques (seuils, listes IP/ports, signatures web HTTP).
 4. **Ne pas mélanger réseau et web** : le modèle CNN-LSTM actuel est entraîné sur des flux réseau tabulaires/séquentiels (CICIDS2017 / UNSW-NB15) ; la surveillance web (SQLi, XSS, Directory Traversal) utilisera son propre extracteur de caractéristiques HTTP et ses règles dédiées avant fusion/corrélation au niveau des alertes.
 5. **Exposer une interface de prédiction unifiée** directement consommable par le tableau de bord **Streamlit** et associée au référentiel **MITRE ATT&CK**.

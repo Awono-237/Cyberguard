@@ -9,11 +9,11 @@ from cyberguard.dashboard.resources import get_ui_snapshot, invalidate_ui_cache
 
 
 SEVERITY_BADGES: dict[str, str] = {
-    "CRITICAL": "🔴 CRITICAL",
-    "HIGH": "🟠 HIGH",
-    "MEDIUM": "🟡 MEDIUM",
-    "LOW": "🔵 LOW",
-    "INFO": "⚪ INFO",
+    "CRITICAL": "CRITICAL",
+    "HIGH": "HIGH",
+    "MEDIUM": "MEDIUM",
+    "LOW": "LOW",
+    "INFO": "INFO",
 }
 
 
@@ -185,7 +185,7 @@ def render_email_recipients_card(
             col_target, col_send = st.columns([3, 1.5])
             with col_target:
                 one_off = st.text_input(
-                    "Tester une adresse précise (optionnel — vide = tous les destinataires actifs)",
+                    "Tester une adresse précise (optionnel - vide = tous les destinataires actifs)",
                     placeholder="Laisser vide pour tester tous les destinataires actifs",
                     key=f"{key_prefix}_test_target",
                 )

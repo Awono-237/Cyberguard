@@ -1,5 +1,5 @@
 # ==============================================================================
-# CyberGuard — Dépendances Python validées (Python 3.12)
+# CyberGuard - Dépendances Python validées (Python 3.12)
 # Résolution de compatibilité vérifiée via pip install --dry-run
 # ==============================================================================
 

@@ -1,4 +1,4 @@
-"""Page B — Surveillance réseau (CSV / Zeek conn.log -> Détecteur + CNN-LSTM)."""
+"""Page B - Surveillance réseau (CSV / Zeek conn.log -> Détecteur + CNN-LSTM)."""
 
 from __future__ import annotations
 
@@ -31,12 +31,12 @@ def render_network_view(alert_manager: AlertManager) -> None:
     n_recips = len(get_ui_snapshot(alert_manager)["recipients"])
 
     with st.container(border=True):
-        st.markdown("#### Étape 1 — Configuration & Import du trafic")
+        st.markdown("#### Étape 1 - Configuration & Import du trafic")
         col_cfg1, col_cfg2, col_cfg3 = st.columns(3)
         with col_cfg1:
             selected_model = st.selectbox(
                 "Modèle hybride CNN-LSTM",
-                options=["(Aucun — détecteur comportemental seul)"] + models_avail,
+                options=["(Aucun - détecteur comportemental seul)"] + models_avail,
                 index=1 if "cicids" in models_avail else 0,
             )
         with col_cfg2:
@@ -53,7 +53,7 @@ def render_network_view(alert_manager: AlertManager) -> None:
             )
 
         bundle = None
-        if selected_model != "(Aucun — détecteur comportemental seul)":
+        if selected_model != "(Aucun - détecteur comportemental seul)":
             bundle, err = get_pipeline_bundle(os.path.join("models", selected_model))
             if err:
                 st.warning(err)
@@ -118,7 +118,7 @@ def render_network_view(alert_manager: AlertManager) -> None:
             )
             invalidate_ui_cache()
 
-            st.markdown("#### Étape 2 — Résultats de l'analyse")
+            st.markdown("#### Étape 2 - Résultats de l'analyse")
             with st.container(border=True):
                 m1, m2, m3, m4 = st.columns(4)
                 m1.metric("Flux collectés", res["n_flows"])
@@ -141,7 +141,7 @@ def render_network_view(alert_manager: AlertManager) -> None:
                 tab_beh, tab_ai, tab_soc = st.tabs([
                     f"Détections comportementales ({len(res['behavioral_detections'])})",
                     f"Détections CNN-LSTM + Règles ({len(res['ai_detections'])})",
-                    "🧠 Explicabilité Hybride S.O.C",
+                    "Explicabilité Hybride S.O.C",
                 ])
                 with tab_beh:
                     if res["behavioral_detections"]:

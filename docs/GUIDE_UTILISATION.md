@@ -1,4 +1,4 @@
-# Guide d'utilisation — Plateforme CyberGuard
+# Guide d'utilisation - Plateforme CyberGuard
 
 ## 1. Navigation générale
 

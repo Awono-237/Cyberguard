@@ -1,4 +1,4 @@
-"""Page G — Paramètres (SMTP/SMS sécurisés, déduplication, état composants, laboratoire)."""
+"""Page G - Paramètres (SMTP/SMS sécurisés, déduplication, état composants, laboratoire)."""
 
 from __future__ import annotations
 
@@ -36,9 +36,9 @@ def render_settings_view(alert_manager: AlertManager) -> None:
     models_avail = list_available_models()
 
     tab_notif, tab_lab, tab_sys = st.tabs([
-        "✉️ Notifications & Destinataires",
-        "🧪 Laboratoire isolé",
-        "🖥️ État du service",
+        "Notifications & Destinataires",
+        "Laboratoire isolé",
+        "État du service",
     ])
 
     with tab_notif:
@@ -55,7 +55,7 @@ def render_settings_view(alert_manager: AlertManager) -> None:
                 st.warning("Service d'envoi e-mail incomplet ou aucun destinataire défini.")
 
             test_target = st.text_input(
-                "Tester une adresse précise (optionnel — laisser vide pour envoyer à tous les destinataires actifs)",
+                "Tester une adresse précise (optionnel - laisser vide pour envoyer à tous les destinataires actifs)",
                 placeholder="collegue@exemple.com",
                 key="settings_test_email_target",
             )
@@ -103,7 +103,7 @@ def render_settings_view(alert_manager: AlertManager) -> None:
             c_ded1, c_ded2 = st.columns([3, 1.5])
             with c_ded1:
                 new_dedup = st.number_input(
-                    "Fenêtre de déduplication (secondes, 0–86400)",
+                    "Fenêtre de déduplication (secondes, 0-86400)",
                     min_value=0,
                     max_value=86400,
                     value=cur_dedup,

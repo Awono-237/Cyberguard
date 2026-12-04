@@ -1,4 +1,4 @@
-"""Page D — Gestion des alertes SQLite et historique des notifications."""
+"""Page D - Gestion des alertes SQLite et historique des notifications."""
 
 from __future__ import annotations
 
@@ -30,9 +30,9 @@ def render_alerts_view(alert_manager: AlertManager) -> None:
             s4.metric("Notifications envoyées", sum(1 for n in notifications if n.get("status") == "SENT"))
 
     tab_alerts, tab_treat, tab_notifs = st.tabs([
-        f"📋 File des alertes ({len(alerts)})",
-        "🔍 Traitement & Preuves",
-        f"📬 Destinataires & Historique ({len(notifications)})",
+        f"File des alertes ({len(alerts)})",
+        "Traitement & Preuves",
+        f"Destinataires & Historique ({len(notifications)})",
     ])
 
     with tab_alerts:
@@ -98,7 +98,7 @@ def render_alerts_view(alert_manager: AlertManager) -> None:
                     st.markdown(f"**Description :** {row['description']}")
                     st.markdown(
                         f"**MITRE ATT&CK :** `{row.get('mitre_technique_id') or 'Non attribué'}` "
-                        f"({row.get('mitre_tactic_name') or '-'}) — {row.get('mitre_justification') or ''}"
+                        f"({row.get('mitre_tactic_name') or '-'}) - {row.get('mitre_justification') or ''}"
                     )
                     st.json(row.get("evidence", {}))
 

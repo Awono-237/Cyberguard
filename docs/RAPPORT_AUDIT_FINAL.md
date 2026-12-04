@@ -1,4 +1,4 @@
-# Rapport d'audit final et de fiabilisation — CyberGuard (Phase 5)
+# Rapport d'audit final et de fiabilisation - CyberGuard (Phase 5)
 
 **Date :** 28 novembre 2026  
 **Périmètre :** Audit complet des compteurs du laboratoire Docker, interface Streamlit, faux positifs réseau/web, notifications SMTP/SMS et sécurité applicative.
@@ -24,7 +24,7 @@ Reconstitution exacte et arithmétiquement vérifiée des compteurs issus de l'e
 
 Vérification des 7 pages via `streamlit.testing.v1.AppTest` et serveur Uvicorn/Streamlit en direct (`http://127.0.0.1:8501`, `HTTP 200`) :
 - **Source réelle des données :** Les pages `Tableau de bord`, `Gestion des alertes` et `Référentiel MITRE ATT&CK` lisent directement SQLite (`alerts`, `notification_history`, `analysis_runs`). Aucune donnée fictive n'est injectée en dur dans l'UI.
-- **Navigation, filtres & boutons :** Testés sur les 7 pages (`test_streamlit_app_boots_and_navigates_all_pages_without_crash`) ; le changement de statut dans `Gestion des alertes` met à jour SQLite (`update_alert_status`), et `Paramètres` persiste `dedup_window_seconds` de manière bornée (`0–86400 s`).
+- **Navigation, filtres & boutons :** Testés sur les 7 pages (`test_streamlit_app_boots_and_navigates_all_pages_without_crash`) ; le changement de statut dans `Gestion des alertes` met à jour SQLite (`update_alert_status`), et `Paramètres` persiste `dedup_window_seconds` de manière bornée (`0-86400 s`).
 - **Résilience aux fichiers invalides :** Ajout de `validate_uploaded_bytes()` dans [resources.py](file:///c:/Users/Hp/Desktop/CyberGuard/cyberguard/dashboard/resources.py) (rejet propre des fichiers vides, binaires contenant `\x00`, ou `> 50 Mo`) et gestion d'erreurs non bloquante si un modèle est absent (`test_config_error_resilience_missing_model`).
 - **Protection des secrets :** Test automatisé vérifiant que `SMTP_PASSWORD` et `SMS_API_KEY` n'apparaissent jamais dans le rendu Streamlit (`mask_recipient` utilisé partout).
 

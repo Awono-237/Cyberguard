@@ -1,4 +1,4 @@
-"""Protocole reproductible Phase 6 — Audit et évaluation sur CICIDS2017 et UNSW-NB15.
+"""Protocole reproductible Phase 6 - Audit et évaluation sur CICIDS2017 et UNSW-NB15.
 
 Ce script n'altère jamais les CSV d'origine ni les modules validés de CyberGuard.
 Si les datasets réels sont absents de `data/raw/`, il signale précisément leur
@@ -408,7 +408,7 @@ def evaluate_dataset_protocol(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="CyberGuard Phase 6 — Audit & Évaluation reproductible")
+    parser = argparse.ArgumentParser(description="CyberGuard Phase 6 - Audit & Évaluation reproductible")
     parser.add_argument("--dataset", choices=["cicids", "unsw", "all"], default="all")
     parser.add_argument("--cicids_dir", default=EXPECTED_REAL_DIRS["cicids"])
     parser.add_argument("--unsw_dir", default=EXPECTED_REAL_DIRS["unsw"])

@@ -1,4 +1,4 @@
-# Rapport d'évaluation scientifique — CyberGuard (Phase 5)
+# Rapport d'évaluation scientifique - CyberGuard (Phase 5)
 
 **Date :** 28 novembre 2026  
 **Backend :** TensorFlow 2.21.0 (CPU), Keras 3.15.1, Scikit-learn 1.9.1, SciPy 1.18.1
@@ -34,7 +34,7 @@ Le pipeline applique automatiquement le découpage par blocs de session (`split_
 
 En attendant le dépôt des CSV réels dans `data/raw/`, les mesures ci-dessous proviennent exclusivement des jeux synthétiques générés par `generate_synthetic_dataset(..., n_total=20000, seed=42)` (**non représentatifs de la difficulté du trafic réel**).
 
-### A. Comparaison des approches — CICIDS synthétique (4 567 fenêtres de test)
+### A. Comparaison des approches - CICIDS synthétique (4 567 fenêtres de test)
 
 | Approche | Accuracy (%) | Precision (%) | Recall (%) | F1 (%) | FAR (%) | FNR (%) | AUC macro |
 |---|---|---|---|---|---|---|---|
@@ -43,7 +43,7 @@ En attendant le dépôt des CSV réels dans `data/raw/`, les mesures ci-dessous 
 | **Fusion fixe (`alpha=0.5`)** | 98,60 | 98,69 | 98,60 | 98,60 | 0,00 | 0,00 | 0,9986 |
 | **Hybride (CNN-LSTM + Règles)** | 97,83 | 98,06 | 97,83 | 97,80 | 0,06 | 0,14 | 0,9983 |
 
-**Matrice de confusion binaire (Attaque vs Bénin — Hybride CICIDS synthétique, 4 567 fenêtres) :**
+**Matrice de confusion binaire (Attaque vs Bénin - Hybride CICIDS synthétique, 4 567 fenêtres) :**
 - Vrais Positifs (`VP`) = `2 792` | Vrais Négatifs (`VN`) = `1 770` | Faux Positifs (`FP`) = `1` | Faux Négatifs (`FN`) = `4`
 - Temps d'analyse mesuré après warmup : `0,0312 ms/fenêtre` (CNN-LSTM) + `0,0011 ms/fenêtre` (Règles).
 
@@ -53,7 +53,7 @@ En attendant le dépôt des CSV réels dans `data/raw/`, les mesures ci-dessous 
 - `FTP-Patator` : Precision = `78,89 %`, Rappel = `95,53 %`, F1 = `86,42 %` (`Support = 313`)
 - `SSH-Patator` : Precision = `94,64 %`, Rappel = `74,62 %`, F1 = `83,45 %` (`Support = 331`)
 
-### B. Comparaison des approches — UNSW-NB15 synthétique (4 238 fenêtres de test)
+### B. Comparaison des approches - UNSW-NB15 synthétique (4 238 fenêtres de test)
 
 | Approche | Accuracy (%) | Precision (%) | Recall (%) | F1 (%) | FAR (%) | FNR (%) | AUC macro |
 |---|---|---|---|---|---|---|---|

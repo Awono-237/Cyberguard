@@ -66,7 +66,7 @@ class AlertManager:
                 else:
                     self.storage = AlertStorage(settings.alerts_db_path)
                     self.storage_backend = "sqlite_fallback"
-                    self.storage_status = f"SQLite (repli — {msg_sb})"
+                    self.storage_status = f"SQLite (repli - {msg_sb})"
             else:
                 self.storage = AlertStorage(settings.alerts_db_path)
         self.email_notifier = email_notifier or EmailNotifier(settings.smtp)
@@ -94,7 +94,7 @@ class AlertManager:
         self._sms_sent_count = 0
 
     def set_dedup_window_seconds(self, seconds: int) -> int:
-        """Met à jour de façon bornée et sécurisée la fenêtre de déduplication (0–86400 s)."""
+        """Met à jour de façon bornée et sécurisée la fenêtre de déduplication (0-86400 s)."""
         val = int(seconds)
         if val < 0 or val > 86400:
             raise ValueError("La fenêtre de déduplication doit être comprise entre 0 et 86400 secondes.")

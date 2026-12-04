@@ -1,4 +1,4 @@
-"""Page C — Surveillance web (indépendante du CNN-LSTM réseau)."""
+"""Page C - Surveillance web (indépendante du CNN-LSTM réseau)."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ def render_web_view(alert_manager: AlertManager) -> None:
 
     n_recips = len(get_ui_snapshot(alert_manager)["recipients"])
     with st.container(border=True):
-        st.markdown("#### Étape 1 — Configuration & Import des journaux HTTP")
+        st.markdown("#### Étape 1 - Configuration & Import des journaux HTTP")
         col1, col2 = st.columns(2)
         with col1:
             origin_choice = st.selectbox(
@@ -77,7 +77,7 @@ def render_web_view(alert_manager: AlertManager) -> None:
             )
             invalidate_ui_cache()
 
-            st.markdown("#### Étape 2 — Résultats de l'analyse HTTP")
+            st.markdown("#### Étape 2 - Résultats de l'analyse HTTP")
             with st.container(border=True):
                 m1, m2, m3 = st.columns(3)
                 m1.metric("Requêtes HTTP analysées", res["n_requests"])

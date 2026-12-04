@@ -9,8 +9,7 @@ from cyberguard.dashboard.components import inject_responsive_css
 
 def main() -> None:
     st.set_page_config(
-        page_title="CyberGuard — Détection Hybride d'Intrusions",
-        page_icon="🛡️",
+        page_title="CyberGuard - Détection Hybride d'Intrusions",
         layout="wide",
         initial_sidebar_state="auto",
     )
@@ -35,7 +34,7 @@ def main() -> None:
 
     alert_manager = get_alert_manager()
 
-    st.sidebar.title("🛡️ CyberGuard")
+    st.sidebar.title("CyberGuard")
     st.sidebar.caption("IDS Hybride CNN-LSTM + Règles expertes")
 
     pages = {

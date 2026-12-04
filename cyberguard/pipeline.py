@@ -378,7 +378,7 @@ def main() -> None:
     """Point d'entrée CLI pour entraîner, sauvegarder et évaluer le moteur hybride."""
     import argparse
 
-    parser = argparse.ArgumentParser(description="CyberGuard Phase 2 — Entraînement & Évaluation")
+    parser = argparse.ArgumentParser(description="CyberGuard Phase 2 - Entraînement & Évaluation")
     parser.add_argument("--dataset", choices=["cicids", "unsw"], default="cicids")
     parser.add_argument("--data_path", default=None, help="Dossier CSV réel (optionnel)")
     parser.add_argument("--demo", action="store_true", help="Utilise le jeu synthétique isolé")

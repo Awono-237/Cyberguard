@@ -1,4 +1,4 @@
-# Guide d'installation et de lancement sous Windows — CyberGuard
+# Guide d'installation et de lancement sous Windows - CyberGuard
 
 ## 1. Prérequis système
 - **Système d'exploitation :** Windows 10 / Windows 11 (64 bits).

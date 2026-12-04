@@ -1,4 +1,4 @@
-# Documentation technique Phase 3 — Surveillance Réseau/Web, MITRE ATT&CK & Alertes
+# Documentation technique Phase 3 - Surveillance Réseau/Web, MITRE ATT&CK & Alertes
 
 Ce document décrit les modules développés lors de la Phase 3, leurs interfaces prêtes pour la future interface **Streamlit**, ainsi que les instructions d'installation, de configuration sécurisée et d'exécution des tests.
 
@@ -10,7 +10,7 @@ Ce document décrit les modules développés lors de la Phase 3, leurs interface
 - **`cyberguard/web/`** : module **totalement indépendant** du `CNN-LSTM` réseau. Analyse les journaux/requêtes HTTP (Apache/Nginx, JSONL, CSV, DataFrame), normalise les charges utiles par double décodage URL et décodage HTML, extrait des caractéristiques dédiées au web, puis détecte `SQL Injection`, `XSS`, `Directory Traversal`, `Brute Force HTTP` et `Comportement HTTP suspect` (scanners, rafales `404`, méthodes atypiques).
 - **`cyberguard/mitre/`** : catalogue MITRE ATT&CK (`T1046`, `T1110`, `T1110.001`, `T1498`, `T1499`, `T1071`, `T1190`, `T1059.007`, `T1083`, `T1595.002`) avec règle stricte de **justification technique** (`mapped=False` si les preuves sont insuffisantes).
 - **`cyberguard/alerts/`** : enregistrement SQLite local (`alerts` et `notification_history`), classification par gravité (`INFO`, `LOW`, `MEDIUM`, `HIGH`, `CRITICAL`), déduplication par empreinte temporelle (`dedup_window_seconds`), traçabilité de l'origine (`surveillance_reseau`, `surveillance_web`, `dataset`, `simulation`), envoi automatique via **SMTP** (`smtplib`) et **API SMS** (`requests`).
-- **`config/`** : chargement exclusif des secrets SMTP / SMS depuis `.env` ou variables d'environnement (conforme **ISO 27001** — voir `.env.example`).
+- **`config/`** : chargement exclusif des secrets SMTP / SMS depuis `.env` ou variables d'environnement (conforme **ISO 27001** - voir `.env.example`).
 
 ---
 

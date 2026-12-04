@@ -1,34 +1,43 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CyberGuard — Détection Hybride d'Intrusions</title>
+  <title>CyberGuard - Détection Hybride d'Intrusions</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
+
 <body>
   <div class="mobile-bar">
-    <strong>🛡️ CyberGuard</strong>
-    <button id="mobile-menu-btn" class="mobile-toggle" type="button">☰ Menu</button>
+    <strong>CyberGuard</strong>
+    <button id="mobile-menu-btn" class="mobile-toggle" type="button">Menu</button>
   </div>
 
   <div class="layout">
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-brand">
-        <h1>🛡️ CyberGuard</h1>
+        <h1>CyberGuard</h1>
         <p class="sidebar-caption">IDS Hybride CNN-LSTM + Règles expertes</p>
       </div>
 
       <div>
         <div class="nav-label">Navigation</div>
         <nav class="nav-list" aria-label="Navigation CyberGuard">
-          <button class="nav-item active" data-page="overview" type="button"><span class="radio-dot"></span><span>Tableau de bord</span></button>
-          <button class="nav-item" data-page="network" type="button"><span class="radio-dot"></span><span>Surveillance réseau</span></button>
-          <button class="nav-item" data-page="web" type="button"><span class="radio-dot"></span><span>Surveillance web</span></button>
-          <button class="nav-item" data-page="alerts" type="button"><span class="radio-dot"></span><span>Gestion des alertes</span></button>
-          <button class="nav-item" data-page="mitre" type="button"><span class="radio-dot"></span><span>Référentiel MITRE ATT&amp;CK</span></button>
-          <button class="nav-item" data-page="eval" type="button"><span class="radio-dot"></span><span>Évaluation des performances</span></button>
-          <button class="nav-item" data-page="settings" type="button"><span class="radio-dot"></span><span>Paramètres &amp; Laboratoire</span></button>
+          <button class="nav-item active" data-page="overview" type="button"><span
+              class="radio-dot"></span><span>Tableau de bord</span></button>
+          <button class="nav-item" data-page="network" type="button"><span class="radio-dot"></span><span>Surveillance
+              réseau</span></button>
+          <button class="nav-item" data-page="web" type="button"><span class="radio-dot"></span><span>Surveillance
+              web</span></button>
+          <button class="nav-item" data-page="alerts" type="button"><span class="radio-dot"></span><span>Gestion des
+              alertes</span></button>
+          <button class="nav-item" data-page="mitre" type="button"><span class="radio-dot"></span><span>Référentiel
+              MITRE ATT&amp;CK</span></button>
+          <button class="nav-item" data-page="eval" type="button"><span class="radio-dot"></span><span>Évaluation des
+              performances</span></button>
+          <button class="nav-item" data-page="settings" type="button"><span class="radio-dot"></span><span>Paramètres
+              &amp; Laboratoire</span></button>
         </nav>
       </div>
 
@@ -37,9 +46,11 @@
       <div class="sys-card">
         <h3>État du système</h3>
         <p class="sys-line">Modèles IA : <code>cicids, unsw</code></p>
-        <p class="sys-line">Alertes enregistrées : <code id="sb-alerts-count">0</code> (Crit/High : <code id="sb-crit-high">0</code>)</p>
+        <p class="sys-line">Alertes enregistrées : <code id="sb-alerts-count">0</code> (Crit/High : <code
+            id="sb-crit-high">0</code>)</p>
         <p class="sys-line">Synchronisation : <code id="sb-sync-state">En attente</code></p>
-        <button id="sidebar-refresh-btn" class="btn full" type="button" style="margin-top:0.6rem;">Actualiser les données</button>
+        <button id="sidebar-refresh-btn" class="btn full" type="button" style="margin-top:0.6rem;">Actualiser les
+          données</button>
       </div>
 
       <p class="sidebar-caption">
@@ -50,7 +61,7 @@
     <main class="main">
       <!-- PAGE 1 : TABLEAU DE BORD -->
       <section id="page-overview" class="page active">
-        <h2 class="page-title">Tableau de bord — Supervision CyberGuard</h2>
+        <h2 class="page-title">Tableau de bord - Supervision CyberGuard</h2>
         <p class="page-subtitle">Vue consolidée des flux analysés, détections actives et notifications enregistrées.</p>
 
         <div id="connect-prompt" class="alert-banner warn" style="display:none;">
@@ -82,9 +93,11 @@
         </div>
 
         <div class="st-tabs" role="tablist">
-          <button class="st-tab active" data-subtab="viz" type="button">📊 Synthèse visuelle</button>
-          <button class="st-tab" data-subtab="recent" type="button">🚨 Dernières alertes (<span id="recent-count">0</span>)</button>
-          <button class="st-tab" data-subtab="runs" type="button">🧾 Journal des analyses (<span id="runs-count">0</span>)</button>
+          <button class="st-tab active" data-subtab="viz" type="button">Synthèse visuelle</button>
+          <button class="st-tab" data-subtab="recent" type="button">Dernières alertes (<span
+              id="recent-count">0</span>)</button>
+          <button class="st-tab" data-subtab="runs" type="button">Journal des analyses (<span
+              id="runs-count">0</span>)</button>
         </div>
 
         <div id="subtab-viz" class="subtab-panel active">
@@ -123,7 +136,9 @@
                 </tr>
               </thead>
               <tbody id="recent-tbody">
-                <tr><td colspan="9" class="muted">Aucune alerte récente.</td></tr>
+                <tr>
+                  <td colspan="9" class="muted">Aucune alerte récente.</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -143,7 +158,9 @@
                 </tr>
               </thead>
               <tbody id="runs-tbody">
-                <tr><td colspan="6" class="muted">Aucune analyse enregistrée.</td></tr>
+                <tr>
+                  <td colspan="6" class="muted">Aucune analyse enregistrée.</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -152,8 +169,9 @@
 
       <!-- PAGE 2 : SURVEILLANCE RESEAU -->
       <section id="page-network" class="page">
-        <h2 class="page-title">Surveillance réseau — Détections &amp; Flux</h2>
-        <p class="page-subtitle">Suivi des flux réseau collectés depuis les appareils connectés et analyse rapide de fichiers CSV.</p>
+        <h2 class="page-title">Surveillance réseau - Détections &amp; Flux</h2>
+        <p class="page-subtitle">Suivi des flux réseau collectés depuis les appareils connectés et analyse rapide de
+          fichiers CSV.</p>
 
         <div class="box">
           <h3 style="margin-top:0;">Inspection rapide d'un fichier de flux (CSV)</h3>
@@ -180,7 +198,9 @@
                 </tr>
               </thead>
               <tbody id="net-alerts-tbody">
-                <tr><td colspan="7" class="muted">Aucune alerte réseau chargée.</td></tr>
+                <tr>
+                  <td colspan="7" class="muted">Aucune alerte réseau chargée.</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -189,8 +209,9 @@
 
       <!-- PAGE 3 : SURVEILLANCE WEB -->
       <section id="page-web" class="page">
-        <h2 class="page-title">Surveillance web — Protection applicative HTTP</h2>
-        <p class="page-subtitle">Détection des attaques SQLi, XSS, Path Traversal et Force Brute HTTP sur les requêtes enregistrées.</p>
+        <h2 class="page-title">Surveillance web - Protection applicative HTTP</h2>
+        <p class="page-subtitle">Détection des attaques SQLi, XSS, Path Traversal et Force Brute HTTP sur les requêtes
+          enregistrées.</p>
 
         <div class="box">
           <h3 style="margin-top:0;">Tester une requête HTTP</h3>
@@ -224,7 +245,9 @@
                 </tr>
               </thead>
               <tbody id="web-alerts-tbody">
-                <tr><td colspan="7" class="muted">Aucune alerte web chargée.</td></tr>
+                <tr>
+                  <td colspan="7" class="muted">Aucune alerte web chargée.</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -274,7 +297,9 @@
                 </tr>
               </thead>
               <tbody id="alerts-tbody">
-                <tr><td colspan="9" class="muted">Aucune alerte chargée.</td></tr>
+                <tr>
+                  <td colspan="9" class="muted">Aucune alerte chargée.</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -307,23 +332,24 @@
       <!-- PAGE 6 : EVALUATION DES PERFORMANCES -->
       <section id="page-eval" class="page">
         <h2 class="page-title">Évaluation des performances scientifiques</h2>
-        <p class="page-subtitle">Résultats expérimentaux réels sur CICIDS2017 (363 957 fenêtres) et UNSW-NB15 (26 732 fenêtres).</p>
+        <p class="page-subtitle">Résultats expérimentaux réels sur CICIDS2017 (363 957 fenêtres) et UNSW-NB15 (26 732
+          fenêtres).</p>
 
         <div class="box kpi-bar" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
           <div>
-            <div class="kpi-title">CICIDS2017 — Exactitude</div>
+            <div class="kpi-title">CICIDS2017 - Exactitude</div>
             <div class="kpi-val" style="color:#6ee7b7;">99,65 %</div>
           </div>
           <div>
-            <div class="kpi-title">CICIDS2017 — FAR / AUC</div>
+            <div class="kpi-title">CICIDS2017 - FAR / AUC</div>
             <div class="kpi-val">0,19 % / 0,98</div>
           </div>
           <div>
-            <div class="kpi-title">UNSW-NB15 — Exactitude</div>
+            <div class="kpi-title">UNSW-NB15 - Exactitude</div>
             <div class="kpi-val" style="color:#93c5fd;">82,25 %</div>
           </div>
           <div>
-            <div class="kpi-title">UNSW-NB15 — FAR Hybride</div>
+            <div class="kpi-title">UNSW-NB15 - FAR Hybride</div>
             <div class="kpi-val" style="color:#fde047;">3,58 %</div>
           </div>
         </div>
@@ -331,8 +357,10 @@
         <div class="box">
           <h3 style="margin-top:0;">Notebook scientifique &amp; Rapports téléchargeables</h3>
           <div class="btn-row">
-            <a class="btn primary" href="/notebook.html" target="_blank" rel="noopener">Ouvrir le Notebook compilé (HTML)</a>
-            <a class="btn" href="/CyberGuard_IDS_Hybride_Scientifique.ipynb" download>Télécharger le Notebook (.ipynb)</a>
+            <a class="btn primary" href="/notebook.html" target="_blank" rel="noopener">Ouvrir le Notebook compilé
+              (HTML)</a>
+            <a class="btn" href="/CyberGuard_IDS_Hybride_Scientifique.ipynb" download>Télécharger le Notebook
+              (.ipynb)</a>
             <a class="btn" href="/reports/RAPPORT_COMPARATIF_MODELES.md" download>Comparatif (.md)</a>
             <a class="btn" href="/reports/RAPPORT_EVALUATION_CICIDS2017.md" download>CICIDS2017 (.md)</a>
             <a class="btn" href="/reports/RAPPORT_EVALUATION_UNSW_NB15.md" download>UNSW-NB15 (.md)</a>
@@ -344,7 +372,14 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Approche</th><th>Accuracy</th><th>F1-score</th><th>FAR</th><th>FNR</th><th>AUC macro</th></tr>
+                <tr>
+                  <th>Approche</th>
+                  <th>Accuracy</th>
+                  <th>F1-score</th>
+                  <th>FAR</th>
+                  <th>FNR</th>
+                  <th>AUC macro</th>
+                </tr>
               </thead>
               <tbody id="cicids-metrics-tbody"></tbody>
             </table>
@@ -356,7 +391,14 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Approche</th><th>Accuracy</th><th>F1-score</th><th>FAR</th><th>FNR</th><th>AUC macro</th></tr>
+                <tr>
+                  <th>Approche</th>
+                  <th>Accuracy</th>
+                  <th>F1-score</th>
+                  <th>FAR</th>
+                  <th>FNR</th>
+                  <th>AUC macro</th>
+                </tr>
               </thead>
               <tbody id="unsw-metrics-tbody"></tbody>
             </table>
@@ -371,7 +413,8 @@
 
         <div id="settings-conn-box" class="box">
           <h3 style="margin-top:0;">Source de données distante</h3>
-          <p id="settings-conn-desc" class="muted">Renseignez l'adresse de votre projet et la clé d'accès publique pour charger les alertes en temps réel.</p>
+          <p id="settings-conn-desc" class="muted">Renseignez l'adresse de votre projet et la clé d'accès publique pour
+            charger les alertes en temps réel.</p>
           <div id="settings-conn-controls">
             <div class="form-grid" style="margin-bottom:0.85rem;">
               <div>
@@ -392,7 +435,8 @@
 
         <div class="box">
           <h3 style="margin-top:0;">État général du service</h3>
-          <p class="muted" style="margin:0;">Modèles chargés : <strong>CICIDS2017</strong> et <strong>UNSW-NB15</strong> · Cartographie MITRE ATT&amp;CK active.</p>
+          <p class="muted" style="margin:0;">Modèles chargés : <strong>CICIDS2017</strong> et <strong>UNSW-NB15</strong>
+            · Cartographie MITRE ATT&amp;CK active.</p>
         </div>
       </section>
     </main>
@@ -400,4 +444,5 @@
 
   <script src="/app.js"></script>
 </body>
+
 </html>

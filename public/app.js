@@ -333,8 +333,8 @@ function renderDashboard(alerts, runs) {
           <td><span class="badge sev-${escapeHtml(a.severity || "MEDIUM")}">${escapeHtml(a.severity || "")}</span></td>
           <td>${escapeHtml(a.attack_type || "")}</td>
           <td class="mono">${Number(a.confidence || 0).toFixed(2)}</td>
-          <td class="mono">${escapeHtml(a.src_ip || "—")}</td>
-          <td class="mono">${escapeHtml(a.mitre_technique_id || "—")}</td>
+          <td class="mono">${escapeHtml(a.src_ip || "-")}</td>
+          <td class="mono">${escapeHtml(a.mitre_technique_id || "-")}</td>
           <td class="mono">${Number(a.occurrence_count || 1)}</td>
           <td>${escapeHtml(a.status || "OPEN")}</td>
         </tr>`).join("")
@@ -371,7 +371,7 @@ function renderSubPageAlerts(originFilter, tbodyId) {
           <td>${escapeHtml(a.attack_type || "")}</td>
           <td><span class="badge sev-${escapeHtml(a.severity || "MEDIUM")}">${escapeHtml(a.severity || "")}</span></td>
           <td class="mono">${Number(a.confidence || 0).toFixed(2)}</td>
-          <td class="mono">${escapeHtml(a.mitre_technique_id || "—")}</td>
+          <td class="mono">${escapeHtml(a.mitre_technique_id || "-")}</td>
           <td>${escapeHtml(a.status || "OPEN")}</td>
         </tr>`).join("")
     : `<tr><td colspan="7" class="muted">Aucune alerte enregistrée dans cette catégorie.</td></tr>`;
@@ -435,7 +435,7 @@ function renderAlertsTable() {
         <td>${escapeHtml(a.attack_type || "")}</td>
         <td><span class="badge sev-${sev}">${sev}</span></td>
         <td class="mono">${Number(a.confidence || 0).toFixed(2)}</td>
-        <td class="mono">${escapeHtml(a.mitre_technique_id || "—")}</td>
+        <td class="mono">${escapeHtml(a.mitre_technique_id || "-")}</td>
         <td class="mono">${escapeHtml(String(a.last_seen || a.timestamp || "").slice(0, 19).replace("T", " "))}</td>
         <td>
           <select class="status-select" data-alert-id="${id}" aria-label="Statut ${id}">

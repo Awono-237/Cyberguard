@@ -1,4 +1,4 @@
-"""Moteur de règles expertes statiques (calibrées R0–R11) et dynamiques."""
+"""Moteur de règles expertes statiques (calibrées R0-R11) et dynamiques."""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ def _decode_bounds(vals: list[float | None], default_sign: float) -> np.ndarray:
 
 
 class ExpertRuleEngine:
-    """Moteur symbolique combinant règles statiques calibrées (R0–R11) et règles dynamiques."""
+    """Moteur symbolique combinant règles statiques calibrées (R0-R11) et règles dynamiques."""
 
     def __init__(
         self,
@@ -59,7 +59,7 @@ class ExpertRuleEngine:
         y_win: np.ndarray,
         pure_mask: np.ndarray | None = None,
     ) -> "ExpertRuleEngine":
-        """Calibre les intervalles des règles R1–R11 et de normalité R0 sur les fenêtres pures."""
+        """Calibre les intervalles des règles R1-R11 et de normalité R0 sur les fenêtres pures."""
         pure = np.ones(len(y_win), dtype=bool) if pure_mask is None else np.asarray(pure_mask, dtype=bool)
         wm = W_tr_key.mean(axis=1)
         mb = (y_win == self.b) & pure

@@ -1,6 +1,6 @@
-# Rapport d'Évaluation Expérimentale — UNSW-NB15 Réel (Phase 6)
+# Rapport d'Évaluation Expérimentale - UNSW-NB15 Réel (Phase 6)
 
-**Projet :** CyberGuard — IDS Hybride CNN-LSTM + Règles expertes  
+**Projet :** CyberGuard - IDS Hybride CNN-LSTM + Règles expertes  
 **Date :** 29 novembre 2026  
 **Statut de l'évaluation sur données réelles :** **EXÉCUTÉE (`synthetic_mode = false`)**  
 **Artefacts générés :** [`models/unsw/`](../models/unsw/) (`evaluation_report.json`, `evaluation_confusion_matrix_hybrid.csv`, `evaluation_roc_curves.json`, `cnn_lstm_meta.json`)
@@ -9,7 +9,7 @@
 
 ## 1. Préparation, audit et nettoyage des données réelles
 
-* **Source réelle (`data/raw/unsw_nb15/` — lecture seule, originaux intacts) :**
+* **Source réelle (`data/raw/unsw_nb15/` - lecture seule, originaux intacts) :**
   * `unsw_train.csv` (`82 332` lignes, 45 colonnes) + `unsw_test.csv` (`175 341` lignes, 45 colonnes) = **`257 673` lignes brutes**, `0 NaN`, `0 Inf`, `0` doublon avant suppression des identifiants.
 * **Adaptations techniques documentées ([`loader.py`](../cyberguard/datasets/loader.py), [`schemas.py`](../cyberguard/datasets/schemas.py)) :**
   1. Suppression explicite de `label` binaire (minuscule) et `Label` ainsi que `id`, `dstip`, `stime`, `ltime` (`UNSW_DROP_COLS`) avant renommage `attack_cat → label` pour éviter toute fuite ou collision de colonnes.
@@ -41,13 +41,13 @@
 | **Règles expertes seules** | 47,58 | 37,18 | 47,58 | 41,24 | 27,87 | 52,75 | 5 832 | 10 380 | 4 010 | 6 510 | 0,5610 |
 | **Fusion fixe ($\alpha = 0,5$)** | 66,72 | 65,29 | 66,72 | 59,96 | **3,39** | 43,88 | 6 926 | 13 902 | 488 | 5 416 | 0,9274 |
 | **Hybride (CNN-LSTM + Règles)** | **82,25** | **81,61** | **82,25** | **81,61** | **3,58** | 3,61 | 11 897 | 13 875 | 515 | 445 | 0,9481 |
-| *Baseline ML — Random Forest* | *80,97* | *82,16* | *80,97* | *81,24* | *7,86* | *10,45* | *11 052* | *13 259* | *1 131* | *1 290* | *0,9670* |
+| *Baseline ML - Random Forest* | *80,97* | *82,16* | *80,97* | *81,24* | *7,86* | *10,45* | *11 052* | *13 259* | *1 131* | *1 290* | *0,9670* |
 
 *(Source exacte : [`models/unsw/evaluation_report.json`](../models/unsw/evaluation_report.json).)*
 
 ---
 
-## 4. Résultats détaillés par classe — Modèle Hybride
+## 4. Résultats détaillés par classe - Modèle Hybride
 
 | Classe | Support | Precision (%) | Rappel (%) | F1-score (%) |
 |---|---|---|---|---|
@@ -64,7 +64,7 @@
 
 ---
 
-## 5. Matrice de confusion brute — Modèle Hybride (Test : 26 732 fenêtres)
+## 5. Matrice de confusion brute - Modèle Hybride (Test : 26 732 fenêtres)
 
 | Réel \ Prédit | `Analysis` | `Backdoors` | `DoS` | `Exploits` | `Fuzzers` | `Generic` | `Normal` | `Recon.` | `Shellcode` | `Worms` |
 |---|---|---|---|---|---|---|---|---|---|---|

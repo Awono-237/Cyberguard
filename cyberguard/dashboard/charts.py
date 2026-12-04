@@ -94,7 +94,7 @@ def plot_class_distribution_log(
     title: str,
     benign_names: tuple[str, ...] = ("BENIGN", "Normal"),
 ) -> plt.Figure:
-    """Figure 3.2 — Distribution des classes à l'échelle logarithmique avant rééquilibrage."""
+    """Figure 3.2 - Distribution des classes à l'échelle logarithmique avant rééquilibrage."""
     items = sorted(counts.items(), key=lambda kv: -kv[1])
     labels = [k for k, _ in items]
     values = [max(int(v), 1) for _, v in items]
@@ -152,7 +152,7 @@ def plot_rebalancing_before_after(
 
 
 def plot_training_curves(history: dict[str, list[float]], dataset_label: str) -> plt.Figure:
-    """Figure 3.3 — Courbes d'apprentissage CNN-LSTM (exactitude et perte)."""
+    """Figure 3.3 - Courbes d'apprentissage CNN-LSTM (exactitude et perte)."""
     acc = history.get("accuracy", [])
     val_acc = history.get("val_accuracy", [])
     loss = history.get("loss", [])
@@ -165,7 +165,7 @@ def plot_training_curves(history: dict[str, list[float]], dataset_label: str) ->
     if val_acc:
         ax1.plot(epochs[: len(val_acc)], val_acc, marker="o", markersize=3.5, label="Validation", color="#8B7E66")
     _style_axis(ax1)
-    ax1.set_title(f"Évolution de l'exactitude — {dataset_label}", fontsize=10.5, fontweight="bold")
+    ax1.set_title(f"Évolution de l'exactitude - {dataset_label}", fontsize=10.5, fontweight="bold")
     ax1.set_xlabel("Époque")
     ax1.set_ylabel("Exactitude (accuracy)")
     ax1.legend(frameon=False)
@@ -175,7 +175,7 @@ def plot_training_curves(history: dict[str, list[float]], dataset_label: str) ->
     if val_loss:
         ax2.plot(epochs[: len(val_loss)], val_loss, marker="o", markersize=3.5, label="Validation", color="#8B7E66")
     _style_axis(ax2)
-    ax2.set_title(f"Évolution de la perte — {dataset_label}", fontsize=10.5, fontweight="bold")
+    ax2.set_title(f"Évolution de la perte - {dataset_label}", fontsize=10.5, fontweight="bold")
     ax2.set_xlabel("Époque")
     ax2.set_ylabel("Perte (entropie croisée)")
     ax2.legend(frameon=False)
@@ -185,7 +185,7 @@ def plot_training_curves(history: dict[str, list[float]], dataset_label: str) ->
 
 
 def plot_confusion_matrix_normalized(cm_df: pd.DataFrame, title: str) -> plt.Figure:
-    """Figure 3.4 — Matrice de confusion normalisée par ligne (%) du modèle hybride."""
+    """Figure 3.4 - Matrice de confusion normalisée par ligne (%) du modèle hybride."""
     mat = cm_df.to_numpy(dtype=float)
     row_sums = mat.sum(axis=1, keepdims=True)
     norm_pct = np.where(row_sums > 0, 100.0 * mat / np.maximum(row_sums, 1.0), 0.0)
@@ -217,7 +217,7 @@ def plot_confusion_matrix_normalized(cm_df: pd.DataFrame, title: str) -> plt.Fig
 
 
 def plot_roc_curves(roc_dict: dict[str, dict[str, Any]], title: str) -> plt.Figure:
-    """Figure 3.5 — Courbes ROC moyennées macro et AUC."""
+    """Figure 3.5 - Courbes ROC moyennées macro et AUC."""
     palette = {
         "Hybride (CNN-LSTM + Règles)": ("#0F3D5E", 2.4, "-"),
         "CNN-LSTM seul": ("#3B7197", 1.9, "-"),
@@ -252,7 +252,7 @@ def plot_accuracy_f1_comparison(
     title: str,
     rf_baseline: dict[str, Any] | None = None,
 ) -> plt.Figure:
-    """Figure 3.6 — Exactitude et F1-score par modèle."""
+    """Figure 3.6 - Exactitude et F1-score par modèle."""
     names = list(cmp_df.index)
     accs = [float(cmp_df.loc[n, "Accuracy"]) for n in names]
     f1s = [float(cmp_df.loc[n, "F1"]) for n in names]
@@ -289,7 +289,7 @@ def plot_far_reduction(cmp_df: pd.DataFrame, far_decomp: dict[str, float] | None
     bars1 = ax1.bar(names, fars, color=["#2563EB", "#94A3B8", "#0284C7", "#0F766E"][: len(names)], width=0.55)
     _style_axis(ax1)
     ax1.set_ylabel("FAR (%)")
-    ax1.set_title(f"Taux de fausses alertes (FAR) — {title}", fontsize=10.5, fontweight="bold")
+    ax1.set_title(f"Taux de fausses alertes (FAR) - {title}", fontsize=10.5, fontweight="bold")
     ax1.tick_params(axis="x", rotation=18)
     for lbl in ax1.get_xticklabels():
         lbl.set_ha("right")
@@ -402,7 +402,7 @@ def plot_live_hybrid_explainability(preds_df: pd.DataFrame, title: str) -> plt.F
     ax1.set_xlim(0.0, 1.0)
     ax1.set_xlabel("Poids adaptatif α (0 = Règles, 1 = CNN-LSTM)")
     ax1.set_ylabel("Nombre de fenêtres")
-    ax1.set_title(f"Arbitrage α — {title}", fontsize=10.5, fontweight="bold")
+    ax1.set_title(f"Arbitrage α - {title}", fontsize=10.5, fontweight="bold")
 
     rule_counts = (
         preds_df["regle_declenchee"]

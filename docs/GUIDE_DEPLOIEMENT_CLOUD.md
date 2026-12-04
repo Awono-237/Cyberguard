@@ -1,4 +1,4 @@
-# Guide de déploiement Cloud — CyberGuard (Sans Docker obligatoire)
+# Guide de déploiement Cloud - CyberGuard (Sans Docker obligatoire)
 
 Ce guide explique comment déployer **exactement la même application CyberGuard qu'en local** (`app.py`, les 7 onglets Streamlit, le moteur CNN-LSTM TensorFlow `cicids` / `unsw` inclus dans `models/`, les graphiques Matplotlib et la base Supabase) **directement en Python, sans avoir besoin de Docker**.
 
@@ -6,7 +6,7 @@ Ce guide explique comment déployer **exactement la même application CyberGuard
 
 ---
 
-## Option A — Streamlit Community Cloud (gratuit, sans Docker, 2 minutes)
+## Option A - Streamlit Community Cloud (gratuit, sans Docker, 2 minutes)
 
 1. Ouvrez [https://share.streamlit.io](https://share.streamlit.io) et connectez votre compte GitHub.
 2. Cliquez sur **Create app → Yup, I have an app** :
@@ -33,7 +33,7 @@ Ce guide explique comment déployer **exactement la même application CyberGuard
 
 ---
 
-## Option B — Render en Python natif (sans Docker)
+## Option B - Render en Python natif (sans Docker)
 
 Le fichier [render.yaml](../render.yaml) est configuré en **Python natif** (`runtime: python`, sans Docker) :
 

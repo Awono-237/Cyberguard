@@ -1,4 +1,4 @@
-# CyberGuard — Plateforme intelligente hybride de détection des cyberattaques
+# CyberGuard - Plateforme intelligente hybride de détection des cyberattaques
 
 CyberGuard est une plateforme Python de détection des cyberattaques combinant un modèle Deep Learning **CNN-LSTM (TensorFlow/Keras)** et un **moteur de règles expertes** (statiques et dynamiques), pilotée par une interface **Streamlit** et accompagnée d'un laboratoire de simulation isolé.
 

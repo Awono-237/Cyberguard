@@ -1,4 +1,4 @@
-"""Page A — Tableau de bord général CyberGuard."""
+"""Page A - Tableau de bord général CyberGuard."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from cyberguard.dashboard.resources import get_ui_snapshot
 
 
 def render_overview(alert_manager: AlertManager) -> None:
-    st.header("Tableau de bord — Supervision CyberGuard")
+    st.header("Tableau de bord - Supervision CyberGuard")
     st.caption("Vue consolidée des flux analysés, détections actives et notifications enregistrées.")
 
     snap = get_ui_snapshot(alert_manager)
@@ -61,7 +61,7 @@ def render_overview(alert_manager: AlertManager) -> None:
         return
 
     tab_viz, tab_recent, tab_runs = st.tabs(
-        ["📊 Synthèse visuelle", f"🚨 Dernières alertes ({min(len(alerts), 15)})", f"🧾 Journal des analyses ({len(runs)})"]
+        ["Synthèse visuelle", f"Dernières alertes ({min(len(alerts), 15)})", f"Journal des analyses ({len(runs)})"]
     )
 
     with tab_viz:

@@ -1,4 +1,4 @@
-# Rapport des tests et validation — Phase 4 (Streamlit & Laboratoire Docker isolé)
+# Rapport des tests et validation - Phase 4 (Streamlit & Laboratoire Docker isolé)
 
 **Date :** 28 novembre 2026  
 **Environnement :** `.venv` (Python 3.12.4, Streamlit 1.67.0, TensorFlow 2.21.0, Keras 3.15.1, Scikit-learn 1.9.1, Pandas 3.1.1, NumPy 2.5.5, Docker 29.9.3, Docker Compose v5.7.1)
@@ -36,5 +36,5 @@ Résultat : **15 tests collectés et exécutés** (Phases 2, 3 et 4 cumulées, i
 
 ## 3. Limites restantes constatées sur le poste
 
-1. **Captures d'écran navigateur automatisées :** La connexion à Google Chrome via Chrome DevTools a échoué (`ENOENT` sur `DevToolsActivePort` — débogage distant Chrome non activé sur le poste). Le serveur Streamlit a été vérifié en HTTP direct (`HTTP status: 200` sur `127.0.0.1:8501`) et via `AppTest`, mais aucune capture PNG automatique n'a été générée.
+1. **Captures d'écran navigateur automatisées :** La connexion à Google Chrome via Chrome DevTools a échoué (`ENOENT` sur `DevToolsActivePort` - débogage distant Chrome non activé sur le poste). Le serveur Streamlit a été vérifié en HTTP direct (`HTTP status: 200` sur `127.0.0.1:8501`) et via `AppTest`, mais aucune capture PNG automatique n'a été générée.
 2. **Collecteur Zeek natif absent :** La génération réseau du laboratoire Docker produit un journal Zeek `conn.log` représentatif des connexions TCP simulées (sans capture temps réel sur interface hôte).

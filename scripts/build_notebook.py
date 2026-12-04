@@ -22,10 +22,10 @@ def build_notebook(output_path: str = "CyberGuard_IDS_Hybride_Scientifique.ipynb
     code = lambda s: cells.append(nbf.v4.new_code_cell(s.strip()))
 
     md("""
-# CyberGuard — Notebook Scientifique & Démonstration de l'IDS Hybride Intelligent
+# CyberGuard - Notebook Scientifique & Démonstration de l'IDS Hybride Intelligent
 
 Ce notebook exécutable sous **VS Code** (noyau `Python 3.12 (CyberGuard .venv)`) rassemble :
-1. **Les fondements mathématiques** (CNN 1D, LSTM, Règles expertes `R0–R11`, Fusion adaptative $S_{\\text{final}}(y)$ et métriques IDS).
+1. **Les fondements mathématiques** (CNN 1D, LSTM, Règles expertes `R0-R11`, Fusion adaptative $S_{\\text{final}}(y)$ et métriques IDS).
 2. **Tous les résultats scientifiques vérifiables** obtenus sur les jeux de données réels **CICIDS2017** (`2 313 810` flux Parquet) et **UNSW-NB15** (`257 673` flux CSV), avec **graphiques Matplotlib intégrés**.
 3. **La démonstration complète de toutes les fonctionnalités du nouvel IDS hybride proposé** :
    - Rechargement sans `pickle` (`scaler.json`) et inférence temps réel sur trafic réel CICIDS2017 ;
@@ -174,7 +174,7 @@ display(pd.DataFrame(prep_rows))
 
 for ds_name, art in (("CICIDS2017", art_cicids), ("UNSW-NB15", art_unsw)):
     rep = art["report"]
-    fig1 = plot_class_distribution_log(rep["raw_class_counts"], f"{ds_name} — Distribution avant rééquilibrage")
+    fig1 = plot_class_distribution_log(rep["raw_class_counts"], f"{ds_name} - Distribution avant rééquilibrage")
     show_fig(fig1)
 
     fig2 = plot_rebalancing_before_after(rep["rebalance_stats"], list(art["per_class_df"].index))
@@ -199,19 +199,19 @@ for ds_name, art in (("CICIDS2017", art_cicids), ("UNSW-NB15", art_unsw)):
     fig_hist = plot_training_curves(art["model_meta"]["history"], ds_name)
     show_fig(fig_hist)
 
-    fig_roc = plot_roc_curves(art["roc_curves"], f"Courbes ROC moyennées et AUC — {ds_name}")
+    fig_roc = plot_roc_curves(art["roc_curves"], f"Courbes ROC moyennées et AUC - {ds_name}")
     show_fig(fig_roc)
 
-    fig_cm = plot_confusion_matrix_normalized(art["conf_mat_df"], f"Matrice de confusion normalisée (%) — Hybride {ds_name}")
+    fig_cm = plot_confusion_matrix_normalized(art["conf_mat_df"], f"Matrice de confusion normalisée (%) - Hybride {ds_name}")
     show_fig(fig_cm)
 
-    fig_acc = plot_accuracy_f1_comparison(cmp_df, f"Exactitude & F1-score — {ds_name}", rf_baseline=rep.get("rf_baseline"))
+    fig_acc = plot_accuracy_f1_comparison(cmp_df, f"Exactitude & F1-score - {ds_name}", rf_baseline=rep.get("rf_baseline"))
     show_fig(fig_acc)
 
     fig_far = plot_far_reduction(cmp_df, rep.get("far_decomposition_pct"), ds_name)
     show_fig(fig_far)
 
-    fig_prf = plot_per_class_prf1(art["per_class_df"], f"Precision, Rappel et F1 par classe — {ds_name}")
+    fig_prf = plot_per_class_prf1(art["per_class_df"], f"Precision, Rappel et F1 par classe - {ds_name}")
     show_fig(fig_prf)
 
     display(art["per_class_df"].round(2))
@@ -223,7 +223,7 @@ for ds_name, art in (("CICIDS2017", art_cicids), ("UNSW-NB15", art_unsw)):
 
     code("""
 for ds_name, art in (("CICIDS2017", art_cicids), ("UNSW-NB15", art_unsw)):
-    fig_fs = plot_top_features_importance(art["feature_selection_df"], f"Top 15 variables discriminantes — {ds_name}")
+    fig_fs = plot_top_features_importance(art["feature_selection_df"], f"Top 15 variables discriminantes - {ds_name}")
     show_fig(fig_fs)
 """)
 

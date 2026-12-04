@@ -1,4 +1,4 @@
-"""Page E — Référentiel MITRE ATT&CK et justification des mappings."""
+"""Page E - Référentiel MITRE ATT&CK et justification des mappings."""
 
 from __future__ import annotations
 
@@ -35,9 +35,9 @@ def render_mitre_view(alert_manager: AlertManager) -> None:
             )
 
     tab_mapped, tab_unmapped, tab_catalog = st.tabs([
-        f"🎯 Techniques justifiées ({len(mapped_df)})",
-        f"⚠️ Événements non attribués ({len(unmapped_df)})",
-        f"📚 Catalogue MITRE intégré ({len(MITRE_CATALOG)})",
+        f"Techniques justifiées ({len(mapped_df)})",
+        f"Événements non attribués ({len(unmapped_df)})",
+        f"Catalogue MITRE intégré ({len(MITRE_CATALOG)})",
     ])
 
     with tab_mapped:

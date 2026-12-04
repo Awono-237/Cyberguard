@@ -1,6 +1,6 @@
-# Rapport des tests et performances — Phase 2
+# Rapport des tests et performances - Phase 2
 
-**Date d'exécution :** 27–28 novembre 2026  
+**Date d'exécution :** 27-28 novembre 2026  
 **Environnement :** `.venv` (Python 3.12.4, TensorFlow 2.21.0 CPU, Keras 3.15.1, Scikit-learn 1.9.1, SciPy 1.18.1, Pandas 3.1.1, NumPy 2.5.5, imbalanced-learn 0.14.2)  
 **Périmètre des données :** Aucun CSV réel CICIDS2017 ou UNSW-NB15 n'étant présent dans `data/raw/`, les entraînements et tests ci-dessous ont été exécutés sur les **jeux synthétiques isolés** (`--demo`, `n_demo=20000`, `epochs=25`, `seed=42`, fenêtre `W=10`), suivis d'un test sur un jeu synthétique indépendant (`seed=999`).
 
@@ -71,6 +71,6 @@ Dans `models/cicids/` et `models/unsw/` :
 - `cnn_lstm_meta.json` (métadonnées et historique d'entraînement)
 - `dataset_artifacts.json` (classes, encodeur catégoriel déterministe, caractéristiques retenues, variables clés)
 - `scaler.pkl` (`MinMaxScaler`)
-- `rules_calibrated.json` (règles `R0–R11` calibrées)
+- `rules_calibrated.json` (règles `R0-R11` calibrées)
 - `fusion_params.json` (vecteur $\beta$ appris et seuils d'arbitrage)
 - `feature_selection.csv`, `evaluation_comparison.csv`, `evaluation_per_class.csv`, `evaluation_report.json`

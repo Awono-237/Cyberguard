@@ -1,4 +1,4 @@
-# Documentation des modules Phase 2 — Cœur Datasets, IA, Règles & Évaluation
+# Documentation des modules Phase 2 - Cœur Datasets, IA, Règles & Évaluation
 
 Cette documentation décrit l'API Python modulaire extraite et corrigée depuis `ids_hybride_cnn_lstm.py`, prête à être appelée par la future interface Streamlit ou en exécution autonome.
 
@@ -53,7 +53,7 @@ Cette documentation décrit l'API Python modulaire extraite et corrigée depuis 
 ## 3. `cyberguard.rules`
 
 - `ExpertRuleEngine`  
-  - `calibrate(W_tr_key, y_win, pure_mask=None)` : calibre `R1–R11` et `R0` sur les fenêtres pures. Corrige `R3` (`DoS lent` virtuelle) afin que `P[benign] = (1 - w_v) / C` reste strictement inférieure aux probabilités des classes d'attaque.
+  - `calibrate(W_tr_key, y_win, pure_mask=None)` : calibre `R1-R11` et `R0` sur les fenêtres pures. Corrige `R3` (`DoS lent` virtuelle) afin que `P[benign] = (1 - w_v) / C` reste strictement inférieure aux probabilités des classes d'attaque.
   - `add_dynamic_rule(...)`, `remove_dynamic_rule(rule_id)`, `list_rules()` : gestion de règles dynamiques SOC sur les variables clés.
   - `infer(W_key)` : retourne `(Pr, cov, wgt, rid, just, virt)`.
   - `save(path)` / `load(path)` : sérialisation JSON complète (incluant bornes infinies, `R0` et règles dynamiques).

@@ -1,4 +1,4 @@
-"""Page F — Évaluation scientifique des performances (Matplotlib + formules + CICIDS2017 & UNSW-NB15)."""
+"""Page F - Évaluation scientifique des performances (Matplotlib + formules + CICIDS2017 & UNSW-NB15)."""
 
 from __future__ import annotations
 
@@ -65,7 +65,7 @@ def _render_soc_briefing(
     cm_df: pd.DataFrame | None,
     cmp_df: pd.DataFrame | None,
 ) -> None:
-    st.subheader(f"Briefing d'interprétation pour l'analyste S.O.C — {sel_model.upper()}")
+    st.subheader(f"Briefing d'interprétation pour l'analyste S.O.C - {sel_model.upper()}")
     if not rep:
         st.info("Rapport d'évaluation indisponible pour ce modèle.")
         return
@@ -92,7 +92,7 @@ def _render_soc_briefing(
     col_l, col_r = st.columns(2)
     with col_l:
         with st.container(border=True):
-            st.markdown("**Diagnostic S.O.C — Fiabilité & Arbitrage**")
+            st.markdown("**Diagnostic S.O.C - Fiabilité & Arbitrage**")
             st.markdown(
                 f"- **Charge d'alertes :** sur `{int(hyb.get('FP', 0)) + int(hyb.get('VN', 0)):,}` flux normaux du test indépendant, "
                 f"le modèle hybride émet **`{int(hyb.get('FP', 0)):,}` faux positifs** (`FAR = {far_hyb:.2f} %`).\n"
@@ -118,7 +118,7 @@ def _render_soc_briefing(
                 st.caption("Rapport par classe indisponible.")
 
     if pc_df is not None and not pc_df.empty:
-        fig_prf = plot_per_class_prf1(pc_df, f"Precision, Rappel et F1 par catégorie — {sel_model.upper()}")
+        fig_prf = plot_per_class_prf1(pc_df, f"Precision, Rappel et F1 par catégorie - {sel_model.upper()}")
         st.pyplot(fig_prf, use_container_width=True)
         plt.close(fig_prf)
 
@@ -130,14 +130,14 @@ def _render_soc_briefing(
 
 
 def _render_explainability_tab(art: dict, sel_model: str) -> None:
-    st.subheader(f"Explicabilité neuro-symbolique — {sel_model.upper()}")
+    st.subheader(f"Explicabilité neuro-symbolique - {sel_model.upper()}")
     fs_df = art.get("feature_selection_df")
     rules_cal = art.get("rules_calibrated")
     fusion_p = art.get("fusion_params")
     rep = art.get("report") or {}
 
     if fs_df is not None and not fs_df.empty:
-        fig_fs = plot_top_features_importance(fs_df, f"Top 15 variables discriminantes (Consensus 2/3) — {sel_model.upper()}")
+        fig_fs = plot_top_features_importance(fs_df, f"Top 15 variables discriminantes (Consensus 2/3) - {sel_model.upper()}")
         st.pyplot(fig_fs, use_container_width=True)
         plt.close(fig_fs)
     else:
@@ -163,7 +163,7 @@ def _render_explainability_tab(art: dict, sel_model: str) -> None:
                 st.caption("Aucune règle spécifique calibrée.")
 
             if rules_cal and rules_cal.get("key_names") and rules_cal.get("r0_lo"):
-                with st.expander(f"Plages de normalité R0 (quantiles {rules_cal.get('r0_quantile', 0.1):.2f}–{1 - rules_cal.get('r0_quantile', 0.1):.2f} du trafic bénin)"):
+                with st.expander(f"Plages de normalité R0 (quantiles {rules_cal.get('r0_quantile', 0.1):.2f}-{1 - rules_cal.get('r0_quantile', 0.1):.2f} du trafic bénin)"):
                     r0_rows = [
                         {"Variable": k, "Borne basse R0": round(float(lo), 4), "Borne haute R0": round(float(hi), 4)}
                         for k, lo, hi in zip(rules_cal["key_names"], rules_cal["r0_lo"], rules_cal["r0_hi"])
@@ -279,7 +279,7 @@ def render_evaluation_view() -> None:
     ]
     avail_dl = [(lbl, p, mime) for lbl, p, mime in downloads if os.path.exists(p)]
     if avail_dl:
-        with st.expander("📥 Télécharger le Notebook compilé (.ipynb) & les Rapports"):
+        with st.expander("Télécharger le Notebook compilé (.ipynb) & les Rapports"):
             dl_cols = st.columns(min(len(avail_dl), 3))
             for idx, (lbl, path, mime) in enumerate(avail_dl):
                 with open(path, "rb") as f:
@@ -293,13 +293,13 @@ def render_evaluation_view() -> None:
                     )
 
     tab_soc, tab_prep, tab_conv_roc, tab_cm_far, tab_explain, tab_formulas, tab_live = st.tabs([
-        "🕵️ Synthèse & Interprétation S.O.C",
-        "📊 Préparation & Distributions",
-        "📈 Convergence & Courbes ROC/AUC",
-        "🧩 Matrice de confusion, F1 & FAR",
-        "🧠 Explicabilité (Règles & Variables)",
-        "📐 Formules & Tableaux",
-        "🧪 Évaluer un fichier réel",
+        "Synthèse & Interprétation S.O.C",
+        "Préparation & Distributions",
+        "Convergence & Courbes ROC/AUC",
+        "Matrice de confusion, F1 & FAR",
+        "Explicabilité (Règles & Variables)",
+        "Formules & Tableaux",
+        "Évaluer un fichier réel",
     ])
 
     with tab_soc:
@@ -319,8 +319,8 @@ def render_evaluation_view() -> None:
         if has_both:
             col_c, col_u = st.columns(2)
             for col_target, ds_key, ds_title in (
-                (col_c, "cicids", "CICIDS2017 — Distribution avant rééquilibrage"),
-                (col_u, "unsw", "UNSW-NB15 — Distribution avant rééquilibrage"),
+                (col_c, "cicids", "CICIDS2017 - Distribution avant rééquilibrage"),
+                (col_u, "unsw", "UNSW-NB15 - Distribution avant rééquilibrage"),
             ):
                 with col_target:
                     r_ds = all_arts[ds_key]["report"] or {}
@@ -333,7 +333,7 @@ def render_evaluation_view() -> None:
                         st.info(f"Distribution brute non encore exportée pour `{ds_key}`.")
         elif rep and rep.get("raw_class_counts"):
             fig = plot_class_distribution_log(
-                rep["raw_class_counts"], f"{sel_model.upper()} — Distribution avant rééquilibrage"
+                rep["raw_class_counts"], f"{sel_model.upper()} - Distribution avant rééquilibrage"
             )
             st.pyplot(fig, use_container_width=True)
             plt.close(fig)
@@ -361,15 +361,15 @@ def render_evaluation_view() -> None:
         if has_both and all_arts["cicids"].get("roc_curves") and all_arts["unsw"].get("roc_curves"):
             rc1, rc2 = st.columns(2)
             with rc1:
-                fig_rc = plot_roc_curves(all_arts["cicids"]["roc_curves"], "Courbes ROC — CICIDS2017")
+                fig_rc = plot_roc_curves(all_arts["cicids"]["roc_curves"], "Courbes ROC - CICIDS2017")
                 st.pyplot(fig_rc, use_container_width=True)
                 plt.close(fig_rc)
             with rc2:
-                fig_ru = plot_roc_curves(all_arts["unsw"]["roc_curves"], "Courbes ROC — UNSW-NB15")
+                fig_ru = plot_roc_curves(all_arts["unsw"]["roc_curves"], "Courbes ROC - UNSW-NB15")
                 st.pyplot(fig_ru, use_container_width=True)
                 plt.close(fig_ru)
         elif art.get("roc_curves"):
-            fig_r = plot_roc_curves(art["roc_curves"], f"Courbes ROC — {sel_model.upper()}")
+            fig_r = plot_roc_curves(art["roc_curves"], f"Courbes ROC - {sel_model.upper()}")
             st.pyplot(fig_r, use_container_width=True)
             plt.close(fig_r)
         else:
@@ -381,19 +381,19 @@ def render_evaluation_view() -> None:
             cm_c, cm_u = st.columns(2)
             with cm_c:
                 fig_cmc = plot_confusion_matrix_normalized(
-                    all_arts["cicids"]["conf_mat_df"], "Modèle hybride — CICIDS2017 (%)"
+                    all_arts["cicids"]["conf_mat_df"], "Modèle hybride - CICIDS2017 (%)"
                 )
                 st.pyplot(fig_cmc, use_container_width=True)
                 plt.close(fig_cmc)
             with cm_u:
                 fig_cmu = plot_confusion_matrix_normalized(
-                    all_arts["unsw"]["conf_mat_df"], "Modèle hybride — UNSW-NB15 (%)"
+                    all_arts["unsw"]["conf_mat_df"], "Modèle hybride - UNSW-NB15 (%)"
                 )
                 st.pyplot(fig_cmu, use_container_width=True)
                 plt.close(fig_cmu)
         elif art.get("conf_mat_df") is not None:
             fig_cm = plot_confusion_matrix_normalized(
-                art["conf_mat_df"], f"Modèle hybride — {sel_model.upper()} (%)"
+                art["conf_mat_df"], f"Modèle hybride - {sel_model.upper()} (%)"
             )
             st.pyplot(fig_cm, use_container_width=True)
             plt.close(fig_cm)
@@ -406,7 +406,7 @@ def render_evaluation_view() -> None:
             with fc1:
                 fig_fc = plot_accuracy_f1_comparison(
                     all_arts["cicids"]["comparison_df"],
-                    "Exactitude & F1-score — CICIDS2017",
+                    "Exactitude & F1-score - CICIDS2017",
                     rf_baseline=(all_arts["cicids"]["report"] or {}).get("rf_baseline"),
                 )
                 st.pyplot(fig_fc, use_container_width=True)
@@ -414,7 +414,7 @@ def render_evaluation_view() -> None:
             with fc2:
                 fig_fu = plot_accuracy_f1_comparison(
                     all_arts["unsw"]["comparison_df"],
-                    "Exactitude & F1-score — UNSW-NB15",
+                    "Exactitude & F1-score - UNSW-NB15",
                     rf_baseline=(all_arts["unsw"]["report"] or {}).get("rf_baseline"),
                 )
                 st.pyplot(fig_fu, use_container_width=True)
@@ -422,14 +422,14 @@ def render_evaluation_view() -> None:
         elif art["comparison_df"] is not None:
             fig_f = plot_accuracy_f1_comparison(
                 art["comparison_df"],
-                f"Exactitude & F1-score — {sel_model.upper()}",
+                f"Exactitude & F1-score - {sel_model.upper()}",
                 rf_baseline=(rep or {}).get("rf_baseline"),
             )
             st.pyplot(fig_f, use_container_width=True)
             plt.close(fig_f)
 
         if art["per_class_df"] is not None:
-            fig_pc = plot_per_class_f1(art["per_class_df"], f"F1-score par classe (Hybride) — {sel_model.upper()}")
+            fig_pc = plot_per_class_f1(art["per_class_df"], f"F1-score par classe (Hybride) - {sel_model.upper()}")
             st.pyplot(fig_pc, use_container_width=True)
             plt.close(fig_pc)
 

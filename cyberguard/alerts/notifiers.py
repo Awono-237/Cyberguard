@@ -83,7 +83,7 @@ class EmailNotifier:
     def _format_target(alert: AlertRecord) -> str:
         host_part = alert.dst_ip or "Hôte local / non précisé"
         port_part = f":{alert.dst_port}" if alert.dst_port is not None else ""
-        ep_part = f" — Endpoint `{alert.endpoint}`" if alert.endpoint else ""
+        ep_part = f" - Endpoint `{alert.endpoint}`" if alert.endpoint else ""
         return f"{host_part}{port_part}{ep_part}"
 
     @staticmethod
@@ -167,7 +167,7 @@ class EmailNotifier:
     def _format_body(self, alert: AlertRecord) -> str:
         origin_lbl = self._origin_label(alert.origin)
         mitre = (
-            f"{alert.mitre_technique_id} — {alert.mitre_technique_name} "
+            f"{alert.mitre_technique_id} - {alert.mitre_technique_name} "
             f"(Tactique : {alert.mitre_tactic_id or ''} {alert.mitre_tactic_name or ''})"
             if alert.mitre_technique_id
             else "Non attribuée (preuves techniques insuffisantes)"
@@ -182,7 +182,7 @@ class EmailNotifier:
         )
         return (
             f"================================================================\n"
-            f"CYBERGUARD — NOTIFICATION D'ALERTE DE SÉCURITÉ [{alert.severity}]\n"
+            f"CYBERGUARD - NOTIFICATION D'ALERTE DE SÉCURITÉ [{alert.severity}]\n"
             f"================================================================\n\n"
             f"1. RÉSUMÉ DE L'INCIDENT\n"
             f"-----------------------\n"
@@ -221,7 +221,7 @@ class EmailNotifier:
             "LABORATOIRE DE SIMULATION ISOLÉ" if alert.origin == "simulation" else "SURVEILLANCE ACTIVE"
         )
         mitre_line = (
-            f"{html.escape(alert.mitre_technique_id)} — {html.escape(alert.mitre_technique_name or '')} "
+            f"{html.escape(alert.mitre_technique_id)} - {html.escape(alert.mitre_technique_name or '')} "
             f"({html.escape(alert.mitre_tactic_id or '')} {html.escape(alert.mitre_tactic_name or '')})"
             if alert.mitre_technique_id
             else "Non attribuée (preuves techniques insuffisantes)"
@@ -290,7 +290,7 @@ class EmailNotifier:
             "</div>"
             "</div>"
             "<div style='background:#F1F5F9;padding:12px 24px;font-size:12px;color:#64748B;'>"
-            "Notification automatique CyberGuard — Supervision Hybride. Usage interne autorisé."
+            "Notification automatique CyberGuard - Supervision Hybride. Usage interne autorisé."
             "</div></div></body></html>"
         )
 

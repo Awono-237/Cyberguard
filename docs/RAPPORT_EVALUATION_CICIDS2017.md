@@ -1,6 +1,6 @@
-# Rapport d'Évaluation Expérimentale — CICIDS2017 Réel (Phase 6)
+# Rapport d'Évaluation Expérimentale - CICIDS2017 Réel (Phase 6)
 
-**Projet :** CyberGuard — IDS Hybride CNN-LSTM + Règles expertes  
+**Projet :** CyberGuard - IDS Hybride CNN-LSTM + Règles expertes  
 **Date :** 29 novembre 2026  
 **Statut de l'évaluation sur données réelles :** **EXÉCUTÉE (`synthetic_mode = false`)**  
 **Artefacts générés :** [`models/cicids/`](../models/cicids/) (`evaluation_report.json`, `evaluation_confusion_matrix_hybrid.csv`, `evaluation_roc_curves.json`, `cnn_lstm_meta.json`)
@@ -9,7 +9,7 @@
 
 ## 1. Préparation, audit et nettoyage des données réelles
 
-* **Source réelle (`data/raw/cicids2017/` — lecture seule, originaux intacts) :** 8 fichiers `.parquet` (`*-no-metadata.parquet`) totalisant **`2 313 810` lignes** brutes sur 78 colonnes (`0 NaN`, `0 Inf`, `0` doublon interne par fichier).
+* **Source réelle (`data/raw/cicids2017/` - lecture seule, originaux intacts) :** 8 fichiers `.parquet` (`*-no-metadata.parquet`) totalisant **`2 313 810` lignes** brutes sur 78 colonnes (`0 NaN`, `0 Inf`, `0` doublon interne par fichier).
 * **Adaptations techniques documentées ([`loader.py`](../cyberguard/datasets/loader.py)) :**
   1. Prise en charge de la lecture Parquet (`pyarrow`) en complément des CSV.
   2. Normalisation du label normal `Benign → BENIGN` et alignement des colonnes `Packet Length Min → Min Packet Length` et `Init Fwd Win Bytes → Init_Win_bytes_forward` (schéma `-no-metadata` dépourvu d'IP source/destination, ports et horodatage).
@@ -41,13 +41,13 @@
 | **Règles expertes seules** | 50,40 | 85,85 | 50,40 | 60,45 | 53,51 | 18,92 | 42 827 | 144 651 | 166 488 | 9 991 | 0,6173 |
 | **Fusion fixe ($\alpha = 0,5$)** | 99,36 | 99,50 | 99,36 | 99,41 | 0,46 | 1,41 | 52 072 | 309 699 | 1 440 | 746 | 0,9643 |
 | **Hybride (CNN-LSTM + Règles)** | **99,65** | 99,64 | **99,65** | **99,64** | **0,19** | **1,27** | 52 148 | 310 534 | 605 | **670** | 0,9798 |
-| *Baseline ML — Random Forest* | *99,82* | *99,84* | *99,82* | *99,83* | *0,09* | *0,60* | *52 502* | *310 847* | *292* | *316* | *0,9981* |
+| *Baseline ML - Random Forest* | *99,82* | *99,84* | *99,82* | *99,83* | *0,09* | *0,60* | *52 502* | *310 847* | *292* | *316* | *0,9981* |
 
 *(Source exacte : [`models/cicids/evaluation_report.json`](../models/cicids/evaluation_report.json).)*
 
 ---
 
-## 4. Résultats détaillés par classe — Modèle Hybride
+## 4. Résultats détaillés par classe - Modèle Hybride
 
 | Classe | Support | Precision (%) | Rappel (%) | F1-score (%) |
 |---|---|---|---|---|
@@ -62,7 +62,7 @@
 
 ---
 
-## 5. Matrice de confusion brute — Modèle Hybride (Test : 363 957 fenêtres)
+## 5. Matrice de confusion brute - Modèle Hybride (Test : 363 957 fenêtres)
 
 | Réel \ Prédit | `BENIGN` | `Bot` | `DDoS` | `DoS GoldenEye` | `DoS Hulk` | `FTP-Patator` | `PortScan` | `SSH-Patator` |
 |---|---|---|---|---|---|---|---|---|
@@ -82,7 +82,7 @@
 ## 6. Analyse scientifique et limites observées
 
 * **Classes très bien détectées :** `DDoS` (`F1 = 99,86 %`), `BENIGN` (`99,80 %`), `DoS Hulk` (`99,25 %`), `DoS GoldenEye` (`97,10 %`), `SSH-Patator` (`93,95 %`), `FTP-Patator` (`89,13 %`).
-* **Classes moins bien détectées & faux négatifs :** `Bot` (`F1 = 60,95 %`, `109/283` classés `BENIGN`) et `PortScan` (`F1 = 66,10 %`, `134/368` classés `BENIGN`). Cela s'explique directement par le schéma **`-no-metadata`** des fichiers Parquet : l'absence de `Destination Port` et `Source IP` prive `Bot`, `PortScan` et les règles `R1`/`R4`–`R6` de leur discriminant port/session principal (contrairement aux CSV complets `MachineLearningCVE`).
+* **Classes moins bien détectées & faux négatifs :** `Bot` (`F1 = 60,95 %`, `109/283` classés `BENIGN`) et `PortScan` (`F1 = 66,10 %`, `134/368` classés `BENIGN`). Cela s'explique directement par le schéma **`-no-metadata`** des fichiers Parquet : l'absence de `Destination Port` et `Source IP` prive `Bot`, `PortScan` et les règles `R1`/`R4`-`R6` de leur discriminant port/session principal (contrairement aux CSV complets `MachineLearningCVE`).
 * **Règles expertes seules & FAR :** les règles seules sur `-no-metadata` atteignent `FAR = 53,51 %` (`166 488` faux positifs) à cause de l'absence de `Destination Port` (qui rend `R4` trop permissive sur les ports quelconques), mais **la fusion adaptative apprise sur Validation (`beta = [1.7724, 1.7692, 1.4341, 0.0082]`) ramène le FAR de `53,51 %` (règles seules) à `0,1944 %`**, tout en diminuant légèrement les faux négatifs du CNN-LSTM seul (`676 → 670`).
 
 ---
