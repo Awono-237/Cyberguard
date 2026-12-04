@@ -104,7 +104,7 @@ h3 { font-size: clamp(1.02rem, 1.5vw, 1.3rem) !important; }
     }
 }
 
-/* Garde le bouton d'ouverture du menu latéral et les options utilisateur en haut à droite accessibles sur tout écran */
+/* Conserve les couleurs natives du thème actif (Clair / Sombre) sur la barre et le bouton menu */
 [data-testid="stExpandSidebarButton"],
 [data-testid="collapsedControl"],
 [data-testid="stSidebarCollapseButton"],
@@ -113,18 +113,6 @@ h3 { font-size: clamp(1.02rem, 1.5vw, 1.3rem) !important; }
     pointer-events: auto !important;
     visibility: visible !important;
     display: inline-flex !important;
-}
-
-[data-testid="stExpandSidebarButton"],
-[data-testid="collapsedControl"],
-[data-testid="stExpandSidebarButton"] button,
-[data-testid="collapsedControl"] button {
-    background: rgba(38, 39, 48, 0.92) !important;
-    border: 1px solid rgba(250, 250, 250, 0.24) !important;
-    border-radius: 8px !important;
-    color: #fafafa !important;
-    min-width: 2.35rem !important;
-    min-height: 2.35rem !important;
 }
 
 [data-testid="stAppDeployButton"],
