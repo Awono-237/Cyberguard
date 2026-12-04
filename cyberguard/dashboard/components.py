@@ -104,18 +104,12 @@ h3 { font-size: clamp(1.02rem, 1.5vw, 1.3rem) !important; }
     }
 }
 
-/* Garde le bouton d'ouverture du menu latéral visible en haut à gauche tout en masquant les boutons de droite */
-header.stAppHeader,
-[data-testid="stHeader"],
-[data-testid="stToolbar"] {
-    background: transparent !important;
-    border-bottom: none !important;
-    pointer-events: none !important;
-}
-
+/* Garde le bouton d'ouverture du menu latéral et les options utilisateur en haut à droite accessibles sur tout écran */
 [data-testid="stExpandSidebarButton"],
 [data-testid="collapsedControl"],
-[data-testid="stSidebarCollapseButton"] {
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stMainMenu"],
+#MainMenu {
     pointer-events: auto !important;
     visibility: visible !important;
     display: inline-flex !important;
@@ -133,13 +127,7 @@ header.stAppHeader,
     min-height: 2.35rem !important;
 }
 
-[data-testid="stToolbarActions"],
-[data-testid="stHeaderActionElements"],
 [data-testid="stAppDeployButton"],
-[data-testid="stMainMenu"],
-[data-testid="stStatusWidget"],
-[data-testid="stDecoration"],
-#MainMenu,
 footer {
     display: none !important;
     visibility: hidden !important;
