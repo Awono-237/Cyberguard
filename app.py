@@ -4,23 +4,7 @@ from __future__ import annotations
 
 import streamlit as st
 
-from config.settings import CyberGuardSettings
 from cyberguard.dashboard.components import inject_responsive_css
-from cyberguard.dashboard.resources import (
-    get_alert_manager,
-    get_ui_snapshot,
-    invalidate_ui_cache,
-    list_available_models,
-)
-from cyberguard.dashboard.views import (
-    render_alerts_view,
-    render_evaluation_view,
-    render_mitre_view,
-    render_network_view,
-    render_overview,
-    render_settings_view,
-    render_web_view,
-)
 
 
 def main() -> None:
@@ -31,6 +15,23 @@ def main() -> None:
         initial_sidebar_state="auto",
     )
     inject_responsive_css()
+
+    from config.settings import CyberGuardSettings
+    from cyberguard.dashboard.resources import (
+        get_alert_manager,
+        get_ui_snapshot,
+        invalidate_ui_cache,
+        list_available_models,
+    )
+    from cyberguard.dashboard.views import (
+        render_alerts_view,
+        render_evaluation_view,
+        render_mitre_view,
+        render_network_view,
+        render_overview,
+        render_settings_view,
+        render_web_view,
+    )
 
     alert_manager = get_alert_manager()
 
