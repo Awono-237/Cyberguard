@@ -104,12 +104,27 @@ h3 { font-size: clamp(1.02rem, 1.5vw, 1.3rem) !important; }
     }
 }
 
-/* Masque la barre d'outils en haut à droite (File change, Rerun, Always rerun, menu Streamlit) */
+/* Masque entièrement la barre d'outils en haut à droite (thème clair/sombre, Rerun, menu Streamlit) */
+header.stAppHeader,
+[data-testid="stHeader"] {
+    background: transparent !important;
+    border-bottom: none !important;
+    pointer-events: none !important;
+}
+
+[data-testid="stExpandSidebarButton"],
+[data-testid="collapsedControl"] {
+    pointer-events: auto !important;
+}
+
+header.stAppHeader [data-testid="stToolbar"],
 [data-testid="stToolbar"],
 [data-testid="stToolbarActions"],
+[data-testid="stHeaderActionElements"],
 [data-testid="stAppDeployButton"],
 [data-testid="stMainMenu"],
 [data-testid="stStatusWidget"],
+[data-testid="stDecoration"],
 #MainMenu,
 footer {
     display: none !important;
