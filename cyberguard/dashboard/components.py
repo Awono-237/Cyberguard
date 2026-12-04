@@ -28,7 +28,7 @@ _RESPONSIVE_CSS = """
 /* Conteneur principal fluide sur grands écrans et écrans compacts */
 .main .block-container {
     max-width: 1580px;
-    padding-top: clamp(0.75rem, 2vw, 1.75rem);
+    padding-top: clamp(2.5rem, 4vw, 3.25rem);
     padding-bottom: clamp(1.25rem, 3vw, 2.5rem);
     padding-left: clamp(0.75rem, 2.5vw, 2.25rem);
     padding-right: clamp(0.75rem, 2.5vw, 2.25rem);
@@ -104,21 +104,33 @@ h3 { font-size: clamp(1.02rem, 1.5vw, 1.3rem) !important; }
     }
 }
 
-/* Masque entièrement la barre d'outils en haut à droite (thème clair/sombre, Rerun, menu Streamlit) */
+/* Garde le bouton d'ouverture du menu latéral visible en haut à gauche tout en masquant les boutons de droite */
 header.stAppHeader,
-[data-testid="stHeader"] {
+[data-testid="stHeader"],
+[data-testid="stToolbar"] {
     background: transparent !important;
     border-bottom: none !important;
     pointer-events: none !important;
 }
 
 [data-testid="stExpandSidebarButton"],
-[data-testid="collapsedControl"] {
+[data-testid="collapsedControl"],
+[data-testid="stSidebarCollapseButton"] {
     pointer-events: auto !important;
+    visibility: visible !important;
+    display: inline-flex !important;
 }
 
-header.stAppHeader [data-testid="stToolbar"],
-[data-testid="stToolbar"],
+[data-testid="stExpandSidebarButton"] button,
+[data-testid="collapsedControl"] button {
+    background: rgba(38, 39, 48, 0.92) !important;
+    border: 1px solid rgba(250, 250, 250, 0.24) !important;
+    border-radius: 8px !important;
+    color: #fafafa !important;
+    min-width: 2.35rem !important;
+    min-height: 2.35rem !important;
+}
+
 [data-testid="stToolbarActions"],
 [data-testid="stHeaderActionElements"],
 [data-testid="stAppDeployButton"],
