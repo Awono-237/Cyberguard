@@ -271,15 +271,15 @@ def render_evaluation_view() -> None:
                 m6.metric("FNR", f"{hyb['FNR']:.2f} %")
 
     downloads = [
-        ("Notebook Jupyter compilé (.ipynb)", "CyberGuard_IDS_Hybride_Scientifique.ipynb", "application/x-ipynb+json"),
-        ("Rapport complet HTML (avec 19 figures)", os.path.join("docs", "CyberGuard_IDS_Hybride_Scientifique.html"), "text/html"),
-        ("Rapport CICIDS2017 (.md)", os.path.join("docs", "RAPPORT_EVALUATION_CICIDS2017.md"), "text/markdown"),
-        ("Rapport UNSW-NB15 (.md)", os.path.join("docs", "RAPPORT_EVALUATION_UNSW_NB15.md"), "text/markdown"),
-        ("Rapport Comparatif (.md)", os.path.join("docs", "RAPPORT_COMPARATIF_MODELES.md"), "text/markdown"),
+        ("Notebook Jury compilé — 3 Datasets (.ipynb)", "CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.ipynb", "application/x-ipynb+json"),
+        ("Notebook Jury compilé — HTML (19 figures)", os.path.join("docs", "CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.html"), "text/html"),
+        ("Rapport Scientifique 3 Datasets (.md)", os.path.join("docs", "RAPPORT_METHODE_CNN_LSTM_REGLES_EXPERTES.md"), "text/markdown"),
+        ("Archive Notebook v1 (.ipynb)", "CyberGuard_IDS_Hybride_Scientifique.ipynb", "application/x-ipynb+json"),
+        ("Rapport Comparatif Phase 6 (.md)", os.path.join("docs", "RAPPORT_COMPARATIF_MODELES.md"), "text/markdown"),
     ]
     avail_dl = [(lbl, p, mime) for lbl, p, mime in downloads if os.path.exists(p)]
     if avail_dl:
-        with st.expander("Télécharger le Notebook compilé (.ipynb) & les Rapports"):
+        with st.expander("Télécharger le Notebook Jury compilé (.ipynb / HTML) & les Rapports"):
             dl_cols = st.columns(min(len(avail_dl), 3))
             for idx, (lbl, path, mime) in enumerate(avail_dl):
                 with open(path, "rb") as f:
@@ -292,7 +292,8 @@ def render_evaluation_view() -> None:
                         use_container_width=True,
                     )
 
-    tab_soc, tab_prep, tab_conv_roc, tab_cm_far, tab_explain, tab_formulas, tab_live = st.tabs([
+    tab_3ds, tab_soc, tab_prep, tab_conv_roc, tab_cm_far, tab_explain, tab_formulas, tab_live = st.tabs([
+        "Méthode 3 Datasets (K-Fold & Règles)",
         "Synthèse & Interprétation S.O.C",
         "Préparation & Distributions",
         "Convergence & Courbes ROC/AUC",
@@ -301,6 +302,44 @@ def render_evaluation_view() -> None:
         "Formules & Tableaux",
         "Évaluer un fichier réel",
     ])
+
+    with tab_3ds:
+        st.subheader("Nouvelle Méthode Halbouni CNN-LSTM + Règles Expertes (CIC-IDS2017 · UNSW-NB15 · WSN-DS)")
+        tables_root = os.path.join("reports", "halbouni_hybrid", "tables")
+        figs_root = os.path.join("reports", "halbouni_hybrid", "figures")
+        c_k1, c_k2, c_k3 = st.columns(3)
+        c_k1.metric("CIC-IDS2017 Hybride (Binaire K=10)", "99,74 %", "FAR 0,15 % · Multi 99,63 %")
+        c_k2.metric("WSN-DS Hybride (Binaire Opt.)", "99,74 %", "FAR 0,14 % · Blackhole 99,4 %")
+        c_k3.metric("UNSW-NB15 Hybride (Dédoublonné)", "91,36 %", "FAR 6,13 % · Multi 80,00 %")
+
+        if os.path.isdir(tables_root):
+            ds_choice = st.radio(
+                "Jeu de données (Tableaux K-Fold & Benchmark)",
+                options=["CIC-IDS2017", "UNSW-NB15", "WSN-DS"],
+                horizontal=True,
+                key="hal_ds_radio",
+            )
+            map_files = {
+                "CIC-IDS2017": ("table15_kfold_cicids2017.csv", "table19_benchmark_cicids2017.csv", "rules_catalog_cicids2017.csv"),
+                "UNSW-NB15": ("table16_kfold_unsw_nb15.csv", "table18_benchmark_unsw_nb15.csv", "rules_catalog_unsw_nb15.csv"),
+                "WSN-DS": ("table17_kfold_wsn_ds.csv", "table20_benchmark_wsn_ds.csv", "rules_catalog_wsn_ds.csv"),
+            }
+            fk, fb, fr = map_files[ds_choice]
+            for lbl_t, fname_t in [
+                (f"Stratified K-Fold — {ds_choice}", fk),
+                (f"Benchmark Littérature & Halbouni — {ds_choice}", fb),
+                (f"Catalogue des Règles Expertes — {ds_choice}", fr),
+            ]:
+                fp = os.path.join(tables_root, fname_t)
+                if os.path.exists(fp):
+                    st.markdown(f"**{lbl_t}**")
+                    st.dataframe(pd.read_csv(fp), use_container_width=True, hide_index=True)
+
+        if os.path.isdir(figs_root):
+            pngs = sorted(f for f in os.listdir(figs_root) if f.endswith(".png"))
+            if pngs:
+                sel_fig = st.selectbox("Afficher une des 19 figures haute résolution (300 DPI)", options=pngs, index=len(pngs) - 1, key="hal_fig_sel")
+                st.image(os.path.join(figs_root, sel_fig), caption=sel_fig, use_container_width=True)
 
     with tab_soc:
         _render_soc_briefing(sel_model, rep, art.get("per_class_df"), art.get("conf_mat_df"), art.get("comparison_df"))

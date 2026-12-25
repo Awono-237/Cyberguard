@@ -45,7 +45,7 @@
 
       <div class="sys-card">
         <h3>État du système</h3>
-        <p class="sys-line">Modèles IA : <code>cicids, unsw</code></p>
+        <p class="sys-line">Modèles IA : <code>cicids2017, unsw-nb15, wsn-ds</code></p>
         <p class="sys-line">Alertes enregistrées : <code id="sb-alerts-count">0</code> (Crit/High : <code
             id="sb-crit-high">0</code>)</p>
         <p class="sys-line">Synchronisation : <code id="sb-sync-state">En attente</code></p>
@@ -331,78 +331,105 @@
 
       <!-- PAGE 6 : EVALUATION DES PERFORMANCES -->
       <section id="page-eval" class="page">
-        <h2 class="page-title">Évaluation des performances scientifiques</h2>
-        <p class="page-subtitle">Résultats expérimentaux réels sur CICIDS2017 (363 957 fenêtres) et UNSW-NB15 (26 732
-          fenêtres).</p>
+        <h2 class="page-title">Évaluation des performances scientifiques (3 Datasets Réels)</h2>
+        <p class="page-subtitle">Méthodologie <strong>CNN-LSTM empilé 3 blocs (Halbouni et al., IEEE Access 2022)</strong> enrichie par <strong>Règles Expertes &amp; Fusion Adaptative Neuro-Symbolique</strong> — Validation croisée Stratified K-Fold sur <strong>CIC-IDS2017</strong>, <strong>UNSW-NB15</strong> et <strong>WSN-DS</strong>.</p>
 
-        <div class="box kpi-bar" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+        <div class="box kpi-bar" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem;">
           <div>
-            <div class="kpi-title">CICIDS2017 - Exactitude</div>
-            <div class="kpi-val" style="color:#6ee7b7;">99,65 %</div>
+            <div class="kpi-title">CIC-IDS2017 (Hybride Binaire · K=10)</div>
+            <div class="kpi-val" style="color:#6ee7b7;">99,74 % <span style="font-size:0.85rem;color:#a3a8b8;">(FAR 0,15 %)</span></div>
+            <div class="muted" style="font-size:0.8rem;">Multiclasse 6 cl. : 99,63 % · 0 FP Web Attack</div>
           </div>
           <div>
-            <div class="kpi-title">CICIDS2017 - FAR / AUC</div>
-            <div class="kpi-val">0,19 % / 0,98</div>
+            <div class="kpi-title">WSN-DS (Hybride Binaire · Optimal)</div>
+            <div class="kpi-val" style="color:#6ee7b7;">99,74 % <span style="font-size:0.85rem;color:#a3a8b8;">(FAR 0,14 %)</span></div>
+            <div class="muted" style="font-size:0.8rem;">Multiclasse 5 cl. : 99,56 % · Blackhole 38,3% → 99,4%</div>
           </div>
           <div>
-            <div class="kpi-title">UNSW-NB15 - Exactitude</div>
-            <div class="kpi-val" style="color:#93c5fd;">82,25 %</div>
-          </div>
-          <div>
-            <div class="kpi-title">UNSW-NB15 - FAR Hybride</div>
-            <div class="kpi-val" style="color:#fde047;">3,58 %</div>
+            <div class="kpi-title">UNSW-NB15 (Dédoublonné · K=6)</div>
+            <div class="kpi-val" style="color:#93c5fd;">91,36 % <span style="font-size:0.85rem;color:#a3a8b8;">(FAR 6,13 %)</span></div>
+            <div class="muted" style="font-size:0.8rem;">Multiclasse 10 cl. : 80,00 % · Worms 0% → 20,6%</div>
           </div>
         </div>
 
         <div class="box">
-          <h3 style="margin-top:0;">Notebook scientifique &amp; Rapports téléchargeables</h3>
+          <h3 style="margin-top:0;">Dossier Jury : Notebook compilé (3 Datasets) &amp; Rapports téléchargeables</h3>
           <div class="btn-row">
-            <a class="btn primary" href="/notebook.html" target="_blank" rel="noopener">Ouvrir le Notebook compilé
-              (HTML)</a>
-            <a class="btn" href="/CyberGuard_IDS_Hybride_Scientifique.ipynb" download>Télécharger le Notebook
-              (.ipynb)</a>
-            <a class="btn" href="/reports/RAPPORT_COMPARATIF_MODELES.md" download>Comparatif (.md)</a>
-            <a class="btn" href="/reports/RAPPORT_EVALUATION_CICIDS2017.md" download>CICIDS2017 (.md)</a>
-            <a class="btn" href="/reports/RAPPORT_EVALUATION_UNSW_NB15.md" download>UNSW-NB15 (.md)</a>
+            <a class="btn primary" href="/notebook.html" target="_blank" rel="noopener">Ouvrir le Notebook Jury compilé (HTML · 3 Datasets)</a>
+            <a class="btn" href="/CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.ipynb" download>Télécharger Notebook Jury (.ipynb)</a>
+            <a class="btn" href="/reports/RAPPORT_METHODE_CNN_LSTM_REGLES_EXPERTES.md" download>Rapport Scientifique Complet (.md)</a>
+            <a class="btn" href="/reports/RAPPORT_COMPARATIF_MODELES.md" download>Comparatif Phase 6 (.md)</a>
+            <a class="btn" href="/notebook-v1.html" target="_blank" rel="noopener">Archive Notebook v1 (HTML)</a>
           </div>
         </div>
 
         <div class="box">
-          <h3 style="margin-top:0;">Comparatif CICIDS2017 (données réelles)</h3>
+          <h3 style="margin-top:0;">Benchmark Global — Innovation CyberGuard vs Halbouni (2022) &amp; Littérature (Tableaux 18–20)</h3>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Approche</th>
+                  <th>Dataset Réel</th>
+                  <th>Approche / Référence</th>
                   <th>Accuracy</th>
-                  <th>F1-score</th>
-                  <th>FAR</th>
-                  <th>FNR</th>
-                  <th>AUC macro</th>
+                  <th>Detection Rate (DR)</th>
+                  <th>False Alarm Rate (FAR)</th>
                 </tr>
               </thead>
-              <tbody id="cicids-metrics-tbody"></tbody>
+              <tbody id="benchmark-3ds-tbody"></tbody>
             </table>
           </div>
         </div>
 
         <div class="box">
-          <h3 style="margin-top:0;">Comparatif UNSW-NB15 (données réelles)</h3>
+          <h3 style="margin-top:0;">Validation Croisée Stratified K-Fold (K = 8, 5 époques) : CNN-LSTM seul vs Hybride + Règles Expertes</h3>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Approche</th>
-                  <th>Accuracy</th>
-                  <th>F1-score</th>
-                  <th>FAR</th>
-                  <th>FNR</th>
-                  <th>AUC macro</th>
+                  <th>Dataset &amp; Classification</th>
+                  <th>CNN-LSTM ACC</th>
+                  <th>Hybride ACC</th>
+                  <th>CNN-LSTM DR</th>
+                  <th>Hybride DR</th>
+                  <th>CNN-LSTM FAR</th>
+                  <th>Hybride FAR</th>
                 </tr>
               </thead>
-              <tbody id="unsw-metrics-tbody"></tbody>
+              <tbody id="kfold-3ds-tbody"></tbody>
             </table>
           </div>
+        </div>
+
+        <div class="box">
+          <h3 style="margin-top:0;">Gains Clés de l'Innovation (Règles Expertes + Fusion Neuro-Symbolique)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dataset</th>
+                  <th>Classe / Défi identifié (Halbouni 2022)</th>
+                  <th>CNN-LSTM seul</th>
+                  <th>Hybride + Règles Expertes</th>
+                  <th>Mécanisme Explicable</th>
+                </tr>
+              </thead>
+              <tbody id="gains-3ds-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3 style="margin-top:0;">Galerie Interactive des 19 Figures Scientifiques Améliorées (300 DPI)</h3>
+          <div class="btn-row" style="margin-bottom:0.85rem; align-items:center;">
+            <label for="eval-figure-select" style="margin:0; font-weight:600;">Sélectionner une figure :</label>
+            <select id="eval-figure-select" style="max-width:520px;"></select>
+            <a id="eval-figure-open" class="btn" href="/figures/fig19_benchmark_global_innovation.png" target="_blank" rel="noopener">Ouvrir en plein écran (300 DPI)</a>
+          </div>
+          <div style="background:#ffffff; border-radius:8px; padding:0.75rem; text-align:center;">
+            <img id="eval-figure-img" src="/figures/fig19_benchmark_global_innovation.png" alt="Figure scientifique CyberGuard" style="max-width:100%; height:auto; border-radius:4px;" />
+          </div>
+          <p id="eval-figure-caption" class="muted" style="margin-top:0.6rem; text-align:center;"></p>
         </div>
       </section>
 
@@ -435,8 +462,8 @@
 
         <div class="box">
           <h3 style="margin-top:0;">État général du service</h3>
-          <p class="muted" style="margin:0;">Modèles chargés : <strong>CICIDS2017</strong> et <strong>UNSW-NB15</strong>
-            · Cartographie MITRE ATT&amp;CK active.</p>
+          <p class="muted" style="margin:0;">Modèles évalués : <strong>CIC-IDS2017</strong>, <strong>UNSW-NB15</strong> et <strong>WSN-DS (LEACH)</strong>
+            · Architecture CNN-LSTM 3 blocs + Règles Expertes Neuro-Symboliques · Cartographie MITRE ATT&amp;CK active.</p>
         </div>
       </section>
     </main>

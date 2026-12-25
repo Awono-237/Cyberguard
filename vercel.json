@@ -11,11 +11,23 @@
       "use": "@vercel/static"
     },
     {
+      "src": "reports/halbouni_hybrid/figures/*.png",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "docs/CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.html",
+      "use": "@vercel/static"
+    },
+    {
       "src": "docs/CyberGuard_IDS_Hybride_Scientifique.html",
       "use": "@vercel/static"
     },
     {
       "src": "docs/RAPPORT_*.md",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.ipynb",
       "use": "@vercel/static"
     },
     {
@@ -30,11 +42,23 @@
     },
     {
       "src": "/notebook.html",
+      "dest": "/docs/CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.html"
+    },
+    {
+      "src": "/notebook-v1.html",
       "dest": "/docs/CyberGuard_IDS_Hybride_Scientifique.html"
+    },
+    {
+      "src": "/CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.ipynb",
+      "dest": "/CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.ipynb"
     },
     {
       "src": "/CyberGuard_IDS_Hybride_Scientifique.ipynb",
       "dest": "/CyberGuard_IDS_Hybride_Scientifique.ipynb"
+    },
+    {
+      "src": "/figures/(.*)",
+      "dest": "/reports/halbouni_hybrid/figures/$1"
     },
     {
       "src": "/reports/(.*)",

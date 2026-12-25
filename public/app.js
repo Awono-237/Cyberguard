@@ -1,19 +1,55 @@
-const REAL_METRICS = {
-  cicids: [
-    { model: "CNN-LSTM seul", acc: 99.65, f1: 99.64, far: 0.19, fnr: 1.28, auc: 0.9954 },
-    { model: "Règles expertes seules", acc: 50.40, f1: 60.45, far: 53.51, fnr: 18.92, auc: 0.6173 },
-    { model: "Fusion fixe (α = 0,5)", acc: 99.36, f1: 99.41, far: 0.46, fnr: 1.41, auc: 0.9643 },
-    { model: "Hybride (CNN-LSTM + Règles)", acc: 99.65, f1: 99.64, far: 0.19, fnr: 1.27, auc: 0.9798 },
-    { model: "Baseline Random Forest", acc: 99.82, f1: 99.83, far: 0.09, fnr: 0.60, auc: 0.9981 }
-  ],
-  unsw: [
-    { model: "CNN-LSTM seul", acc: 82.54, f1: 82.08, far: 3.70, fnr: 1.97, auc: 0.9577 },
-    { model: "Règles expertes seules", acc: 47.58, f1: 41.24, far: 27.87, fnr: 52.75, auc: 0.5610 },
-    { model: "Fusion fixe (α = 0,5)", acc: 66.72, f1: 59.96, far: 3.39, fnr: 43.88, auc: 0.9274 },
-    { model: "Hybride (CNN-LSTM + Règles)", acc: 82.25, f1: 81.61, far: 3.58, fnr: 3.61, auc: 0.9481 },
-    { model: "Baseline Random Forest", acc: 80.97, f1: 81.24, far: 7.86, fnr: 10.45, auc: 0.9670 }
-  ]
-};
+const BENCHMARK_3DS = [
+  { ds: "CIC-IDS2017", model: "Littérature — REP Tree [4] / MLP [5]", acc: "96,67 % / 85,24 %", dr: "94,47 % / 77,83 %", far: "1,15 % / 7,35 %", highlight: false },
+  { ds: "CIC-IDS2017", model: "Halbouni et al. (2022) — CNN-LSTM (K=8)", acc: "99,64 %", dr: "99,70 %", far: "0,10 %", highlight: false },
+  { ds: "CIC-IDS2017", model: "Notre CNN-LSTM seul (K=8, 5 ép.)", acc: "99,20 %", dr: "98,52 %", far: "0,39 %", highlight: false },
+  { ds: "CIC-IDS2017", model: "Innovation CyberGuard — CNN-LSTM + Règles (K=10 / Opt.)", acc: "99,74 %", dr: "99,60 %", far: "0,15 %", highlight: true },
+  { ds: "WSN-DS", model: "Littérature — Decision Tree [4] / LR [4]", acc: "99,10 % / 97,00 %", dr: "95,10 % / 77,70 %", far: "-", highlight: false },
+  { ds: "WSN-DS", model: "Halbouni et al. (2022) — CNN-LSTM (K=8)", acc: "99,58 %", dr: "97,77 %", far: "0,24 %", highlight: false },
+  { ds: "WSN-DS", model: "Notre CNN-LSTM seul (K=8, 5 ép.)", acc: "99,64 %", dr: "97,66 %", far: "0,16 %", highlight: false },
+  { ds: "WSN-DS", model: "Innovation CyberGuard — CNN-LSTM + Règles (Optimal)", acc: "99,74 %", dr: "98,55 %", far: "0,14 %", highlight: true },
+  { ds: "UNSW-NB15", model: "Littérature — ICVAE-DNN [2] / DBN [2]", acc: "89,08 % / 85,77 %", dr: "95,68 % / 98,90 %", far: "19,01 % / 30,32 %", highlight: false },
+  { ds: "UNSW-NB15", model: "Halbouni et al. (2022) — CNN-LSTM (avec doublons)", acc: "93,78 %", dr: "94,53 %", far: "6,00 %", highlight: false },
+  { ds: "UNSW-NB15", model: "Notre CNN-LSTM seul (dédoublonné 162 745, K=6)", acc: "90,72 %", dr: "88,07 %", far: "6,90 %", highlight: false },
+  { ds: "UNSW-NB15", model: "Innovation CyberGuard — CNN-LSTM + Règles (dédoublonné)", acc: "91,36 %", dr: "89,52 %", far: "6,13 %", highlight: true }
+];
+
+const KFOLD_K8_3DS = [
+  { task: "CIC-IDS2017 — Binaire (K=8)", dlAcc: 99.20, hyAcc: 99.60, dlDr: 98.52, hyDr: 99.23, dlFar: 0.39, hyFar: 0.17 },
+  { task: "CIC-IDS2017 — Multiclasse 6 cl. (K=8)", dlAcc: 98.84, hyAcc: 99.63, dlDr: 98.84, hyDr: 99.63, dlFar: 0.35, hyFar: 0.14 },
+  { task: "WSN-DS — Binaire (K=8)", dlAcc: 99.64, hyAcc: 99.68, dlDr: 97.66, hyDr: 98.01, dlFar: 0.16, hyFar: 0.15 },
+  { task: "WSN-DS — Multiclasse 5 cl. (K=8)", dlAcc: 97.97, hyAcc: 99.56, dlDr: 97.97, hyDr: 99.56, dlFar: 0.76, hyFar: 0.41 },
+  { task: "UNSW-NB15 — Binaire (K=8)", dlAcc: 90.18, hyAcc: 91.10, dlDr: 86.41, hyDr: 89.06, dlFar: 6.42, hyFar: 7.07 },
+  { task: "UNSW-NB15 — Multiclasse 10 cl. (K=8)", dlAcc: 78.99, hyAcc: 80.00, dlDr: 78.99, hyDr: 80.00, dlFar: 3.03, hyFar: 2.88 }
+];
+
+const INNOVATION_GAINS_3DS = [
+  { ds: "WSN-DS", cls: "Blackhole (confusion avec Grayhole)", dl: "DR 38,3 % (1 240 erreurs)", hy: "DR 99,4 % (+61,1 pts · 12 erreurs)", mech: "Règle physique LEACH R_WSN_1 (Is_CH=1 & DATA_R>0 & Data_Sent_To_BS=0)" },
+  { ds: "CIC-IDS2017", cls: "Faux positifs Normal → Web Attack", dl: "149 faux positifs", hy: "0 faux positif (Normal 99,8 %)", mech: "Règle protocole R_CIC_WEB + arbitrage α(x) appris sur Validation" },
+  { ds: "CIC-IDS2017", cls: "SSH-Patator & Web Attack", dl: "DR 90,4 % / 93,2 %", hy: "DR 98,3 % / 94,9 %", mech: "Clauses symboliques haute précision (Pr ≥ 85 %) + fusion entropique" },
+  { ds: "UNSW-NB15", cls: "Attaques rares : Worms / Analysis / Backdoor / Shellcode", dl: "0,0 % / 1,0 % / 6,9 % / 49,0 %", hy: "20,6 % / 9,6 % / 14,1 % / 58,4 %", mech: "Règles TTL/ct_state_ttl + clauses équilibrées minoritaires" }
+];
+
+const SCIENTIFIC_FIGURES = [
+  { file: "fig19_benchmark_global_innovation.png", label: "Fig. 19 — Benchmark Global (Halbouni CNN-LSTM vs Innovation CyberGuard sur 3 Datasets)" },
+  { file: "fig01_methodologie_hybride.png", label: "Fig. 1 — Organigramme Méthodologique Hybride (Nettoyage, K-Fold, CNN-LSTM & Règles Expertes)" },
+  { file: "fig02_architecture_cnn_lstm_regles.png", label: "Fig. 2 — Architecture Détaillée 3 Blocs CNN-LSTM (16→32→64) + Branche Règles Expertes" },
+  { file: "fig03_convolution_et_lstm.png", label: "Fig. 3 — Formules Mathématiques : Convolution 1D, BatchNorm, Portes LSTM & Fusion" },
+  { file: "fig04_nettoyage_et_selectkbest.png", label: "Fig. 4 — Sélection de Caractéristiques SelectKBest sur les 3 Datasets" },
+  { file: "fig15_confusion_matrix_cicids2017.png", label: "Fig. 15 — Matrices de Confusion Comparatives : CIC-IDS2017 (K=8, 5 ép.)" },
+  { file: "fig16_confusion_matrix_unsw_nb15.png", label: "Fig. 16 — Matrices de Confusion Comparatives : UNSW-NB15 (K=8, 5 ép.)" },
+  { file: "fig17_confusion_matrix_wsn_ds.png", label: "Fig. 17 — Matrices de Confusion Comparatives : WSN-DS (Blackhole 38,3% → 99,4%)" },
+  { file: "fig18_anti_overfitting_courbes.png", label: "Fig. 18 — Preuve Anti-Surapprentissage sur 60 Époques (Dropout 0.2 + BatchNorm)" },
+  { file: "fig05_kfold_dr_cicids2017.png", label: "Fig. 5 — Effet Stratified K-Fold sur DR par classe (CIC-IDS2017)" },
+  { file: "fig06_kfold_far_cicids2017.png", label: "Fig. 6 — Effet Stratified K-Fold sur FAR par classe (CIC-IDS2017)" },
+  { file: "fig07_kfold_dr_unsw_nb15.png", label: "Fig. 7 — Effet Stratified K-Fold sur DR par classe (UNSW-NB15)" },
+  { file: "fig08_kfold_far_unsw_nb15.png", label: "Fig. 8 — Effet Stratified K-Fold sur FAR par classe (UNSW-NB15)" },
+  { file: "fig09_kfold_dr_wsn_ds.png", label: "Fig. 9 — Effet Stratified K-Fold sur DR par classe (WSN-DS)" },
+  { file: "fig10_kfold_far_wsn_ds.png", label: "Fig. 10 — Effet Stratified K-Fold sur FAR par classe (WSN-DS)" },
+  { file: "fig11_epochs_dr_binary.png", label: "Fig. 11 — Effet des Époques (5→60) sur DR en Classification Binaire" },
+  { file: "fig12_epochs_far_binary.png", label: "Fig. 12 — Effet des Époques (5→60) sur FAR en Classification Binaire" },
+  { file: "fig13_epochs_dr_multiclass.png", label: "Fig. 13 — Effet des Époques (5→60) sur DR en Classification Multiclasse" },
+  { file: "fig14_epochs_far_multiclass.png", label: "Fig. 14 — Effet des Époques (5→60) sur FAR en Classification Multiclasse" }
+];
 
 const MITRE_CATALOG = [
   { id: "T1046", name: "Network Service Discovery", tactic: "Discovery (TA0007)", desc: "Énumération des ports ou services réseau ouverts sur des hôtes cibles." },
@@ -465,20 +501,66 @@ function renderAlertsTable() {
 }
 
 function renderEvalTables() {
-  const fill = (id, rows) => {
-    document.getElementById(id).innerHTML = rows.map((r) => `
-      <tr>
-        <td><strong>${escapeHtml(r.model)}</strong></td>
-        <td class="mono">${r.acc.toFixed(2)}%</td>
-        <td class="mono">${r.f1.toFixed(2)}%</td>
-        <td class="mono">${r.far.toFixed(2)}%</td>
-        <td class="mono">${r.fnr.toFixed(2)}%</td>
-        <td class="mono">${r.auc.toFixed(4)}</td>
+  const bBody = document.getElementById("benchmark-3ds-tbody");
+  if (bBody) {
+    bBody.innerHTML = BENCHMARK_3DS.map((r) => `
+      <tr style="${r.highlight ? "background:rgba(33,195,84,0.14);" : ""}">
+        <td><strong>${escapeHtml(r.ds)}</strong></td>
+        <td>${r.highlight ? `<strong style="color:#6ee7b7;">${escapeHtml(r.model)}</strong>` : escapeHtml(r.model)}</td>
+        <td class="mono">${r.highlight ? `<strong style="color:#6ee7b7;">${escapeHtml(r.acc)}</strong>` : escapeHtml(r.acc)}</td>
+        <td class="mono">${escapeHtml(r.dr)}</td>
+        <td class="mono">${escapeHtml(r.far)}</td>
       </tr>
     `).join("");
-  };
-  fill("cicids-metrics-tbody", REAL_METRICS.cicids);
-  fill("unsw-metrics-tbody", REAL_METRICS.unsw);
+  }
+
+  const kBody = document.getElementById("kfold-3ds-tbody");
+  if (kBody) {
+    kBody.innerHTML = KFOLD_K8_3DS.map((r) => `
+      <tr>
+        <td><strong>${escapeHtml(r.task)}</strong></td>
+        <td class="mono">${r.dlAcc.toFixed(2)} %</td>
+        <td class="mono"><strong style="color:#6ee7b7;">${r.hyAcc.toFixed(2)} %</strong></td>
+        <td class="mono">${r.dlDr.toFixed(2)} %</td>
+        <td class="mono"><strong style="color:#6ee7b7;">${r.hyDr.toFixed(2)} %</strong></td>
+        <td class="mono">${r.dlFar.toFixed(2)} %</td>
+        <td class="mono"><strong style="color:#fde047;">${r.hyFar.toFixed(2)} %</strong></td>
+      </tr>
+    `).join("");
+  }
+
+  const gBody = document.getElementById("gains-3ds-tbody");
+  if (gBody) {
+    gBody.innerHTML = INNOVATION_GAINS_3DS.map((r) => `
+      <tr>
+        <td><strong>${escapeHtml(r.ds)}</strong></td>
+        <td>${escapeHtml(r.cls)}</td>
+        <td class="mono">${escapeHtml(r.dl)}</td>
+        <td class="mono"><strong style="color:#6ee7b7;">${escapeHtml(r.hy)}</strong></td>
+        <td>${escapeHtml(r.mech)}</td>
+      </tr>
+    `).join("");
+  }
+
+  const sel = document.getElementById("eval-figure-select");
+  const img = document.getElementById("eval-figure-img");
+  const cap = document.getElementById("eval-figure-caption");
+  const openBtn = document.getElementById("eval-figure-open");
+  if (sel && img && cap && openBtn) {
+    sel.innerHTML = SCIENTIFIC_FIGURES.map(
+      (f, idx) => `<option value="${idx}">${escapeHtml(f.label)}</option>`
+    ).join("");
+    const updateFig = (idx) => {
+      const f = SCIENTIFIC_FIGURES[Number(idx) || 0];
+      const url = `/figures/${f.file}`;
+      img.src = url;
+      img.alt = f.label;
+      cap.textContent = f.label;
+      openBtn.href = url;
+    };
+    sel.addEventListener("change", (e) => updateFig(e.target.value));
+    updateFig(0);
+  }
 }
 
 async function refreshAllData() {
@@ -571,7 +653,7 @@ function setupQuickScanners() {
     const text = await file.text();
     const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
     const total = Math.max(0, lines.length - 1);
-    const matches = lines.filter((l) => /DDoS|DoS|PortScan|Bot|Patator|Exploits|Fuzzers|Generic|Reconnaissance/i.test(l)).length;
+    const matches = lines.filter((l) => /DDoS|DoS|PortScan|Bot|Patator|Web Attack|Exploits|Fuzzers|Generic|Reconnaissance|Backdoor|Shellcode|Worms|Blackhole|Grayhole|Flooding|TDMA/i.test(l)).length;
     out.textContent = `${total} ligne(s) inspectée(s) dans ${file.name} · ${matches} signature(s) suspecte(s) détectée(s).`;
   });
 }

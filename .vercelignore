@@ -7,7 +7,9 @@ config/
 lab/
 models/
 data/
-reports/
+reports/phase6/
+reports/halbouni_hybrid/tables/
+reports/halbouni_hybrid/results_all.json
 scripts/
 tests/
 .venv/
