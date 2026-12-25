@@ -1,0 +1,8 @@
+Reference,Algorithme,ACC (%),FAR (%),DR (%)
+Littérature [3],KNN,80.91,-,91.28
+Littérature [4],REP Tree,96.67,1.145,94.47
+Littérature [5],MLP,85.24,7.35,77.83
+Halbouni et al. (2022),"CNN-LSTM (5 ép., K=8)",99.64,0.1,99.7
+Notre reproduction,"CNN-LSTM seul (5 ép., K=8)",99.2,0.39,98.52
+Innovation CyberGuard,"CNN-LSTM + Règles Expertes (5 ép., K=8)",99.6,0.17,99.23
+Innovation CyberGuard (Opt.),"CNN-LSTM + Règles Expertes (optimal, K=8)",99.72,0.21,99.6

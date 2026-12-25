@@ -1,0 +1,8 @@
+Reference,Algorithme,ACC (%),FAR (%),DR (%)
+Littérature [1],SVM,62.42,-,88.58
+Littérature [2],ICVAE-DNN,89.08,19.01,95.68
+Littérature [2],DBN,85.77,30.32,98.9
+Halbouni et al. (2022),"CNN-LSTM (5 ép., K=8)",93.78,6.0,94.53
+Notre reproduction,"CNN-LSTM seul (5 ép., K=8)",90.18,6.42,86.41
+Innovation CyberGuard,"CNN-LSTM + Règles Expertes (5 ép., K=8)",91.1,7.07,89.06
+Innovation CyberGuard (Opt.),"CNN-LSTM + Règles Expertes (optimal, K=8)",90.98,7.7,89.52

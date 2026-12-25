@@ -1,0 +1,18 @@
+id,layer,class,precision,support,rule
+R_CIC_DOS,Protocole Métier,DoS,0.977,32470,SI Bwd Packet Length Std > 1133.0 ALORS DoS (signature volumétrique Hulk/DDoS)
+R_CIC_S1,Clause Symbolique,Normal,1.0,2152,SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets <= 3.5 ET Fwd PSH Flags <= 0.5 ET ACK Flag Count > 0.5 ET ... ALORS Normal
+R_CIC_S2,Clause Symbolique,Normal,1.0,1966,SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets <= 3.5 ET Fwd PSH Flags <= 0.5 ET ACK Flag Count <= 0.5 ET ... ALORS Normal
+R_CIC_S3,Clause Symbolique,Normal,1.0,1857,SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size > 14.2 ET Bwd Header Length > 996 ET Bwd Packets Length Total > 3.78e+03 ET Fwd IAT Min <= 390 ET ... ALORS Normal
+R_CIC_S4,Clause Symbolique,PortScan,1.0,136,SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets <= 3.5 ET Fwd PSH Flags <= 0.5 ET ACK Flag Count <= 0.5 ET ... ALORS PortScan
+R_CIC_S5,Clause Symbolique,PortScan,1.0,66,SI Bwd Packet Length Std > 1.49e+03 ET Init Bwd Win Bytes <= 228 ET Init Bwd Win Bytes > 188 ALORS PortScan
+R_CIC_S6,Clause Symbolique,PortScan,1.0,36,SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets > 3.5 ET Bwd Packets/s > 0.0947 ET Fwd Packet Length Mean <= 10.3 ET ... ALORS PortScan
+R_CIC_S7,Clause Symbolique,Web Attack,1.0,1236,SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets <= 3.5 ET Fwd PSH Flags <= 0.5 ET ACK Flag Count <= 0.5 ET ... ALORS Web Attack
+R_CIC_S8,Clause Symbolique,Web Attack,1.0,59,SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size > 14.2 ET Bwd Header Length > 996 ET Bwd Packets Length Total > 3.78e+03 ET Fwd IAT Min > 390 ET ... ALORS Web Attack
+R_CIC_S9,Clause Symbolique,Web Attack,0.9412,17,SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets <= 3.5 ET Fwd PSH Flags <= 0.5 ET ACK Flag Count <= 0.5 ET ... ALORS Web Attack
+R_CIC_S10,Clause Symbolique,FTP-Patator,1.0,2786,SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets > 3.5 ET Bwd Packets/s > 0.0947 ET Fwd Packet Length Mean > 10.3 ET ... ALORS FTP-Patator
+R_CIC_S11,Clause Symbolique,FTP-Patator,1.0,1292,SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets <= 3.5 ET Fwd PSH Flags > 0.5 ET Init Bwd Win Bytes <= 228 ET ... ALORS FTP-Patator
+R_CIC_S12,Clause Symbolique,FTP-Patator,1.0,25,SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets <= 3.5 ET Fwd PSH Flags > 0.5 ET Init Bwd Win Bytes <= 228 ET ... ALORS FTP-Patator
+R_CIC_S13,Clause Symbolique,SSH-Patator,1.0,2050,SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size > 14.2 ET Bwd Header Length > 996 ET Bwd Packets Length Total <= 3.78e+03 ET Avg Bwd Segment Size > 62.8 ALORS SSH-Patator
+R_CIC_S14,Clause Symbolique,DoS,1.0,31499,SI Bwd Packet Length Std > 1.49e+03 ET Init Bwd Win Bytes > 228 ET Init Bwd Win Bytes <= 241 ET Packet Length Variance > 1.08e+06 ET Bwd IAT Std > 242 ET ... ALORS DoS
+R_CIC_S15,Clause Symbolique,DoS,1.0,6196,SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets > 3.5 ET Bwd Packets/s <= 0.0947 ET Fwd Packet Length Std <= 8.08 ET ... ALORS DoS
+R_CIC_S16,Clause Symbolique,DoS,1.0,991,SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets <= 3.5 ET Fwd PSH Flags <= 0.5 ET ACK Flag Count <= 0.5 ET ... ALORS DoS

@@ -1,0 +1,23 @@
+id,layer,class,precision,support,rule
+R_WSN_0,Protocole Métier,Normal,0.9986,226350,SI Is_CH == 0 ET ADV_S == 0 ET SCH_S == 0 ALORS Normal (membre LEACH standard)
+R_WSN_1,Protocole Métier,Blackhole,0.9681,2699,SI Is_CH == 1 ET ADV_S == 1 ET DATA_R > 0 ET Data_Sent_To_BS == 0 ALORS Blackhole
+R_WSN_2,Protocole Métier,Flooding,0.8966,2465,SI Is_CH == 1 ET ADV_S >= 2 ALORS Flooding (inondation HELLO/ADV LEACH)
+R_WSN_4,Protocole Métier,TDMA,1.0,3029,SI Is_CH == 1 ET ADV_S <= 1 ET SCH_S >= 4.0 ET DATA_R == 0 ALORS TDMA
+R_WSN_S1,Clause Symbolique,Normal,1.0,76799,SI ADV_S <= 0.5 ET who CH > 2.01e+05 ET DATA_R <= 680 ET Time > 710 ET Time <= 3.55e+03 ET ... ALORS Normal
+R_WSN_S2,Clause Symbolique,Normal,1.0,11998,SI ADV_S <= 0.5 ET who CH <= 2.01e+05 ET who CH <= 2.01e+05 ET Rank <= 2.5 ET Dist_To_CH > 6 ET ... ALORS Normal
+R_WSN_S3,Clause Symbolique,Normal,1.0,9230,SI ADV_S <= 0.5 ET who CH <= 2.01e+05 ET who CH <= 2.01e+05 ET Rank > 2.5 ET ADV_R > 13.5 ALORS Normal
+R_WSN_S4,Clause Symbolique,Normal,1.0,7796,SI ADV_S <= 0.5 ET who CH <= 2.01e+05 ET who CH <= 2.01e+05 ET Rank <= 2.5 ET Dist_To_CH > 6 ET ... ALORS Normal
+R_WSN_S5,Clause Symbolique,Flooding,1.0,833,SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S > 2 ET ... ALORS Flooding
+R_WSN_S6,Clause Symbolique,Flooding,1.0,399,SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S > 2 ET ... ALORS Flooding
+R_WSN_S7,Clause Symbolique,Flooding,1.0,134,SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S > 2 ET ... ALORS Flooding
+R_WSN_S8,Clause Symbolique,Flooding,1.0,59,SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S > 2 ET ... ALORS Flooding
+R_WSN_S9,Clause Symbolique,TDMA,1.0,4016,SI ADV_S > 0.5 ET SCH_S > 1.5 ALORS TDMA
+R_WSN_S10,Clause Symbolique,TDMA,1.0,247,SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S <= 2 ET ... ALORS TDMA
+R_WSN_S11,Clause Symbolique,Grayhole,1.0,6971,SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy <= 0.166 ET ADV_R > 6.5 ET ... ALORS Grayhole
+R_WSN_S12,Clause Symbolique,Grayhole,1.0,553,SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S <= 2 ET ... ALORS Grayhole
+R_WSN_S13,Clause Symbolique,Grayhole,1.0,134,SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S <= 2 ET ... ALORS Grayhole
+R_WSN_S14,Clause Symbolique,Grayhole,1.0,77,SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S <= 2 ET ... ALORS Grayhole
+R_WSN_S15,Clause Symbolique,Blackhole,1.0,3493,SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy <= 0.0075 ET Data_Sent_To_BS <= 0.5 ET Expaned Energy <= 0.00579 ET ... ALORS Blackhole
+R_WSN_S16,Clause Symbolique,Blackhole,1.0,1250,SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy <= 0.0075 ET Data_Sent_To_BS <= 0.5 ET Expaned Energy > 0.00579 ET ... ALORS Blackhole
+R_WSN_S17,Clause Symbolique,Blackhole,1.0,547,SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy <= 0.0075 ET Data_Sent_To_BS <= 0.5 ET Expaned Energy > 0.00579 ET ... ALORS Blackhole
+R_WSN_S18,Clause Symbolique,Blackhole,1.0,446,SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S <= 2 ET ... ALORS Blackhole

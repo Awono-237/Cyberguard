@@ -1,0 +1,7808 @@
+{
+  "cleaning": {
+    "cicids2017": {
+      "dataset": "CIC-IDS2017",
+      "raw_rows": 2313810,
+      "raw_cols": 78,
+      "after_class_filter": 2312326,
+      "nan_inf_removed": 0,
+      "duplicates_removed": 82004,
+      "clean_rows_full": 2230322,
+      "working_rows": 193249,
+      "constant_cols_removed": [
+        "Bwd PSH Flags",
+        "Bwd URG Flags",
+        "Fwd Avg Bytes/Bulk",
+        "Fwd Avg Packets/Bulk",
+        "Fwd Avg Bulk Rate",
+        "Bwd Avg Bytes/Bulk",
+        "Bwd Avg Packets/Bulk",
+        "Bwd Avg Bulk Rate"
+      ],
+      "n_features_available": 69,
+      "full_class_counts": {
+        "Normal": 1895314,
+        "DoS": 321759,
+        "FTP-Patator": 5931,
+        "SSH-Patator": 3219,
+        "Web Attack": 2143,
+        "PortScan": 1956
+      },
+      "working_class_counts": {
+        "Normal": 120000,
+        "PortScan": 1956,
+        "Web Attack": 2143,
+        "FTP-Patator": 5931,
+        "SSH-Patator": 3219,
+        "DoS": 60000
+      }
+    },
+    "unsw_nb15": {
+      "dataset": "UNSW-NB15",
+      "raw_rows": 257673,
+      "raw_cols": 45,
+      "after_class_filter": 257673,
+      "nan_inf_removed": 0,
+      "duplicates_removed": 94928,
+      "clean_rows_full": 162745,
+      "working_rows": 162745,
+      "cat_cols": [
+        "proto",
+        "service",
+        "state"
+      ],
+      "n_features_available": 42,
+      "working_class_counts": {
+        "Normal": 85722,
+        "Generic": 7599,
+        "Exploits": 27434,
+        "Fuzzers": 20960,
+        "DoS": 5500,
+        "Reconnaissance": 9991,
+        "Analysis": 2032,
+        "Backdoor": 1880,
+        "Shellcode": 1456,
+        "Worms": 171
+      }
+    },
+    "wsn_ds": {
+      "dataset": "WSN-DS",
+      "raw_rows": 374661,
+      "raw_cols": 19,
+      "after_class_filter": 374661,
+      "nan_inf_removed": 0,
+      "duplicates_removed": 8873,
+      "clean_rows_full": 365788,
+      "working_rows": 365788,
+      "n_features_available": 18,
+      "working_class_counts": {
+        "Normal": 332040,
+        "Flooding": 3157,
+        "TDMA": 6633,
+        "Grayhole": 13909,
+        "Blackhole": 10049
+      }
+    }
+  },
+  "phase1": {
+    "cicids2017": [
+      {
+        "No_of_layers": 1,
+        "CNN": 96.18,
+        "LSTM": 95.1,
+        "CNN-LSTM": 96.16,
+        "CNN-LSTM+Règles": 99.2,
+        "FAR_CNN_LSTM": 5.41,
+        "FAR_Hybride": 0.39,
+        "LSTM-CNN": 91.6
+      },
+      {
+        "No_of_layers": 2,
+        "CNN": 97.34,
+        "LSTM": 96.34,
+        "CNN-LSTM": 98.36,
+        "CNN-LSTM+Règles": 99.32,
+        "FAR_CNN_LSTM": 1.32,
+        "FAR_Hybride": 0.1,
+        "LSTM-CNN": 94.4
+      },
+      {
+        "No_of_layers": 3,
+        "CNN": 98.44,
+        "LSTM": 97.72,
+        "CNN-LSTM": 97.92,
+        "CNN-LSTM+Règles": 99.22,
+        "FAR_CNN_LSTM": 0.1,
+        "FAR_Hybride": 0.23,
+        "LSTM-CNN": 97.46
+      }
+    ],
+    "unsw_nb15": [
+      {
+        "No_of_layers": 1,
+        "CNN": 88.84,
+        "LSTM": 83.42,
+        "CNN-LSTM": 87.72,
+        "CNN-LSTM+Règles": 90.74,
+        "FAR_CNN_LSTM": 12.15,
+        "FAR_Hybride": 8.43,
+        "LSTM-CNN": 84.72
+      },
+      {
+        "No_of_layers": 2,
+        "CNN": 89.98,
+        "LSTM": 85.64,
+        "CNN-LSTM": 88.98,
+        "CNN-LSTM+Règles": 90.54,
+        "FAR_CNN_LSTM": 8.92,
+        "FAR_Hybride": 8.31,
+        "LSTM-CNN": 86.7
+      },
+      {
+        "No_of_layers": 3,
+        "CNN": 89.72,
+        "LSTM": 87.68,
+        "CNN-LSTM": 89.12,
+        "CNN-LSTM+Règles": 91.06,
+        "FAR_CNN_LSTM": 7.02,
+        "FAR_Hybride": 6.99,
+        "LSTM-CNN": 89.24
+      }
+    ],
+    "wsn_ds": [
+      {
+        "No_of_layers": 1,
+        "CNN": 98.8,
+        "LSTM": 98.14,
+        "CNN-LSTM": 99.06,
+        "CNN-LSTM+Règles": 99.24,
+        "FAR_CNN_LSTM": 0.51,
+        "FAR_Hybride": 0.57,
+        "LSTM-CNN": 98.78
+      },
+      {
+        "No_of_layers": 2,
+        "CNN": 98.84,
+        "LSTM": 98.76,
+        "CNN-LSTM": 99.0,
+        "CNN-LSTM+Règles": 99.14,
+        "FAR_CNN_LSTM": 0.51,
+        "FAR_Hybride": 0.57,
+        "LSTM-CNN": 98.84
+      },
+      {
+        "No_of_layers": 3,
+        "CNN": 98.9,
+        "LSTM": 98.86,
+        "CNN-LSTM": 99.08,
+        "CNN-LSTM+Règles": 99.26,
+        "FAR_CNN_LSTM": 0.84,
+        "FAR_Hybride": 0.66,
+        "LSTM-CNN": 98.94
+      }
+    ]
+  },
+  "phase2": {
+    "cicids2017": {
+      "feature_selection": [
+        {
+          "No_of_features": 24,
+          "ACC": 97.34,
+          "PR": 94.71,
+          "DR": 98.48,
+          "F1": 96.56,
+          "FAR": 3.36,
+          "ACC_Hybride": 99.35,
+          "DR_Hybride": 99.08,
+          "F1_Hybride": 99.14,
+          "FAR_Hybride": 0.48,
+          "Training_Time_s": 8.4
+        },
+        {
+          "No_of_features": 40,
+          "ACC": 98.46,
+          "PR": 98.05,
+          "DR": 97.89,
+          "F1": 97.97,
+          "FAR": 1.19,
+          "ACC_Hybride": 99.38,
+          "DR_Hybride": 98.81,
+          "F1_Hybride": 99.17,
+          "FAR_Hybride": 0.28,
+          "Training_Time_s": 9.7
+        },
+        {
+          "No_of_features": 50,
+          "ACC": 98.29,
+          "PR": 97.38,
+          "DR": 98.12,
+          "F1": 97.75,
+          "FAR": 1.61,
+          "ACC_Hybride": 99.35,
+          "DR_Hybride": 98.94,
+          "F1_Hybride": 99.14,
+          "FAR_Hybride": 0.4,
+          "Training_Time_s": 12.0
+        },
+        {
+          "No_of_features": 60,
+          "ACC": 98.49,
+          "PR": 98.18,
+          "DR": 97.82,
+          "F1": 98.0,
+          "FAR": 1.11,
+          "ACC_Hybride": 99.34,
+          "DR_Hybride": 98.91,
+          "F1_Hybride": 99.12,
+          "FAR_Hybride": 0.4,
+          "Training_Time_s": 15.5
+        },
+        {
+          "No_of_features": 69,
+          "ACC": 98.55,
+          "PR": 98.76,
+          "DR": 97.4,
+          "F1": 98.07,
+          "FAR": 0.74,
+          "ACC_Hybride": 99.33,
+          "DR_Hybride": 98.88,
+          "F1_Hybride": 99.11,
+          "FAR_Hybride": 0.4,
+          "Training_Time_s": 14.9
+        }
+      ],
+      "optimizers": {
+        "Adam": {
+          "ACC": 98.29,
+          "DR": 98.12,
+          "FAR": 1.61
+        },
+        "RMSprop": {
+          "ACC": 98.42,
+          "DR": 97.82,
+          "FAR": 1.21
+        }
+      },
+      "top_features": [
+        {
+          "feature": "Bwd Packet Length Min",
+          "f_score": 12167.61
+        },
+        {
+          "feature": "Fwd IAT Std",
+          "f_score": 11781.62
+        },
+        {
+          "feature": "Fwd IAT Max",
+          "f_score": 10824.96
+        },
+        {
+          "feature": "Fwd IAT Mean",
+          "f_score": 10429.84
+        },
+        {
+          "feature": "Bwd Packet Length Std",
+          "f_score": 9931.94
+        },
+        {
+          "feature": "Packet Length Min",
+          "f_score": 9667.49
+        },
+        {
+          "feature": "Fwd IAT Total",
+          "f_score": 9587.2
+        },
+        {
+          "feature": "Flow IAT Std",
+          "f_score": 9555.17
+        },
+        {
+          "feature": "Protocol",
+          "f_score": 9515.07
+        },
+        {
+          "feature": "Fwd Packet Length Min",
+          "f_score": 9324.18
+        },
+        {
+          "feature": "Flow IAT Max",
+          "f_score": 8241.09
+        },
+        {
+          "feature": "Flow Duration",
+          "f_score": 7139.67
+        },
+        {
+          "feature": "Flow IAT Mean",
+          "f_score": 6772.87
+        },
+        {
+          "feature": "Flow Packets/s",
+          "f_score": 5920.99
+        },
+        {
+          "feature": "Fwd Packets/s",
+          "f_score": 5602.25
+        }
+      ]
+    },
+    "unsw_nb15": {
+      "feature_selection": [
+        {
+          "No_of_features": 24,
+          "ACC": 87.8,
+          "PR": 87.53,
+          "DR": 86.56,
+          "F1": 87.04,
+          "FAR": 11.08,
+          "ACC_Hybride": 90.51,
+          "DR_Hybride": 89.78,
+          "F1_Hybride": 89.96,
+          "FAR_Hybride": 8.83,
+          "Training_Time_s": 10.8
+        },
+        {
+          "No_of_features": 32,
+          "ACC": 87.15,
+          "PR": 87.19,
+          "DR": 85.39,
+          "F1": 86.28,
+          "FAR": 11.27,
+          "ACC_Hybride": 90.53,
+          "DR_Hybride": 87.67,
+          "F1_Hybride": 89.75,
+          "FAR_Hybride": 6.91,
+          "Training_Time_s": 12.1
+        },
+        {
+          "No_of_features": 42,
+          "ACC": 88.39,
+          "PR": 89.54,
+          "DR": 85.45,
+          "F1": 87.44,
+          "FAR": 8.97,
+          "ACC_Hybride": 90.65,
+          "DR_Hybride": 87.9,
+          "F1_Hybride": 89.9,
+          "FAR_Hybride": 6.88,
+          "Training_Time_s": 10.8
+        }
+      ],
+      "optimizers": {
+        "Adam": {
+          "ACC": 88.39,
+          "DR": 85.45,
+          "FAR": 8.97
+        },
+        "RMSprop": {
+          "ACC": 85.75,
+          "DR": 97.73,
+          "FAR": 25.01
+        }
+      },
+      "top_features": [
+        {
+          "feature": "sttl",
+          "f_score": 12595.82
+        },
+        {
+          "feature": "ct_state_ttl",
+          "f_score": 12441.78
+        },
+        {
+          "feature": "dload",
+          "f_score": 7520.55
+        },
+        {
+          "feature": "state",
+          "f_score": 4264.27
+        },
+        {
+          "feature": "dmean",
+          "f_score": 3257.83
+        },
+        {
+          "feature": "dbytes",
+          "f_score": 2707.73
+        },
+        {
+          "feature": "dpkts",
+          "f_score": 1848.59
+        },
+        {
+          "feature": "ct_dst_sport_ltm",
+          "f_score": 1844.1
+        },
+        {
+          "feature": "dinpkt",
+          "f_score": 1761.37
+        },
+        {
+          "feature": "ackdat",
+          "f_score": 1642.64
+        },
+        {
+          "feature": "ct_srv_dst",
+          "f_score": 1531.54
+        },
+        {
+          "feature": "tcprtt",
+          "f_score": 1350.31
+        },
+        {
+          "feature": "dloss",
+          "f_score": 1253.26
+        },
+        {
+          "feature": "ct_dst_ltm",
+          "f_score": 1150.71
+        },
+        {
+          "feature": "ct_srv_src",
+          "f_score": 1093.43
+        }
+      ]
+    },
+    "wsn_ds": {
+      "feature_selection": [
+        {
+          "No_of_features": 6,
+          "ACC": 97.54,
+          "PR": 79.5,
+          "DR": 98.78,
+          "F1": 88.1,
+          "FAR": 2.59,
+          "ACC_Hybride": 99.54,
+          "DR_Hybride": 98.51,
+          "F1_Hybride": 97.52,
+          "FAR_Hybride": 0.36,
+          "Training_Time_s": 5.7
+        },
+        {
+          "No_of_features": 12,
+          "ACC": 98.11,
+          "PR": 93.1,
+          "DR": 85.91,
+          "F1": 89.36,
+          "FAR": 0.65,
+          "ACC_Hybride": 99.56,
+          "DR_Hybride": 98.51,
+          "F1_Hybride": 97.65,
+          "FAR_Hybride": 0.33,
+          "Training_Time_s": 6.9
+        },
+        {
+          "No_of_features": 18,
+          "ACC": 99.44,
+          "PR": 97.01,
+          "DR": 96.88,
+          "F1": 96.95,
+          "FAR": 0.3,
+          "ACC_Hybride": 99.56,
+          "DR_Hybride": 98.37,
+          "F1_Hybride": 97.65,
+          "FAR_Hybride": 0.32,
+          "Training_Time_s": 7.0
+        }
+      ],
+      "optimizers": {
+        "Adam": {
+          "ACC": 99.44,
+          "DR": 96.88,
+          "FAR": 0.3
+        },
+        "RMSprop": {
+          "ACC": 99.45,
+          "DR": 96.61,
+          "FAR": 0.26
+        }
+      },
+      "top_features": [
+        {
+          "feature": "Is_CH",
+          "f_score": 88435.15
+        },
+        {
+          "feature": "ADV_S",
+          "f_score": 33477.11
+        },
+        {
+          "feature": "DATA_S",
+          "f_score": 20630.28
+        },
+        {
+          "feature": "JOIN_S",
+          "f_score": 15926.13
+        },
+        {
+          "feature": "Dist_To_CH",
+          "f_score": 11565.92
+        },
+        {
+          "feature": "SCH_R",
+          "f_score": 11040.63
+        },
+        {
+          "feature": "SCH_S",
+          "f_score": 8324.39
+        },
+        {
+          "feature": "send_code",
+          "f_score": 7968.57
+        },
+        {
+          "feature": "JOIN_R",
+          "f_score": 7470.5
+        },
+        {
+          "feature": "Rank",
+          "f_score": 5003.74
+        },
+        {
+          "feature": "ADV_R",
+          "f_score": 3326.2
+        },
+        {
+          "feature": "who CH",
+          "f_score": 3185.52
+        },
+        {
+          "feature": "id",
+          "f_score": 3185.43
+        },
+        {
+          "feature": "Time",
+          "f_score": 1721.96
+        },
+        {
+          "feature": "dist_CH_To_BS",
+          "f_score": 961.66
+        }
+      ]
+    }
+  },
+  "phase3": {
+    "cicids2017": {
+      "structure_grid": [
+        {
+          "No_of_layers": 1,
+          "No_of_Neurons": "16",
+          "Dropout_rate": 0.2,
+          "FC_layer": 1,
+          "Train_ACC": 97.31,
+          "Train_Loss": 0.0821,
+          "Valid_ACC": 98.16,
+          "Valid_Loss": 0.0718,
+          "Test_ACC": 98.2,
+          "Test_Loss": 0.0737,
+          "FAR": 0.9,
+          "DR": 96.73
+        },
+        {
+          "No_of_layers": 1,
+          "No_of_Neurons": "16",
+          "Dropout_rate": 0.2,
+          "FC_layer": 2,
+          "Train_ACC": 97.38,
+          "Train_Loss": 0.0816,
+          "Valid_ACC": 97.08,
+          "Valid_Loss": 0.0807,
+          "Test_ACC": 96.7,
+          "Test_Loss": 0.091,
+          "FAR": 4.03,
+          "DR": 97.89
+        },
+        {
+          "No_of_layers": 1,
+          "No_of_Neurons": "16",
+          "Dropout_rate": 0.5,
+          "FC_layer": 1,
+          "Train_ACC": 97.57,
+          "Train_Loss": 0.0853,
+          "Valid_ACC": 98.12,
+          "Valid_Loss": 0.0593,
+          "Test_ACC": 97.96,
+          "Test_Loss": 0.0651,
+          "FAR": 2.0,
+          "DR": 97.89
+        },
+        {
+          "No_of_layers": 1,
+          "No_of_Neurons": "16",
+          "Dropout_rate": 0.5,
+          "FC_layer": 2,
+          "Train_ACC": 96.72,
+          "Train_Loss": 0.1003,
+          "Valid_ACC": 98.16,
+          "Valid_Loss": 0.0627,
+          "Test_ACC": 98.0,
+          "Test_Loss": 0.0681,
+          "FAR": 1.26,
+          "DR": 96.78
+        },
+        {
+          "No_of_layers": 2,
+          "No_of_Neurons": "16, 32",
+          "Dropout_rate": 0.2,
+          "FC_layer": 1,
+          "Train_ACC": 98.1,
+          "Train_Loss": 0.059,
+          "Valid_ACC": 98.32,
+          "Valid_Loss": 0.0492,
+          "Test_ACC": 98.28,
+          "Test_Loss": 0.0509,
+          "FAR": 1.42,
+          "DR": 97.78
+        },
+        {
+          "No_of_layers": 2,
+          "No_of_Neurons": "16, 32",
+          "Dropout_rate": 0.2,
+          "FC_layer": 2,
+          "Train_ACC": 97.77,
+          "Train_Loss": 0.0632,
+          "Valid_ACC": 98.16,
+          "Valid_Loss": 0.066,
+          "Test_ACC": 97.98,
+          "Test_Loss": 0.0657,
+          "FAR": 2.13,
+          "DR": 98.15
+        },
+        {
+          "No_of_layers": 2,
+          "No_of_Neurons": "16, 32",
+          "Dropout_rate": 0.5,
+          "FC_layer": 1,
+          "Train_ACC": 97.67,
+          "Train_Loss": 0.0693,
+          "Valid_ACC": 98.08,
+          "Valid_Loss": 0.0558,
+          "Test_ACC": 98.16,
+          "Test_Loss": 0.0592,
+          "FAR": 1.84,
+          "DR": 98.15
+        },
+        {
+          "No_of_layers": 2,
+          "No_of_Neurons": "16, 32",
+          "Dropout_rate": 0.5,
+          "FC_layer": 2,
+          "Train_ACC": 97.49,
+          "Train_Loss": 0.0778,
+          "Valid_ACC": 97.72,
+          "Valid_Loss": 0.067,
+          "Test_ACC": 97.54,
+          "Test_Loss": 0.0748,
+          "FAR": 2.77,
+          "DR": 98.05
+        },
+        {
+          "No_of_layers": 3,
+          "No_of_Neurons": "16, 32, 64",
+          "Dropout_rate": 0.2,
+          "FC_layer": 1,
+          "Train_ACC": 98.18,
+          "Train_Loss": 0.0524,
+          "Valid_ACC": 98.36,
+          "Valid_Loss": 0.0475,
+          "Test_ACC": 98.2,
+          "Test_Loss": 0.0489,
+          "FAR": 1.8,
+          "DR": 98.21
+        },
+        {
+          "No_of_layers": 3,
+          "No_of_Neurons": "16, 32, 64",
+          "Dropout_rate": 0.2,
+          "FC_layer": 2,
+          "Train_ACC": 97.98,
+          "Train_Loss": 0.0613,
+          "Valid_ACC": 98.64,
+          "Valid_Loss": 0.0403,
+          "Test_ACC": 98.7,
+          "Test_Loss": 0.0474,
+          "FAR": 0.58,
+          "DR": 97.52
+        },
+        {
+          "No_of_layers": 3,
+          "No_of_Neurons": "16, 32, 64",
+          "Dropout_rate": 0.5,
+          "FC_layer": 1,
+          "Train_ACC": 97.7,
+          "Train_Loss": 0.0683,
+          "Valid_ACC": 98.04,
+          "Valid_Loss": 0.0545,
+          "Test_ACC": 97.7,
+          "Test_Loss": 0.0613,
+          "FAR": 2.45,
+          "DR": 97.94
+        },
+        {
+          "No_of_layers": 3,
+          "No_of_Neurons": "16, 32, 64",
+          "Dropout_rate": 0.5,
+          "FC_layer": 2,
+          "Train_ACC": 97.15,
+          "Train_Loss": 0.0867,
+          "Valid_ACC": 97.52,
+          "Valid_Loss": 0.0684,
+          "Test_ACC": 97.7,
+          "Test_Loss": 0.067,
+          "FAR": 2.32,
+          "DR": 97.73
+        },
+        {
+          "No_of_layers": 4,
+          "No_of_Neurons": "16, 32, 64, 128",
+          "Dropout_rate": 0.2,
+          "FC_layer": 1,
+          "Train_ACC": 97.8,
+          "Train_Loss": 0.059,
+          "Valid_ACC": 97.96,
+          "Valid_Loss": 0.0523,
+          "Test_ACC": 98.36,
+          "Test_Loss": 0.0494,
+          "FAR": 1.58,
+          "DR": 98.26
+        },
+        {
+          "No_of_layers": 4,
+          "No_of_Neurons": "16, 32, 64, 128",
+          "Dropout_rate": 0.2,
+          "FC_layer": 2,
+          "Train_ACC": 97.98,
+          "Train_Loss": 0.0585,
+          "Valid_ACC": 98.2,
+          "Valid_Loss": 0.0522,
+          "Test_ACC": 98.36,
+          "Test_Loss": 0.0492,
+          "FAR": 1.64,
+          "DR": 98.36
+        },
+        {
+          "No_of_layers": 4,
+          "No_of_Neurons": "16, 32, 64, 128",
+          "Dropout_rate": 0.5,
+          "FC_layer": 1,
+          "Train_ACC": 97.03,
+          "Train_Loss": 0.08,
+          "Valid_ACC": 98.04,
+          "Valid_Loss": 0.0587,
+          "Test_ACC": 97.94,
+          "Test_Loss": 0.0634,
+          "FAR": 2.13,
+          "DR": 98.05
+        },
+        {
+          "No_of_layers": 4,
+          "No_of_Neurons": "16, 32, 64, 128",
+          "Dropout_rate": 0.5,
+          "FC_layer": 2,
+          "Train_ACC": 96.86,
+          "Train_Loss": 0.0898,
+          "Valid_ACC": 96.12,
+          "Valid_Loss": 0.116,
+          "Test_ACC": 96.36,
+          "Test_Loss": 0.0986,
+          "FAR": 4.54,
+          "DR": 97.84
+        }
+      ],
+      "selected_top3": [
+        {
+          "No_of_layers": 1,
+          "No_of_Neurons": "16",
+          "Dropout_rate": 0.2,
+          "FC_layer": 1,
+          "Train_ACC": 97.31,
+          "Train_Loss": 0.0821,
+          "Valid_ACC": 98.16,
+          "Valid_Loss": 0.0718,
+          "Test_ACC": 98.2,
+          "Test_Loss": 0.0737,
+          "FAR": 0.9,
+          "DR": 96.73
+        },
+        {
+          "No_of_layers": 2,
+          "No_of_Neurons": "16, 32",
+          "Dropout_rate": 0.2,
+          "FC_layer": 1,
+          "Train_ACC": 98.1,
+          "Train_Loss": 0.059,
+          "Valid_ACC": 98.32,
+          "Valid_Loss": 0.0492,
+          "Test_ACC": 98.28,
+          "Test_Loss": 0.0509,
+          "FAR": 1.42,
+          "DR": 97.78
+        },
+        {
+          "No_of_layers": 3,
+          "No_of_Neurons": "16, 32, 64",
+          "Dropout_rate": 0.2,
+          "FC_layer": 2,
+          "Train_ACC": 97.98,
+          "Train_Loss": 0.0613,
+          "Valid_ACC": 98.64,
+          "Valid_Loss": 0.0403,
+          "Test_ACC": 98.7,
+          "Test_Loss": 0.0474,
+          "FAR": 0.58,
+          "DR": 97.52
+        }
+      ]
+    },
+    "unsw_nb15": {
+      "structure_grid": [
+        {
+          "No_of_layers": 1,
+          "No_of_Neurons": "16",
+          "Dropout_rate": 0.2,
+          "FC_layer": 1,
+          "Train_ACC": 87.38,
+          "Train_Loss": 0.2628,
+          "Valid_ACC": 88.48,
+          "Valid_Loss": 0.2429,
+          "Test_ACC": 88.9,
+          "Test_Loss": 0.2439,
+          "FAR": 8.96,
+          "DR": 86.52
+        },
+        {
+          "No_of_layers": 1,
+          "No_of_Neurons": "16",
+          "Dropout_rate": 0.2,
+          "FC_layer": 2,
+          "Train_ACC": 87.16,
+          "Train_Loss": 0.2594,
+          "Valid_ACC": 88.52,
+          "Valid_Loss": 0.2378,
+          "Test_ACC": 87.88,
+          "Test_Loss": 0.2444,
+          "FAR": 11.85,
+          "DR": 87.57
+        },
+        {
+          "No_of_layers": 1,
+          "No_of_Neurons": "16",
+          "Dropout_rate": 0.5,
+          "FC_layer": 1,
+          "Train_ACC": 85.98,
+          "Train_Loss": 0.2815,
+          "Valid_ACC": 88.0,
+          "Valid_Loss": 0.2418,
+          "Test_ACC": 87.5,
+          "Test_Loss": 0.2473,
+          "FAR": 15.79,
+          "DR": 91.17
+        },
+        {
+          "No_of_layers": 1,
+          "No_of_Neurons": "16",
+          "Dropout_rate": 0.5,
+          "FC_layer": 2,
+          "Train_ACC": 85.51,
+          "Train_Loss": 0.29,
+          "Valid_ACC": 88.68,
+          "Valid_Loss": 0.2526,
+          "Test_ACC": 87.82,
+          "Test_Loss": 0.2555,
+          "FAR": 16.59,
+          "DR": 92.73
+        },
+        {
+          "No_of_layers": 2,
+          "No_of_Neurons": "16, 32",
+          "Dropout_rate": 0.2,
+          "FC_layer": 1,
+          "Train_ACC": 88.22,
+          "Train_Loss": 0.235,
+          "Valid_ACC": 88.92,
+          "Valid_Loss": 0.2239,
+          "Test_ACC": 88.74,
+          "Test_Loss": 0.2268,
+          "FAR": 7.48,
+          "DR": 84.53
+        },
+        {
+          "No_of_layers": 2,
+          "No_of_Neurons": "16, 32",
+          "Dropout_rate": 0.2,
+          "FC_layer": 2,
+          "Train_ACC": 88.3,
+          "Train_Loss": 0.2397,
+          "Valid_ACC": 88.88,
+          "Valid_Loss": 0.2178,
+          "Test_ACC": 89.14,
+          "Test_Loss": 0.2269,
+          "FAR": 6.3,
+          "DR": 84.07
+        },
+        {
+          "No_of_layers": 2,
+          "No_of_Neurons": "16, 32",
+          "Dropout_rate": 0.5,
+          "FC_layer": 1,
+          "Train_ACC": 87.02,
+          "Train_Loss": 0.2619,
+          "Valid_ACC": 88.0,
+          "Valid_Loss": 0.2375,
+          "Test_ACC": 88.06,
+          "Test_Loss": 0.2396,
+          "FAR": 6.76,
+          "DR": 82.29
+        },
+        {
+          "No_of_layers": 2,
+          "No_of_Neurons": "16, 32",
+          "Dropout_rate": 0.5,
+          "FC_layer": 2,
+          "Train_ACC": 87.24,
+          "Train_Loss": 0.2617,
+          "Valid_ACC": 88.48,
+          "Valid_Loss": 0.2288,
+          "Test_ACC": 88.1,
+          "Test_Loss": 0.236,
+          "FAR": 6.19,
+          "DR": 81.74
+        },
+        {
+          "No_of_layers": 3,
+          "No_of_Neurons": "16, 32, 64",
+          "Dropout_rate": 0.2,
+          "FC_layer": 1,
+          "Train_ACC": 88.62,
+          "Train_Loss": 0.2309,
+          "Valid_ACC": 88.88,
+          "Valid_Loss": 0.2301,
+          "Test_ACC": 89.12,
+          "Test_Loss": 0.2299,
+          "FAR": 11.85,
+          "DR": 90.19
+        },
+        {
+          "No_of_layers": 3,
+          "No_of_Neurons": "16, 32, 64",
+          "Dropout_rate": 0.2,
+          "FC_layer": 2,
+          "Train_ACC": 88.34,
+          "Train_Loss": 0.2336,
+          "Valid_ACC": 88.72,
+          "Valid_Loss": 0.2134,
+          "Test_ACC": 88.56,
+          "Test_Loss": 0.2155,
+          "FAR": 5.62,
+          "DR": 82.08
+        },
+        {
+          "No_of_layers": 3,
+          "No_of_Neurons": "16, 32, 64",
+          "Dropout_rate": 0.5,
+          "FC_layer": 1,
+          "Train_ACC": 87.71,
+          "Train_Loss": 0.2554,
+          "Valid_ACC": 86.52,
+          "Valid_Loss": 0.2577,
+          "Test_ACC": 86.56,
+          "Test_Loss": 0.268,
+          "FAR": 5.81,
+          "DR": 78.06
+        },
+        {
+          "No_of_layers": 3,
+          "No_of_Neurons": "16, 32, 64",
+          "Dropout_rate": 0.5,
+          "FC_layer": 2,
+          "Train_ACC": 86.71,
+          "Train_Loss": 0.2735,
+          "Valid_ACC": 88.64,
+          "Valid_Loss": 0.2419,
+          "Test_ACC": 88.12,
+          "Test_Loss": 0.248,
+          "FAR": 7.86,
+          "DR": 83.64
+        },
+        {
+          "No_of_layers": 4,
+          "No_of_Neurons": "16, 32, 64, 128",
+          "Dropout_rate": 0.2,
+          "FC_layer": 1,
+          "Train_ACC": 88.14,
+          "Train_Loss": 0.2327,
+          "Valid_ACC": 89.24,
+          "Valid_Loss": 0.2098,
+          "Test_ACC": 88.98,
+          "Test_Loss": 0.2169,
+          "FAR": 5.77,
+          "DR": 83.14
+        },
+        {
+          "No_of_layers": 4,
+          "No_of_Neurons": "16, 32, 64, 128",
+          "Dropout_rate": 0.2,
+          "FC_layer": 2,
+          "Train_ACC": 87.71,
+          "Train_Loss": 0.2454,
+          "Valid_ACC": 88.52,
+          "Valid_Loss": 0.2205,
+          "Test_ACC": 89.46,
+          "Test_Loss": 0.2188,
+          "FAR": 6.83,
+          "DR": 85.33
+        },
+        {
+          "No_of_layers": 4,
+          "No_of_Neurons": "16, 32, 64, 128",
+          "Dropout_rate": 0.5,
+          "FC_layer": 1,
+          "Train_ACC": 86.52,
+          "Train_Loss": 0.2757,
+          "Valid_ACC": 86.68,
+          "Valid_Loss": 0.2649,
+          "Test_ACC": 85.76,
+          "Test_Loss": 0.2664,
+          "FAR": 7.4,
+          "DR": 78.15
+        },
+        {
+          "No_of_layers": 4,
+          "No_of_Neurons": "16, 32, 64, 128",
+          "Dropout_rate": 0.5,
+          "FC_layer": 2,
+          "Train_ACC": 85.55,
+          "Train_Loss": 0.2842,
+          "Valid_ACC": 84.72,
+          "Valid_Loss": 0.2725,
+          "Test_ACC": 84.86,
+          "Test_Loss": 0.2779,
+          "FAR": 4.14,
+          "DR": 72.61
+        }
+      ],
+      "selected_top3": [
+        {
+          "No_of_layers": 1,
+          "No_of_Neurons": "16",
+          "Dropout_rate": 0.5,
+          "FC_layer": 2,
+          "Train_ACC": 85.51,
+          "Train_Loss": 0.29,
+          "Valid_ACC": 88.68,
+          "Valid_Loss": 0.2526,
+          "Test_ACC": 87.82,
+          "Test_Loss": 0.2555,
+          "FAR": 16.59,
+          "DR": 92.73
+        },
+        {
+          "No_of_layers": 2,
+          "No_of_Neurons": "16, 32",
+          "Dropout_rate": 0.2,
+          "FC_layer": 1,
+          "Train_ACC": 88.22,
+          "Train_Loss": 0.235,
+          "Valid_ACC": 88.92,
+          "Valid_Loss": 0.2239,
+          "Test_ACC": 88.74,
+          "Test_Loss": 0.2268,
+          "FAR": 7.48,
+          "DR": 84.53
+        },
+        {
+          "No_of_layers": 3,
+          "No_of_Neurons": "16, 32, 64",
+          "Dropout_rate": 0.2,
+          "FC_layer": 1,
+          "Train_ACC": 88.62,
+          "Train_Loss": 0.2309,
+          "Valid_ACC": 88.88,
+          "Valid_Loss": 0.2301,
+          "Test_ACC": 89.12,
+          "Test_Loss": 0.2299,
+          "FAR": 11.85,
+          "DR": 90.19
+        }
+      ]
+    },
+    "wsn_ds": {
+      "structure_grid": [
+        {
+          "No_of_layers": 1,
+          "No_of_Neurons": "16",
+          "Dropout_rate": 0.2,
+          "FC_layer": 1,
+          "Train_ACC": 99.3,
+          "Train_Loss": 0.0261,
+          "Valid_ACC": 99.32,
+          "Valid_Loss": 0.0216,
+          "Test_ACC": 99.2,
+          "Test_Loss": 0.0332,
+          "FAR": 0.66,
+          "DR": 97.83
+        },
+        {
+          "No_of_layers": 1,
+          "No_of_Neurons": "16",
+          "Dropout_rate": 0.2,
+          "FC_layer": 2,
+          "Train_ACC": 99.2,
+          "Train_Loss": 0.0274,
+          "Valid_ACC": 99.44,
+          "Valid_Loss": 0.0207,
+          "Test_ACC": 99.12,
+          "Test_Loss": 0.0312,
+          "FAR": 0.59,
+          "DR": 96.31
+        },
+        {
+          "No_of_layers": 1,
+          "No_of_Neurons": "16",
+          "Dropout_rate": 0.5,
+          "FC_layer": 1,
+          "Train_ACC": 99.32,
+          "Train_Loss": 0.0304,
+          "Valid_ACC": 99.32,
+          "Valid_Loss": 0.022,
+          "Test_ACC": 99.08,
+          "Test_Loss": 0.0337,
+          "FAR": 0.62,
+          "DR": 96.1
+        },
+        {
+          "No_of_layers": 1,
+          "No_of_Neurons": "16",
+          "Dropout_rate": 0.5,
+          "FC_layer": 2,
+          "Train_ACC": 99.11,
+          "Train_Loss": 0.0342,
+          "Valid_ACC": 99.12,
+          "Valid_Loss": 0.0242,
+          "Test_ACC": 99.08,
+          "Test_Loss": 0.0369,
+          "FAR": 0.66,
+          "DR": 96.53
+        },
+        {
+          "No_of_layers": 2,
+          "No_of_Neurons": "16, 32",
+          "Dropout_rate": 0.2,
+          "FC_layer": 1,
+          "Train_ACC": 99.33,
+          "Train_Loss": 0.0252,
+          "Valid_ACC": 99.36,
+          "Valid_Loss": 0.0201,
+          "Test_ACC": 98.96,
+          "Test_Loss": 0.0308,
+          "FAR": 0.55,
+          "DR": 94.14
+        },
+        {
+          "No_of_layers": 2,
+          "No_of_Neurons": "16, 32",
+          "Dropout_rate": 0.2,
+          "FC_layer": 2,
+          "Train_ACC": 99.33,
+          "Train_Loss": 0.0269,
+          "Valid_ACC": 99.28,
+          "Valid_Loss": 0.0204,
+          "Test_ACC": 99.02,
+          "Test_Loss": 0.0297,
+          "FAR": 0.62,
+          "DR": 95.44
+        },
+        {
+          "No_of_layers": 2,
+          "No_of_Neurons": "16, 32",
+          "Dropout_rate": 0.5,
+          "FC_layer": 1,
+          "Train_ACC": 99.28,
+          "Train_Loss": 0.0302,
+          "Valid_ACC": 99.28,
+          "Valid_Loss": 0.0238,
+          "Test_ACC": 99.14,
+          "Test_Loss": 0.0326,
+          "FAR": 0.71,
+          "DR": 97.61
+        },
+        {
+          "No_of_layers": 2,
+          "No_of_Neurons": "16, 32",
+          "Dropout_rate": 0.5,
+          "FC_layer": 2,
+          "Train_ACC": 99.12,
+          "Train_Loss": 0.0329,
+          "Valid_ACC": 99.4,
+          "Valid_Loss": 0.0215,
+          "Test_ACC": 98.96,
+          "Test_Loss": 0.0335,
+          "FAR": 0.53,
+          "DR": 93.93
+        },
+        {
+          "No_of_layers": 3,
+          "No_of_Neurons": "16, 32, 64",
+          "Dropout_rate": 0.2,
+          "FC_layer": 1,
+          "Train_ACC": 99.35,
+          "Train_Loss": 0.027,
+          "Valid_ACC": 99.36,
+          "Valid_Loss": 0.0222,
+          "Test_ACC": 99.02,
+          "Test_Loss": 0.0311,
+          "FAR": 0.62,
+          "DR": 95.44
+        },
+        {
+          "No_of_layers": 3,
+          "No_of_Neurons": "16, 32, 64",
+          "Dropout_rate": 0.2,
+          "FC_layer": 2,
+          "Train_ACC": 99.26,
+          "Train_Loss": 0.0287,
+          "Valid_ACC": 99.32,
+          "Valid_Loss": 0.0239,
+          "Test_ACC": 98.94,
+          "Test_Loss": 0.0319,
+          "FAR": 0.59,
+          "DR": 94.36
+        },
+        {
+          "No_of_layers": 3,
+          "No_of_Neurons": "16, 32, 64",
+          "Dropout_rate": 0.5,
+          "FC_layer": 1,
+          "Train_ACC": 99.03,
+          "Train_Loss": 0.0331,
+          "Valid_ACC": 99.32,
+          "Valid_Loss": 0.0233,
+          "Test_ACC": 98.94,
+          "Test_Loss": 0.0334,
+          "FAR": 0.55,
+          "DR": 93.93
+        },
+        {
+          "No_of_layers": 3,
+          "No_of_Neurons": "16, 32, 64",
+          "Dropout_rate": 0.5,
+          "FC_layer": 2,
+          "Train_ACC": 99.11,
+          "Train_Loss": 0.0351,
+          "Valid_ACC": 99.32,
+          "Valid_Loss": 0.0251,
+          "Test_ACC": 98.88,
+          "Test_Loss": 0.0382,
+          "FAR": 0.55,
+          "DR": 93.28
+        },
+        {
+          "No_of_layers": 4,
+          "No_of_Neurons": "16, 32, 64, 128",
+          "Dropout_rate": 0.2,
+          "FC_layer": 1,
+          "Train_ACC": 99.06,
+          "Train_Loss": 0.0298,
+          "Valid_ACC": 99.24,
+          "Valid_Loss": 0.0254,
+          "Test_ACC": 98.86,
+          "Test_Loss": 0.035,
+          "FAR": 0.57,
+          "DR": 93.28
+        },
+        {
+          "No_of_layers": 4,
+          "No_of_Neurons": "16, 32, 64, 128",
+          "Dropout_rate": 0.2,
+          "FC_layer": 2,
+          "Train_ACC": 99.14,
+          "Train_Loss": 0.0334,
+          "Valid_ACC": 99.16,
+          "Valid_Loss": 0.0266,
+          "Test_ACC": 98.98,
+          "Test_Loss": 0.0328,
+          "FAR": 0.46,
+          "DR": 93.49
+        },
+        {
+          "No_of_layers": 4,
+          "No_of_Neurons": "16, 32, 64, 128",
+          "Dropout_rate": 0.5,
+          "FC_layer": 1,
+          "Train_ACC": 99.05,
+          "Train_Loss": 0.0337,
+          "Valid_ACC": 99.28,
+          "Valid_Loss": 0.0275,
+          "Test_ACC": 99.0,
+          "Test_Loss": 0.0388,
+          "FAR": 0.48,
+          "DR": 93.93
+        },
+        {
+          "No_of_layers": 4,
+          "No_of_Neurons": "16, 32, 64, 128",
+          "Dropout_rate": 0.5,
+          "FC_layer": 2,
+          "Train_ACC": 98.54,
+          "Train_Loss": 0.0437,
+          "Valid_ACC": 99.28,
+          "Valid_Loss": 0.0277,
+          "Test_ACC": 98.9,
+          "Test_Loss": 0.038,
+          "FAR": 0.59,
+          "DR": 93.93
+        }
+      ],
+      "selected_top3": [
+        {
+          "No_of_layers": 1,
+          "No_of_Neurons": "16",
+          "Dropout_rate": 0.2,
+          "FC_layer": 2,
+          "Train_ACC": 99.2,
+          "Train_Loss": 0.0274,
+          "Valid_ACC": 99.44,
+          "Valid_Loss": 0.0207,
+          "Test_ACC": 99.12,
+          "Test_Loss": 0.0312,
+          "FAR": 0.59,
+          "DR": 96.31
+        },
+        {
+          "No_of_layers": 2,
+          "No_of_Neurons": "16, 32",
+          "Dropout_rate": 0.5,
+          "FC_layer": 2,
+          "Train_ACC": 99.12,
+          "Train_Loss": 0.0329,
+          "Valid_ACC": 99.4,
+          "Valid_Loss": 0.0215,
+          "Test_ACC": 98.96,
+          "Test_Loss": 0.0335,
+          "FAR": 0.53,
+          "DR": 93.93
+        },
+        {
+          "No_of_layers": 3,
+          "No_of_Neurons": "16, 32, 64",
+          "Dropout_rate": 0.2,
+          "FC_layer": 1,
+          "Train_ACC": 99.35,
+          "Train_Loss": 0.027,
+          "Valid_ACC": 99.36,
+          "Valid_Loss": 0.0222,
+          "Test_ACC": 99.02,
+          "Test_Loss": 0.0311,
+          "FAR": 0.62,
+          "DR": 95.44
+        }
+      ]
+    }
+  },
+  "phase4": {
+    "cicids2017": {
+      "kfold_table": [
+        {
+          "K": 2,
+          "bin_dl": {
+            "ACC": 98.33,
+            "PR": 99.51,
+            "DR": 96.08,
+            "F1": 97.76,
+            "FAR": 0.29,
+            "TP": 8740,
+            "TN": 14860,
+            "FP": 43,
+            "FN": 357
+          },
+          "bin_hyb": {
+            "ACC": 99.53,
+            "PR": 99.53,
+            "DR": 99.23,
+            "F1": 99.38,
+            "FAR": 0.29,
+            "TP": 9027,
+            "TN": 14860,
+            "FP": 43,
+            "FN": 70
+          },
+          "bin_alpha": 0.1827,
+          "multi_dl": {
+            "ACC": 98.3,
+            "PR": 98.38,
+            "DR": 98.3,
+            "F1": 98.32,
+            "FAR": 0.51,
+            "FAR_normal": 1.51,
+            "Macro_DR": 95.35,
+            "Macro_F1": 93.88
+          },
+          "multi_hyb": {
+            "ACC": 98.95,
+            "PR": 98.95,
+            "DR": 98.95,
+            "F1": 98.94,
+            "FAR": 0.33,
+            "FAR_normal": 0.93,
+            "Macro_DR": 96.63,
+            "Macro_F1": 97.83
+          },
+          "multi_alpha": 0.274
+        },
+        {
+          "K": 4,
+          "bin_dl": {
+            "ACC": 98.61,
+            "PR": 99.34,
+            "DR": 96.99,
+            "F1": 98.15,
+            "FAR": 0.4,
+            "TP": 8823,
+            "TN": 14844,
+            "FP": 59,
+            "FN": 274
+          },
+          "bin_hyb": {
+            "ACC": 99.68,
+            "PR": 99.7,
+            "DR": 99.46,
+            "F1": 99.58,
+            "FAR": 0.18,
+            "TP": 9048,
+            "TN": 14876,
+            "FP": 27,
+            "FN": 49
+          },
+          "bin_alpha": 0.1661,
+          "multi_dl": {
+            "ACC": 98.74,
+            "PR": 98.84,
+            "DR": 98.74,
+            "F1": 98.77,
+            "FAR": 0.34,
+            "FAR_normal": 1.3,
+            "Macro_DR": 96.19,
+            "Macro_F1": 94.55
+          },
+          "multi_hyb": {
+            "ACC": 99.53,
+            "PR": 99.53,
+            "DR": 99.53,
+            "F1": 99.53,
+            "FAR": 0.17,
+            "FAR_normal": 0.16,
+            "Macro_DR": 96.65,
+            "Macro_F1": 97.94
+          },
+          "multi_alpha": 0.5314
+        },
+        {
+          "K": 6,
+          "bin_dl": {
+            "ACC": 99.19,
+            "PR": 99.6,
+            "DR": 98.26,
+            "F1": 98.93,
+            "FAR": 0.24,
+            "TP": 8939,
+            "TN": 14867,
+            "FP": 36,
+            "FN": 158
+          },
+          "bin_hyb": {
+            "ACC": 99.71,
+            "PR": 99.75,
+            "DR": 99.48,
+            "F1": 99.61,
+            "FAR": 0.15,
+            "TP": 9050,
+            "TN": 14880,
+            "FP": 23,
+            "FN": 47
+          },
+          "bin_alpha": 0.2021,
+          "multi_dl": {
+            "ACC": 98.65,
+            "PR": 98.73,
+            "DR": 98.65,
+            "F1": 98.68,
+            "FAR": 0.4,
+            "FAR_normal": 1.11,
+            "Macro_DR": 95.74,
+            "Macro_F1": 94.53
+          },
+          "multi_hyb": {
+            "ACC": 99.41,
+            "PR": 99.41,
+            "DR": 99.41,
+            "F1": 99.41,
+            "FAR": 0.22,
+            "FAR_normal": 0.15,
+            "Macro_DR": 96.92,
+            "Macro_F1": 98.08
+          },
+          "multi_alpha": 0.5126
+        },
+        {
+          "K": 8,
+          "bin_dl": {
+            "ACC": 99.2,
+            "PR": 99.36,
+            "DR": 98.52,
+            "F1": 98.94,
+            "FAR": 0.39,
+            "TP": 14433,
+            "TN": 23907,
+            "FP": 93,
+            "FN": 217
+          },
+          "bin_hyb": {
+            "ACC": 99.6,
+            "PR": 99.72,
+            "DR": 99.23,
+            "F1": 99.47,
+            "FAR": 0.17,
+            "TP": 14537,
+            "TN": 23959,
+            "FP": 41,
+            "FN": 113
+          },
+          "bin_alpha": 0.195,
+          "multi_dl": {
+            "ACC": 98.84,
+            "PR": 98.92,
+            "DR": 98.84,
+            "F1": 98.86,
+            "FAR": 0.35,
+            "FAR_normal": 0.98,
+            "Macro_DR": 96.64,
+            "Macro_F1": 95.47
+          },
+          "multi_hyb": {
+            "ACC": 99.63,
+            "PR": 99.63,
+            "DR": 99.63,
+            "F1": 99.63,
+            "FAR": 0.14,
+            "FAR_normal": 0.17,
+            "Macro_DR": 98.56,
+            "Macro_F1": 99.12
+          },
+          "multi_alpha": 0.5258
+        },
+        {
+          "K": 10,
+          "bin_dl": {
+            "ACC": 99.06,
+            "PR": 99.64,
+            "DR": 97.88,
+            "F1": 98.75,
+            "FAR": 0.21,
+            "TP": 8904,
+            "TN": 14871,
+            "FP": 32,
+            "FN": 193
+          },
+          "bin_hyb": {
+            "ACC": 99.74,
+            "PR": 99.76,
+            "DR": 99.55,
+            "F1": 99.65,
+            "FAR": 0.15,
+            "TP": 9056,
+            "TN": 14881,
+            "FP": 22,
+            "FN": 41
+          },
+          "bin_alpha": 0.2339,
+          "multi_dl": {
+            "ACC": 98.67,
+            "PR": 98.76,
+            "DR": 98.67,
+            "F1": 98.7,
+            "FAR": 0.4,
+            "FAR_normal": 1.13,
+            "Macro_DR": 96.04,
+            "Macro_F1": 94.76
+          },
+          "multi_hyb": {
+            "ACC": 99.51,
+            "PR": 99.51,
+            "DR": 99.51,
+            "F1": 99.51,
+            "FAR": 0.18,
+            "FAR_normal": 0.13,
+            "Macro_DR": 97.33,
+            "Macro_F1": 98.33
+          },
+          "multi_alpha": 0.4562
+        }
+      ],
+      "per_class_dl": {
+        "2": {
+          "Normal": {
+            "DR": 98.49,
+            "FAR": 1.86,
+            "PR": 98.86,
+            "F1": 98.68,
+            "Support": 14903
+          },
+          "PortScan": {
+            "DR": 93.0,
+            "FAR": 0.08,
+            "PR": 92.62,
+            "F1": 92.81,
+            "Support": 243
+          },
+          "Web Attack": {
+            "DR": 90.23,
+            "FAR": 0.41,
+            "PR": 71.01,
+            "F1": 79.47,
+            "Support": 266
+          },
+          "FTP-Patator": {
+            "DR": 99.59,
+            "FAR": 0.14,
+            "PR": 95.82,
+            "F1": 97.67,
+            "Support": 737
+          },
+          "SSH-Patator": {
+            "DR": 92.25,
+            "FAR": 0.0,
+            "PR": 100.0,
+            "F1": 95.97,
+            "Support": 400
+          },
+          "DoS": {
+            "DR": 98.56,
+            "FAR": 0.56,
+            "PR": 98.76,
+            "F1": 98.66,
+            "Support": 7451
+          }
+        },
+        "4": {
+          "Normal": {
+            "DR": 98.7,
+            "FAR": 1.01,
+            "PR": 99.38,
+            "F1": 99.04,
+            "Support": 14903
+          },
+          "PortScan": {
+            "DR": 95.47,
+            "FAR": 0.05,
+            "PR": 95.47,
+            "F1": 95.47,
+            "Support": 243
+          },
+          "Web Attack": {
+            "DR": 91.35,
+            "FAR": 0.45,
+            "PR": 69.63,
+            "F1": 79.02,
+            "Support": 266
+          },
+          "FTP-Patator": {
+            "DR": 99.46,
+            "FAR": 0.03,
+            "PR": 98.92,
+            "F1": 99.19,
+            "Support": 737
+          },
+          "SSH-Patator": {
+            "DR": 92.75,
+            "FAR": 0.03,
+            "PR": 98.15,
+            "F1": 95.37,
+            "Support": 400
+          },
+          "DoS": {
+            "DR": 99.44,
+            "FAR": 0.48,
+            "PR": 98.94,
+            "F1": 99.19,
+            "Support": 7451
+          }
+        },
+        "6": {
+          "Normal": {
+            "DR": 98.89,
+            "FAR": 1.47,
+            "PR": 99.1,
+            "F1": 98.99,
+            "Support": 14903
+          },
+          "PortScan": {
+            "DR": 94.24,
+            "FAR": 0.05,
+            "PR": 95.02,
+            "F1": 94.63,
+            "Support": 243
+          },
+          "Web Attack": {
+            "DR": 90.6,
+            "FAR": 0.39,
+            "PR": 72.16,
+            "F1": 80.33,
+            "Support": 266
+          },
+          "FTP-Patator": {
+            "DR": 99.59,
+            "FAR": 0.08,
+            "PR": 97.48,
+            "F1": 98.52,
+            "Support": 737
+          },
+          "SSH-Patator": {
+            "DR": 92.25,
+            "FAR": 0.01,
+            "PR": 99.46,
+            "F1": 95.72,
+            "Support": 400
+          },
+          "DoS": {
+            "DR": 98.87,
+            "FAR": 0.38,
+            "PR": 99.15,
+            "F1": 99.01,
+            "Support": 7451
+          }
+        },
+        "8": {
+          "Normal": {
+            "DR": 99.02,
+            "FAR": 1.34,
+            "PR": 99.18,
+            "F1": 99.1,
+            "Support": 24000
+          },
+          "PortScan": {
+            "DR": 98.47,
+            "FAR": 0.02,
+            "PR": 98.21,
+            "F1": 98.34,
+            "Support": 391
+          },
+          "Web Attack": {
+            "DR": 93.24,
+            "FAR": 0.4,
+            "PR": 72.6,
+            "F1": 81.63,
+            "Support": 429
+          },
+          "FTP-Patator": {
+            "DR": 99.66,
+            "FAR": 0.01,
+            "PR": 99.83,
+            "F1": 99.75,
+            "Support": 1186
+          },
+          "SSH-Patator": {
+            "DR": 90.37,
+            "FAR": 0.0,
+            "PR": 99.83,
+            "F1": 94.87,
+            "Support": 644
+          },
+          "DoS": {
+            "DR": 99.07,
+            "FAR": 0.35,
+            "PR": 99.23,
+            "F1": 99.15,
+            "Support": 12000
+          }
+        },
+        "10": {
+          "Normal": {
+            "DR": 98.87,
+            "FAR": 1.54,
+            "PR": 99.06,
+            "F1": 98.97,
+            "Support": 14903
+          },
+          "PortScan": {
+            "DR": 95.06,
+            "FAR": 0.02,
+            "PR": 97.88,
+            "F1": 96.45,
+            "Support": 243
+          },
+          "Web Attack": {
+            "DR": 91.35,
+            "FAR": 0.43,
+            "PR": 70.23,
+            "F1": 79.41,
+            "Support": 266
+          },
+          "FTP-Patator": {
+            "DR": 99.59,
+            "FAR": 0.07,
+            "PR": 97.74,
+            "F1": 98.66,
+            "Support": 737
+          },
+          "SSH-Patator": {
+            "DR": 92.5,
+            "FAR": 0.0,
+            "PR": 99.73,
+            "F1": 95.98,
+            "Support": 400
+          },
+          "DoS": {
+            "DR": 98.87,
+            "FAR": 0.33,
+            "PR": 99.27,
+            "F1": 99.07,
+            "Support": 7451
+          }
+        }
+      },
+      "per_class_hybrid": {
+        "2": {
+          "Normal": {
+            "DR": 99.07,
+            "FAR": 1.06,
+            "PR": 99.35,
+            "F1": 99.21,
+            "Support": 14903
+          },
+          "PortScan": {
+            "DR": 93.42,
+            "FAR": 0.01,
+            "PR": 98.7,
+            "F1": 95.98,
+            "Support": 243
+          },
+          "Web Attack": {
+            "DR": 92.48,
+            "FAR": 0.01,
+            "PR": 98.8,
+            "F1": 95.53,
+            "Support": 266
+          },
+          "FTP-Patator": {
+            "DR": 99.59,
+            "FAR": 0.01,
+            "PR": 99.73,
+            "F1": 99.66,
+            "Support": 737
+          },
+          "SSH-Patator": {
+            "DR": 96.0,
+            "FAR": 0.0,
+            "PR": 100.0,
+            "F1": 97.96,
+            "Support": 400
+          },
+          "DoS": {
+            "DR": 99.21,
+            "FAR": 0.9,
+            "PR": 98.02,
+            "F1": 98.61,
+            "Support": 7451
+          }
+        },
+        "4": {
+          "Normal": {
+            "DR": 99.84,
+            "FAR": 0.8,
+            "PR": 99.51,
+            "F1": 99.68,
+            "Support": 14903
+          },
+          "PortScan": {
+            "DR": 93.83,
+            "FAR": 0.02,
+            "PR": 98.28,
+            "F1": 96.0,
+            "Support": 243
+          },
+          "Web Attack": {
+            "DR": 89.85,
+            "FAR": 0.01,
+            "PR": 98.76,
+            "F1": 94.09,
+            "Support": 266
+          },
+          "FTP-Patator": {
+            "DR": 99.59,
+            "FAR": 0.01,
+            "PR": 99.73,
+            "F1": 99.66,
+            "Support": 737
+          },
+          "SSH-Patator": {
+            "DR": 97.25,
+            "FAR": 0.0,
+            "PR": 100.0,
+            "F1": 98.61,
+            "Support": 400
+          },
+          "DoS": {
+            "DR": 99.57,
+            "FAR": 0.18,
+            "PR": 99.6,
+            "F1": 99.58,
+            "Support": 7451
+          }
+        },
+        "6": {
+          "Normal": {
+            "DR": 99.85,
+            "FAR": 1.04,
+            "PR": 99.37,
+            "F1": 99.61,
+            "Support": 14903
+          },
+          "PortScan": {
+            "DR": 93.0,
+            "FAR": 0.01,
+            "PR": 98.69,
+            "F1": 95.76,
+            "Support": 243
+          },
+          "Web Attack": {
+            "DR": 92.86,
+            "FAR": 0.01,
+            "PR": 98.8,
+            "F1": 95.74,
+            "Support": 266
+          },
+          "FTP-Patator": {
+            "DR": 99.73,
+            "FAR": 0.02,
+            "PR": 99.46,
+            "F1": 99.59,
+            "Support": 737
+          },
+          "SSH-Patator": {
+            "DR": 97.0,
+            "FAR": 0.0,
+            "PR": 100.0,
+            "F1": 98.48,
+            "Support": 400
+          },
+          "DoS": {
+            "DR": 99.09,
+            "FAR": 0.22,
+            "PR": 99.51,
+            "F1": 99.3,
+            "Support": 7451
+          }
+        },
+        "8": {
+          "Normal": {
+            "DR": 99.83,
+            "FAR": 0.63,
+            "PR": 99.61,
+            "F1": 99.72,
+            "Support": 24000
+          },
+          "PortScan": {
+            "DR": 98.98,
+            "FAR": 0.01,
+            "PR": 99.49,
+            "F1": 99.23,
+            "Support": 391
+          },
+          "Web Attack": {
+            "DR": 94.87,
+            "FAR": 0.01,
+            "PR": 99.51,
+            "F1": 97.14,
+            "Support": 429
+          },
+          "FTP-Patator": {
+            "DR": 99.92,
+            "FAR": 0.0,
+            "PR": 99.92,
+            "F1": 99.92,
+            "Support": 1186
+          },
+          "SSH-Patator": {
+            "DR": 98.29,
+            "FAR": 0.0,
+            "PR": 100.0,
+            "F1": 99.14,
+            "Support": 644
+          },
+          "DoS": {
+            "DR": 99.48,
+            "FAR": 0.17,
+            "PR": 99.63,
+            "F1": 99.56,
+            "Support": 12000
+          }
+        },
+        "10": {
+          "Normal": {
+            "DR": 99.87,
+            "FAR": 0.9,
+            "PR": 99.45,
+            "F1": 99.66,
+            "Support": 14903
+          },
+          "PortScan": {
+            "DR": 94.24,
+            "FAR": 0.01,
+            "PR": 98.71,
+            "F1": 96.42,
+            "Support": 243
+          },
+          "Web Attack": {
+            "DR": 93.98,
+            "FAR": 0.01,
+            "PR": 98.81,
+            "F1": 96.34,
+            "Support": 266
+          },
+          "FTP-Patator": {
+            "DR": 99.59,
+            "FAR": 0.01,
+            "PR": 99.59,
+            "F1": 99.59,
+            "Support": 737
+          },
+          "SSH-Patator": {
+            "DR": 97.0,
+            "FAR": 0.0,
+            "PR": 100.0,
+            "F1": 98.48,
+            "Support": 400
+          },
+          "DoS": {
+            "DR": 99.29,
+            "FAR": 0.16,
+            "PR": 99.65,
+            "F1": 99.47,
+            "Support": 7451
+          }
+        }
+      },
+      "confusion_k8": {
+        "classes": [
+          "Normal",
+          "PortScan",
+          "Web Attack",
+          "FTP-Patator",
+          "SSH-Patator",
+          "DoS"
+        ],
+        "cm_cnn_lstm": [
+          [
+            23764,
+            4,
+            149,
+            1,
+            1,
+            81
+          ],
+          [
+            1,
+            385,
+            1,
+            0,
+            0,
+            4
+          ],
+          [
+            28,
+            0,
+            400,
+            0,
+            0,
+            1
+          ],
+          [
+            4,
+            0,
+            0,
+            1182,
+            0,
+            0
+          ],
+          [
+            55,
+            0,
+            0,
+            1,
+            582,
+            6
+          ],
+          [
+            108,
+            3,
+            1,
+            0,
+            0,
+            11888
+          ]
+        ],
+        "cm_hybrid": [
+          [
+            23958,
+            2,
+            0,
+            0,
+            0,
+            40
+          ],
+          [
+            1,
+            387,
+            1,
+            0,
+            0,
+            2
+          ],
+          [
+            20,
+            0,
+            407,
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            0,
+            1185,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0,
+            1,
+            633,
+            0
+          ],
+          [
+            61,
+            0,
+            1,
+            0,
+            0,
+            11938
+          ]
+        ],
+        "per_class_cnn_lstm": {
+          "Normal": {
+            "DR": 99.02,
+            "FAR": 1.34,
+            "PR": 99.18,
+            "F1": 99.1,
+            "Support": 24000
+          },
+          "PortScan": {
+            "DR": 98.47,
+            "FAR": 0.02,
+            "PR": 98.21,
+            "F1": 98.34,
+            "Support": 391
+          },
+          "Web Attack": {
+            "DR": 93.24,
+            "FAR": 0.4,
+            "PR": 72.6,
+            "F1": 81.63,
+            "Support": 429
+          },
+          "FTP-Patator": {
+            "DR": 99.66,
+            "FAR": 0.01,
+            "PR": 99.83,
+            "F1": 99.75,
+            "Support": 1186
+          },
+          "SSH-Patator": {
+            "DR": 90.37,
+            "FAR": 0.0,
+            "PR": 99.83,
+            "F1": 94.87,
+            "Support": 644
+          },
+          "DoS": {
+            "DR": 99.07,
+            "FAR": 0.35,
+            "PR": 99.23,
+            "F1": 99.15,
+            "Support": 12000
+          }
+        },
+        "per_class_hybrid": {
+          "Normal": {
+            "DR": 99.83,
+            "FAR": 0.63,
+            "PR": 99.61,
+            "F1": 99.72,
+            "Support": 24000
+          },
+          "PortScan": {
+            "DR": 98.98,
+            "FAR": 0.01,
+            "PR": 99.49,
+            "F1": 99.23,
+            "Support": 391
+          },
+          "Web Attack": {
+            "DR": 94.87,
+            "FAR": 0.01,
+            "PR": 99.51,
+            "F1": 97.14,
+            "Support": 429
+          },
+          "FTP-Patator": {
+            "DR": 99.92,
+            "FAR": 0.0,
+            "PR": 99.92,
+            "F1": 99.92,
+            "Support": 1186
+          },
+          "SSH-Patator": {
+            "DR": 98.29,
+            "FAR": 0.0,
+            "PR": 100.0,
+            "F1": 99.14,
+            "Support": 644
+          },
+          "DoS": {
+            "DR": 99.48,
+            "FAR": 0.17,
+            "PR": 99.63,
+            "F1": 99.56,
+            "Support": 12000
+          }
+        },
+        "fusion_beta": [
+          -0.1771,
+          0.5431,
+          -0.2409,
+          0.0639,
+          0.0276,
+          -0.1111
+        ],
+        "normal_bias": 1.0
+      },
+      "rules_catalog": [
+        {
+          "id": "R_CIC_DOS",
+          "layer": "Protocole Métier",
+          "class": "DoS",
+          "precision": 0.977,
+          "support": 32470,
+          "rule": "SI Bwd Packet Length Std > 1133.0 ALORS DoS (signature volumétrique Hulk/DDoS)"
+        },
+        {
+          "id": "R_CIC_S1",
+          "layer": "Clause Symbolique",
+          "class": "Normal",
+          "precision": 1.0,
+          "support": 2152,
+          "rule": "SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets <= 3.5 ET Fwd PSH Flags <= 0.5 ET ACK Flag Count > 0.5 ET ... ALORS Normal"
+        },
+        {
+          "id": "R_CIC_S2",
+          "layer": "Clause Symbolique",
+          "class": "Normal",
+          "precision": 1.0,
+          "support": 1966,
+          "rule": "SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets <= 3.5 ET Fwd PSH Flags <= 0.5 ET ACK Flag Count <= 0.5 ET ... ALORS Normal"
+        },
+        {
+          "id": "R_CIC_S3",
+          "layer": "Clause Symbolique",
+          "class": "Normal",
+          "precision": 1.0,
+          "support": 1857,
+          "rule": "SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size > 14.2 ET Bwd Header Length > 996 ET Bwd Packets Length Total > 3.78e+03 ET Fwd IAT Min <= 390 ET ... ALORS Normal"
+        },
+        {
+          "id": "R_CIC_S4",
+          "layer": "Clause Symbolique",
+          "class": "PortScan",
+          "precision": 1.0,
+          "support": 136,
+          "rule": "SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets <= 3.5 ET Fwd PSH Flags <= 0.5 ET ACK Flag Count <= 0.5 ET ... ALORS PortScan"
+        },
+        {
+          "id": "R_CIC_S5",
+          "layer": "Clause Symbolique",
+          "class": "PortScan",
+          "precision": 1.0,
+          "support": 66,
+          "rule": "SI Bwd Packet Length Std > 1.49e+03 ET Init Bwd Win Bytes <= 228 ET Init Bwd Win Bytes > 188 ALORS PortScan"
+        },
+        {
+          "id": "R_CIC_S6",
+          "layer": "Clause Symbolique",
+          "class": "PortScan",
+          "precision": 1.0,
+          "support": 36,
+          "rule": "SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets > 3.5 ET Bwd Packets/s > 0.0947 ET Fwd Packet Length Mean <= 10.3 ET ... ALORS PortScan"
+        },
+        {
+          "id": "R_CIC_S7",
+          "layer": "Clause Symbolique",
+          "class": "Web Attack",
+          "precision": 1.0,
+          "support": 1236,
+          "rule": "SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets <= 3.5 ET Fwd PSH Flags <= 0.5 ET ACK Flag Count <= 0.5 ET ... ALORS Web Attack"
+        },
+        {
+          "id": "R_CIC_S8",
+          "layer": "Clause Symbolique",
+          "class": "Web Attack",
+          "precision": 1.0,
+          "support": 59,
+          "rule": "SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size > 14.2 ET Bwd Header Length > 996 ET Bwd Packets Length Total > 3.78e+03 ET Fwd IAT Min > 390 ET ... ALORS Web Attack"
+        },
+        {
+          "id": "R_CIC_S9",
+          "layer": "Clause Symbolique",
+          "class": "Web Attack",
+          "precision": 0.9412,
+          "support": 17,
+          "rule": "SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets <= 3.5 ET Fwd PSH Flags <= 0.5 ET ACK Flag Count <= 0.5 ET ... ALORS Web Attack"
+        },
+        {
+          "id": "R_CIC_S10",
+          "layer": "Clause Symbolique",
+          "class": "FTP-Patator",
+          "precision": 1.0,
+          "support": 2786,
+          "rule": "SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets > 3.5 ET Bwd Packets/s > 0.0947 ET Fwd Packet Length Mean > 10.3 ET ... ALORS FTP-Patator"
+        },
+        {
+          "id": "R_CIC_S11",
+          "layer": "Clause Symbolique",
+          "class": "FTP-Patator",
+          "precision": 1.0,
+          "support": 1292,
+          "rule": "SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets <= 3.5 ET Fwd PSH Flags > 0.5 ET Init Bwd Win Bytes <= 228 ET ... ALORS FTP-Patator"
+        },
+        {
+          "id": "R_CIC_S12",
+          "layer": "Clause Symbolique",
+          "class": "FTP-Patator",
+          "precision": 1.0,
+          "support": 25,
+          "rule": "SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets <= 3.5 ET Fwd PSH Flags > 0.5 ET Init Bwd Win Bytes <= 228 ET ... ALORS FTP-Patator"
+        },
+        {
+          "id": "R_CIC_S13",
+          "layer": "Clause Symbolique",
+          "class": "SSH-Patator",
+          "precision": 1.0,
+          "support": 2050,
+          "rule": "SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size > 14.2 ET Bwd Header Length > 996 ET Bwd Packets Length Total <= 3.78e+03 ET Avg Bwd Segment Size > 62.8 ALORS SSH-Patator"
+        },
+        {
+          "id": "R_CIC_S14",
+          "layer": "Clause Symbolique",
+          "class": "DoS",
+          "precision": 1.0,
+          "support": 31499,
+          "rule": "SI Bwd Packet Length Std > 1.49e+03 ET Init Bwd Win Bytes > 228 ET Init Bwd Win Bytes <= 241 ET Packet Length Variance > 1.08e+06 ET Bwd IAT Std > 242 ET ... ALORS DoS"
+        },
+        {
+          "id": "R_CIC_S15",
+          "layer": "Clause Symbolique",
+          "class": "DoS",
+          "precision": 1.0,
+          "support": 6196,
+          "rule": "SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets > 3.5 ET Bwd Packets/s <= 0.0947 ET Fwd Packet Length Std <= 8.08 ET ... ALORS DoS"
+        },
+        {
+          "id": "R_CIC_S16",
+          "layer": "Clause Symbolique",
+          "class": "DoS",
+          "precision": 1.0,
+          "support": 991,
+          "rule": "SI Bwd Packet Length Std <= 1.49e+03 ET Avg Fwd Segment Size <= 14.2 ET Total Fwd Packets <= 3.5 ET Fwd PSH Flags <= 0.5 ET ACK Flag Count <= 0.5 ET ... ALORS DoS"
+        }
+      ]
+    },
+    "unsw_nb15": {
+      "kfold_table": [
+        {
+          "K": 2,
+          "bin_dl": {
+            "ACC": 90.13,
+            "PR": 90.83,
+            "DR": 88.04,
+            "F1": 89.41,
+            "FAR": 7.98,
+            "TP": 10000,
+            "TN": 11632,
+            "FP": 1009,
+            "FN": 1359
+          },
+          "bin_hyb": {
+            "ACC": 90.97,
+            "PR": 91.35,
+            "DR": 89.37,
+            "F1": 90.35,
+            "FAR": 7.6,
+            "TP": 10152,
+            "TN": 11680,
+            "FP": 961,
+            "FN": 1207
+          },
+          "bin_alpha": 0.2961,
+          "multi_dl": {
+            "ACC": 78.0,
+            "PR": 77.06,
+            "DR": 78.0,
+            "F1": 76.18,
+            "FAR": 3.25,
+            "FAR_normal": 4.9,
+            "Macro_DR": 48.34,
+            "Macro_F1": 47.04
+          },
+          "multi_hyb": {
+            "ACC": 80.14,
+            "PR": 80.1,
+            "DR": 80.14,
+            "F1": 79.47,
+            "FAR": 2.83,
+            "FAR_normal": 5.94,
+            "Macro_DR": 52.98,
+            "Macro_F1": 52.38
+          },
+          "multi_alpha": 0.4898
+        },
+        {
+          "K": 4,
+          "bin_dl": {
+            "ACC": 89.69,
+            "PR": 86.67,
+            "DR": 92.42,
+            "F1": 89.46,
+            "FAR": 12.77,
+            "TP": 10498,
+            "TN": 11027,
+            "FP": 1614,
+            "FN": 861
+          },
+          "bin_hyb": {
+            "ACC": 91.06,
+            "PR": 91.02,
+            "DR": 89.99,
+            "F1": 90.5,
+            "FAR": 7.97,
+            "TP": 10222,
+            "TN": 11633,
+            "FP": 1008,
+            "FN": 1137
+          },
+          "bin_alpha": 0.1895,
+          "multi_dl": {
+            "ACC": 78.26,
+            "PR": 78.58,
+            "DR": 78.26,
+            "F1": 77.53,
+            "FAR": 3.02,
+            "FAR_normal": 6.97,
+            "Macro_DR": 45.88,
+            "Macro_F1": 46.33
+          },
+          "multi_hyb": {
+            "ACC": 80.28,
+            "PR": 79.75,
+            "DR": 80.28,
+            "F1": 79.74,
+            "FAR": 2.78,
+            "FAR_normal": 5.98,
+            "Macro_DR": 50.95,
+            "Macro_F1": 52.14
+          },
+          "multi_alpha": 0.5004
+        },
+        {
+          "K": 6,
+          "bin_dl": {
+            "ACC": 90.72,
+            "PR": 91.98,
+            "DR": 88.07,
+            "F1": 89.98,
+            "FAR": 6.9,
+            "TP": 10004,
+            "TN": 11769,
+            "FP": 872,
+            "FN": 1355
+          },
+          "bin_hyb": {
+            "ACC": 91.36,
+            "PR": 92.85,
+            "DR": 88.57,
+            "F1": 90.66,
+            "FAR": 6.13,
+            "TP": 10061,
+            "TN": 11866,
+            "FP": 775,
+            "FN": 1298
+          },
+          "bin_alpha": 0.2713,
+          "multi_dl": {
+            "ACC": 78.03,
+            "PR": 78.28,
+            "DR": 78.03,
+            "F1": 77.58,
+            "FAR": 3.0,
+            "FAR_normal": 9.01,
+            "Macro_DR": 49.48,
+            "Macro_F1": 48.11
+          },
+          "multi_hyb": {
+            "ACC": 80.15,
+            "PR": 80.34,
+            "DR": 80.15,
+            "F1": 79.64,
+            "FAR": 2.8,
+            "FAR_normal": 6.34,
+            "Macro_DR": 53.48,
+            "Macro_F1": 52.26
+          },
+          "multi_alpha": 0.5066
+        },
+        {
+          "K": 8,
+          "bin_dl": {
+            "ACC": 90.18,
+            "PR": 92.36,
+            "DR": 86.41,
+            "F1": 89.28,
+            "FAR": 6.42,
+            "TP": 13311,
+            "TN": 16043,
+            "FP": 1101,
+            "FN": 2094
+          },
+          "bin_hyb": {
+            "ACC": 91.1,
+            "PR": 91.88,
+            "DR": 89.06,
+            "F1": 90.45,
+            "FAR": 7.07,
+            "TP": 13720,
+            "TN": 15932,
+            "FP": 1212,
+            "FN": 1685
+          },
+          "bin_alpha": 0.1797,
+          "multi_dl": {
+            "ACC": 78.99,
+            "PR": 78.67,
+            "DR": 78.99,
+            "F1": 77.99,
+            "FAR": 3.03,
+            "FAR_normal": 5.65,
+            "Macro_DR": 45.98,
+            "Macro_F1": 46.69
+          },
+          "multi_hyb": {
+            "ACC": 80.0,
+            "PR": 79.51,
+            "DR": 80.0,
+            "F1": 79.33,
+            "FAR": 2.88,
+            "FAR_normal": 5.31,
+            "Macro_DR": 50.62,
+            "Macro_F1": 52.86
+          },
+          "multi_alpha": 0.5661
+        },
+        {
+          "K": 10,
+          "bin_dl": {
+            "ACC": 90.65,
+            "PR": 91.34,
+            "DR": 88.65,
+            "F1": 89.97,
+            "FAR": 7.55,
+            "TP": 10070,
+            "TN": 11686,
+            "FP": 955,
+            "FN": 1289
+          },
+          "bin_hyb": {
+            "ACC": 91.34,
+            "PR": 92.39,
+            "DR": 89.04,
+            "F1": 90.68,
+            "FAR": 6.59,
+            "TP": 10114,
+            "TN": 11808,
+            "FP": 833,
+            "FN": 1245
+          },
+          "bin_alpha": 0.2867,
+          "multi_dl": {
+            "ACC": 79.0,
+            "PR": 78.27,
+            "DR": 79.0,
+            "F1": 77.94,
+            "FAR": 2.96,
+            "FAR_normal": 6.91,
+            "Macro_DR": 46.54,
+            "Macro_F1": 47.18
+          },
+          "multi_hyb": {
+            "ACC": 80.04,
+            "PR": 79.62,
+            "DR": 80.04,
+            "F1": 79.62,
+            "FAR": 2.75,
+            "FAR_normal": 7.41,
+            "Macro_DR": 52.04,
+            "Macro_F1": 51.8
+          },
+          "multi_alpha": 0.6406
+        }
+      ],
+      "per_class_dl": {
+        "2": {
+          "Normal": {
+            "DR": 95.1,
+            "FAR": 16.93,
+            "PR": 86.21,
+            "F1": 90.44,
+            "Support": 12641
+          },
+          "Generic": {
+            "DR": 79.93,
+            "FAR": 0.07,
+            "PR": 98.14,
+            "F1": 88.1,
+            "Support": 1121
+          },
+          "Exploits": {
+            "DR": 85.49,
+            "FAR": 6.37,
+            "PR": 73.13,
+            "F1": 78.83,
+            "Support": 4046
+          },
+          "Fuzzers": {
+            "DR": 36.46,
+            "FAR": 3.15,
+            "PR": 63.1,
+            "F1": 46.22,
+            "Support": 3091
+          },
+          "DoS": {
+            "DR": 1.48,
+            "FAR": 0.15,
+            "PR": 25.53,
+            "F1": 2.8,
+            "Support": 811
+          },
+          "Reconnaissance": {
+            "DR": 61.85,
+            "FAR": 1.02,
+            "PR": 79.84,
+            "F1": 69.7,
+            "Support": 1473
+          },
+          "Analysis": {
+            "DR": 5.67,
+            "FAR": 0.5,
+            "PR": 12.5,
+            "F1": 7.8,
+            "Support": 300
+          },
+          "Backdoor": {
+            "DR": 62.45,
+            "FAR": 3.81,
+            "PR": 16.06,
+            "F1": 25.55,
+            "Support": 277
+          },
+          "Shellcode": {
+            "DR": 46.98,
+            "FAR": 0.51,
+            "PR": 45.29,
+            "F1": 46.12,
+            "Support": 215
+          },
+          "Worms": {
+            "DR": 8.0,
+            "FAR": 0.0,
+            "PR": 100.0,
+            "F1": 14.81,
+            "Support": 25
+          }
+        },
+        "4": {
+          "Normal": {
+            "DR": 93.03,
+            "FAR": 12.89,
+            "PR": 88.93,
+            "F1": 90.93,
+            "Support": 12641
+          },
+          "Generic": {
+            "DR": 79.84,
+            "FAR": 0.04,
+            "PR": 98.9,
+            "F1": 88.35,
+            "Support": 1121
+          },
+          "Exploits": {
+            "DR": 77.68,
+            "FAR": 4.54,
+            "PR": 77.62,
+            "F1": 77.65,
+            "Support": 4046
+          },
+          "Fuzzers": {
+            "DR": 45.65,
+            "FAR": 3.76,
+            "PR": 64.19,
+            "F1": 53.36,
+            "Support": 3091
+          },
+          "DoS": {
+            "DR": 35.88,
+            "FAR": 4.74,
+            "PR": 20.92,
+            "F1": 26.43,
+            "Support": 811
+          },
+          "Reconnaissance": {
+            "DR": 80.65,
+            "FAR": 3.76,
+            "PR": 58.41,
+            "F1": 67.75,
+            "Support": 1473
+          },
+          "Analysis": {
+            "DR": 0.67,
+            "FAR": 0.02,
+            "PR": 33.33,
+            "F1": 1.31,
+            "Support": 300
+          },
+          "Backdoor": {
+            "DR": 4.69,
+            "FAR": 0.05,
+            "PR": 50.0,
+            "F1": 8.58,
+            "Support": 277
+          },
+          "Shellcode": {
+            "DR": 36.74,
+            "FAR": 0.36,
+            "PR": 47.88,
+            "F1": 41.58,
+            "Support": 215
+          },
+          "Worms": {
+            "DR": 4.0,
+            "FAR": 0.0,
+            "PR": 50.0,
+            "F1": 7.41,
+            "Support": 25
+          }
+        },
+        "6": {
+          "Normal": {
+            "DR": 90.99,
+            "FAR": 11.71,
+            "PR": 89.64,
+            "F1": 90.31,
+            "Support": 12641
+          },
+          "Generic": {
+            "DR": 79.21,
+            "FAR": 0.02,
+            "PR": 99.55,
+            "F1": 88.23,
+            "Support": 1121
+          },
+          "Exploits": {
+            "DR": 77.9,
+            "FAR": 4.94,
+            "PR": 76.19,
+            "F1": 77.04,
+            "Support": 4046
+          },
+          "Fuzzers": {
+            "DR": 54.12,
+            "FAR": 5.75,
+            "PR": 58.19,
+            "F1": 56.08,
+            "Support": 3091
+          },
+          "DoS": {
+            "DR": 9.25,
+            "FAR": 0.75,
+            "PR": 30.12,
+            "F1": 14.15,
+            "Support": 811
+          },
+          "Reconnaissance": {
+            "DR": 79.02,
+            "FAR": 3.0,
+            "PR": 63.3,
+            "F1": 70.29,
+            "Support": 1473
+          },
+          "Analysis": {
+            "DR": 50.67,
+            "FAR": 3.2,
+            "PR": 16.7,
+            "F1": 25.12,
+            "Support": 300
+          },
+          "Backdoor": {
+            "DR": 9.03,
+            "FAR": 0.11,
+            "PR": 49.02,
+            "F1": 15.24,
+            "Support": 277
+          },
+          "Shellcode": {
+            "DR": 44.65,
+            "FAR": 0.5,
+            "PR": 44.65,
+            "F1": 44.65,
+            "Support": 215
+          },
+          "Worms": {
+            "DR": 0.0,
+            "FAR": 0.0,
+            "PR": 0.0,
+            "F1": 0.0,
+            "Support": 25
+          }
+        },
+        "8": {
+          "Normal": {
+            "DR": 94.35,
+            "FAR": 14.52,
+            "PR": 87.85,
+            "F1": 90.99,
+            "Support": 17144
+          },
+          "Generic": {
+            "DR": 79.61,
+            "FAR": 0.03,
+            "PR": 99.18,
+            "F1": 88.32,
+            "Support": 1520
+          },
+          "Exploits": {
+            "DR": 84.31,
+            "FAR": 5.5,
+            "PR": 75.66,
+            "F1": 79.75,
+            "Support": 5487
+          },
+          "Fuzzers": {
+            "DR": 42.84,
+            "FAR": 3.09,
+            "PR": 67.24,
+            "F1": 52.34,
+            "Support": 4192
+          },
+          "DoS": {
+            "DR": 30.36,
+            "FAR": 4.76,
+            "PR": 18.23,
+            "F1": 22.78,
+            "Support": 1100
+          },
+          "Reconnaissance": {
+            "DR": 69.57,
+            "FAR": 1.59,
+            "PR": 74.13,
+            "F1": 71.78,
+            "Support": 1998
+          },
+          "Analysis": {
+            "DR": 0.98,
+            "FAR": 0.02,
+            "PR": 33.33,
+            "F1": 1.91,
+            "Support": 407
+          },
+          "Backdoor": {
+            "DR": 6.91,
+            "FAR": 0.17,
+            "PR": 31.71,
+            "F1": 11.35,
+            "Support": 376
+          },
+          "Shellcode": {
+            "DR": 50.86,
+            "FAR": 0.56,
+            "PR": 44.85,
+            "F1": 47.67,
+            "Support": 291
+          },
+          "Worms": {
+            "DR": 0.0,
+            "FAR": 0.0,
+            "PR": 0.0,
+            "F1": 0.0,
+            "Support": 34
+          }
+        },
+        "10": {
+          "Normal": {
+            "DR": 93.09,
+            "FAR": 12.73,
+            "PR": 89.06,
+            "F1": 91.03,
+            "Support": 12641
+          },
+          "Generic": {
+            "DR": 79.66,
+            "FAR": 0.06,
+            "PR": 98.46,
+            "F1": 88.07,
+            "Support": 1121
+          },
+          "Exploits": {
+            "DR": 80.99,
+            "FAR": 4.77,
+            "PR": 77.49,
+            "F1": 79.2,
+            "Support": 4046
+          },
+          "Fuzzers": {
+            "DR": 51.05,
+            "FAR": 6.62,
+            "PR": 53.27,
+            "F1": 52.14,
+            "Support": 3091
+          },
+          "DoS": {
+            "DR": 15.17,
+            "FAR": 1.99,
+            "PR": 21.06,
+            "F1": 17.63,
+            "Support": 811
+          },
+          "Reconnaissance": {
+            "DR": 79.36,
+            "FAR": 2.37,
+            "PR": 68.68,
+            "F1": 73.64,
+            "Support": 1473
+          },
+          "Analysis": {
+            "DR": 3.67,
+            "FAR": 0.0,
+            "PR": 100.0,
+            "F1": 7.07,
+            "Support": 300
+          },
+          "Backdoor": {
+            "DR": 12.64,
+            "FAR": 0.47,
+            "PR": 23.97,
+            "F1": 16.55,
+            "Support": 277
+          },
+          "Shellcode": {
+            "DR": 49.77,
+            "FAR": 0.58,
+            "PR": 43.5,
+            "F1": 46.42,
+            "Support": 215
+          },
+          "Worms": {
+            "DR": 0.0,
+            "FAR": 0.0,
+            "PR": 0.0,
+            "F1": 0.0,
+            "Support": 25
+          }
+        }
+      },
+      "per_class_hybrid": {
+        "2": {
+          "Normal": {
+            "DR": 94.06,
+            "FAR": 13.21,
+            "PR": 88.79,
+            "F1": 91.35,
+            "Support": 12641
+          },
+          "Generic": {
+            "DR": 81.62,
+            "FAR": 0.08,
+            "PR": 97.97,
+            "F1": 89.05,
+            "Support": 1121
+          },
+          "Exploits": {
+            "DR": 84.78,
+            "FAR": 5.03,
+            "PR": 77.36,
+            "F1": 80.9,
+            "Support": 4046
+          },
+          "Fuzzers": {
+            "DR": 50.02,
+            "FAR": 4.02,
+            "PR": 64.77,
+            "F1": 56.44,
+            "Support": 3091
+          },
+          "DoS": {
+            "DR": 8.26,
+            "FAR": 0.5,
+            "PR": 36.61,
+            "F1": 13.48,
+            "Support": 811
+          },
+          "Reconnaissance": {
+            "DR": 71.35,
+            "FAR": 0.81,
+            "PR": 85.24,
+            "F1": 77.68,
+            "Support": 1473
+          },
+          "Analysis": {
+            "DR": 28.0,
+            "FAR": 1.83,
+            "PR": 16.22,
+            "F1": 20.54,
+            "Support": 300
+          },
+          "Backdoor": {
+            "DR": 41.88,
+            "FAR": 2.28,
+            "PR": 17.66,
+            "F1": 24.84,
+            "Support": 277
+          },
+          "Shellcode": {
+            "DR": 61.86,
+            "FAR": 0.53,
+            "PR": 51.55,
+            "F1": 56.24,
+            "Support": 215
+          },
+          "Worms": {
+            "DR": 8.0,
+            "FAR": 0.01,
+            "PR": 40.0,
+            "F1": 13.33,
+            "Support": 25
+          }
+        },
+        "4": {
+          "Normal": {
+            "DR": 94.02,
+            "FAR": 12.62,
+            "PR": 89.24,
+            "F1": 91.57,
+            "Support": 12641
+          },
+          "Generic": {
+            "DR": 81.89,
+            "FAR": 0.08,
+            "PR": 97.97,
+            "F1": 89.21,
+            "Support": 1121
+          },
+          "Exploits": {
+            "DR": 83.44,
+            "FAR": 4.6,
+            "PR": 78.62,
+            "F1": 80.96,
+            "Support": 4046
+          },
+          "Fuzzers": {
+            "DR": 50.18,
+            "FAR": 3.72,
+            "PR": 66.62,
+            "F1": 57.24,
+            "Support": 3091
+          },
+          "DoS": {
+            "DR": 20.96,
+            "FAR": 1.95,
+            "PR": 27.33,
+            "F1": 23.73,
+            "Support": 811
+          },
+          "Reconnaissance": {
+            "DR": 76.65,
+            "FAR": 1.9,
+            "PR": 72.46,
+            "F1": 74.5,
+            "Support": 1473
+          },
+          "Analysis": {
+            "DR": 26.33,
+            "FAR": 1.82,
+            "PR": 15.49,
+            "F1": 19.51,
+            "Support": 300
+          },
+          "Backdoor": {
+            "DR": 17.33,
+            "FAR": 0.75,
+            "PR": 21.24,
+            "F1": 19.09,
+            "Support": 277
+          },
+          "Shellcode": {
+            "DR": 50.7,
+            "FAR": 0.39,
+            "PR": 53.96,
+            "F1": 52.28,
+            "Support": 215
+          },
+          "Worms": {
+            "DR": 8.0,
+            "FAR": 0.01,
+            "PR": 40.0,
+            "F1": 13.33,
+            "Support": 25
+          }
+        },
+        "6": {
+          "Normal": {
+            "DR": 93.66,
+            "FAR": 12.78,
+            "PR": 89.08,
+            "F1": 91.31,
+            "Support": 12641
+          },
+          "Generic": {
+            "DR": 82.69,
+            "FAR": 0.08,
+            "PR": 97.99,
+            "F1": 89.7,
+            "Support": 1121
+          },
+          "Exploits": {
+            "DR": 81.81,
+            "FAR": 4.04,
+            "PR": 80.42,
+            "F1": 81.11,
+            "Support": 4046
+          },
+          "Fuzzers": {
+            "DR": 52.02,
+            "FAR": 4.24,
+            "PR": 64.47,
+            "F1": 57.58,
+            "Support": 3091
+          },
+          "DoS": {
+            "DR": 10.85,
+            "FAR": 0.64,
+            "PR": 37.13,
+            "F1": 16.79,
+            "Support": 811
+          },
+          "Reconnaissance": {
+            "DR": 75.56,
+            "FAR": 1.64,
+            "PR": 75.05,
+            "F1": 75.3,
+            "Support": 1473
+          },
+          "Analysis": {
+            "DR": 62.67,
+            "FAR": 3.76,
+            "PR": 17.44,
+            "F1": 27.29,
+            "Support": 300
+          },
+          "Backdoor": {
+            "DR": 14.8,
+            "FAR": 0.39,
+            "PR": 30.83,
+            "F1": 20.0,
+            "Support": 277
+          },
+          "Shellcode": {
+            "DR": 56.74,
+            "FAR": 0.41,
+            "PR": 55.45,
+            "F1": 56.09,
+            "Support": 215
+          },
+          "Worms": {
+            "DR": 4.0,
+            "FAR": 0.0,
+            "PR": 50.0,
+            "F1": 7.41,
+            "Support": 25
+          }
+        },
+        "8": {
+          "Normal": {
+            "DR": 94.69,
+            "FAR": 13.94,
+            "PR": 88.32,
+            "F1": 91.39,
+            "Support": 17144
+          },
+          "Generic": {
+            "DR": 82.63,
+            "FAR": 0.08,
+            "PR": 97.97,
+            "F1": 89.65,
+            "Support": 1520
+          },
+          "Exploits": {
+            "DR": 84.75,
+            "FAR": 4.83,
+            "PR": 78.06,
+            "F1": 81.27,
+            "Support": 5487
+          },
+          "Fuzzers": {
+            "DR": 46.78,
+            "FAR": 3.04,
+            "PR": 69.47,
+            "F1": 55.91,
+            "Support": 4192
+          },
+          "DoS": {
+            "DR": 24.27,
+            "FAR": 3.12,
+            "PR": 21.41,
+            "F1": 22.75,
+            "Support": 1100
+          },
+          "Reconnaissance": {
+            "DR": 70.22,
+            "FAR": 1.4,
+            "PR": 76.58,
+            "F1": 73.26,
+            "Support": 1998
+          },
+          "Analysis": {
+            "DR": 9.34,
+            "FAR": 1.05,
+            "PR": 10.16,
+            "F1": 9.73,
+            "Support": 407
+          },
+          "Backdoor": {
+            "DR": 13.83,
+            "FAR": 0.88,
+            "PR": 15.48,
+            "F1": 14.61,
+            "Support": 376
+          },
+          "Shellcode": {
+            "DR": 59.11,
+            "FAR": 0.42,
+            "PR": 55.84,
+            "F1": 57.43,
+            "Support": 291
+          },
+          "Worms": {
+            "DR": 20.59,
+            "FAR": 0.01,
+            "PR": 77.78,
+            "F1": 32.56,
+            "Support": 34
+          }
+        },
+        "10": {
+          "Normal": {
+            "DR": 92.59,
+            "FAR": 11.24,
+            "PR": 90.16,
+            "F1": 91.36,
+            "Support": 12641
+          },
+          "Generic": {
+            "DR": 82.07,
+            "FAR": 0.07,
+            "PR": 98.29,
+            "F1": 89.45,
+            "Support": 1121
+          },
+          "Exploits": {
+            "DR": 82.6,
+            "FAR": 4.5,
+            "PR": 78.82,
+            "F1": 80.67,
+            "Support": 4046
+          },
+          "Fuzzers": {
+            "DR": 55.29,
+            "FAR": 5.2,
+            "PR": 61.1,
+            "F1": 58.05,
+            "Support": 3091
+          },
+          "DoS": {
+            "DR": 12.08,
+            "FAR": 1.13,
+            "PR": 27.15,
+            "F1": 16.72,
+            "Support": 811
+          },
+          "Reconnaissance": {
+            "DR": 78.14,
+            "FAR": 1.83,
+            "PR": 73.59,
+            "F1": 75.8,
+            "Support": 1473
+          },
+          "Analysis": {
+            "DR": 25.0,
+            "FAR": 1.61,
+            "PR": 16.41,
+            "F1": 19.82,
+            "Support": 300
+          },
+          "Backdoor": {
+            "DR": 31.41,
+            "FAR": 1.4,
+            "PR": 20.76,
+            "F1": 25.0,
+            "Support": 277
+          },
+          "Shellcode": {
+            "DR": 57.21,
+            "FAR": 0.5,
+            "PR": 50.62,
+            "F1": 53.71,
+            "Support": 215
+          },
+          "Worms": {
+            "DR": 4.0,
+            "FAR": 0.0,
+            "PR": 50.0,
+            "F1": 7.41,
+            "Support": 25
+          }
+        }
+      },
+      "confusion_k8": {
+        "classes": [
+          "Normal",
+          "Generic",
+          "Exploits",
+          "Fuzzers",
+          "DoS",
+          "Reconnaissance",
+          "Analysis",
+          "Backdoor",
+          "Shellcode",
+          "Worms"
+        ],
+        "cm_cnn_lstm": [
+          [
+            16176,
+            0,
+            198,
+            592,
+            1,
+            132,
+            0,
+            15,
+            30,
+            0
+          ],
+          [
+            14,
+            1210,
+            169,
+            43,
+            71,
+            7,
+            1,
+            1,
+            4,
+            0
+          ],
+          [
+            200,
+            6,
+            4626,
+            152,
+            337,
+            103,
+            1,
+            12,
+            50,
+            0
+          ],
+          [
+            1858,
+            0,
+            109,
+            1796,
+            278,
+            106,
+            0,
+            9,
+            36,
+            0
+          ],
+          [
+            33,
+            2,
+            595,
+            44,
+            334,
+            42,
+            4,
+            9,
+            37,
+            0
+          ],
+          [
+            28,
+            1,
+            251,
+            18,
+            287,
+            1390,
+            0,
+            8,
+            15,
+            0
+          ],
+          [
+            64,
+            0,
+            47,
+            3,
+            266,
+            17,
+            4,
+            2,
+            4,
+            0
+          ],
+          [
+            1,
+            0,
+            63,
+            10,
+            258,
+            11,
+            1,
+            26,
+            6,
+            0
+          ],
+          [
+            35,
+            0,
+            29,
+            11,
+            0,
+            67,
+            1,
+            0,
+            148,
+            0
+          ],
+          [
+            4,
+            1,
+            27,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "cm_hybrid": [
+          [
+            16234,
+            1,
+            187,
+            613,
+            1,
+            89,
+            1,
+            0,
+            18,
+            0
+          ],
+          [
+            12,
+            1256,
+            156,
+            20,
+            47,
+            5,
+            9,
+            11,
+            4,
+            0
+          ],
+          [
+            179,
+            16,
+            4650,
+            110,
+            216,
+            143,
+            71,
+            56,
+            44,
+            2
+          ],
+          [
+            1775,
+            1,
+            79,
+            1961,
+            166,
+            72,
+            63,
+            57,
+            18,
+            0
+          ],
+          [
+            31,
+            3,
+            537,
+            46,
+            267,
+            46,
+            67,
+            66,
+            37,
+            0
+          ],
+          [
+            53,
+            1,
+            209,
+            25,
+            199,
+            1403,
+            56,
+            47,
+            5,
+            0
+          ],
+          [
+            64,
+            0,
+            46,
+            11,
+            182,
+            15,
+            38,
+            47,
+            4,
+            0
+          ],
+          [
+            0,
+            1,
+            49,
+            19,
+            169,
+            11,
+            69,
+            52,
+            6,
+            0
+          ],
+          [
+            30,
+            1,
+            24,
+            16,
+            0,
+            48,
+            0,
+            0,
+            172,
+            0
+          ],
+          [
+            3,
+            2,
+            20,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ]
+        ],
+        "per_class_cnn_lstm": {
+          "Normal": {
+            "DR": 94.35,
+            "FAR": 14.52,
+            "PR": 87.85,
+            "F1": 90.99,
+            "Support": 17144
+          },
+          "Generic": {
+            "DR": 79.61,
+            "FAR": 0.03,
+            "PR": 99.18,
+            "F1": 88.32,
+            "Support": 1520
+          },
+          "Exploits": {
+            "DR": 84.31,
+            "FAR": 5.5,
+            "PR": 75.66,
+            "F1": 79.75,
+            "Support": 5487
+          },
+          "Fuzzers": {
+            "DR": 42.84,
+            "FAR": 3.09,
+            "PR": 67.24,
+            "F1": 52.34,
+            "Support": 4192
+          },
+          "DoS": {
+            "DR": 30.36,
+            "FAR": 4.76,
+            "PR": 18.23,
+            "F1": 22.78,
+            "Support": 1100
+          },
+          "Reconnaissance": {
+            "DR": 69.57,
+            "FAR": 1.59,
+            "PR": 74.13,
+            "F1": 71.78,
+            "Support": 1998
+          },
+          "Analysis": {
+            "DR": 0.98,
+            "FAR": 0.02,
+            "PR": 33.33,
+            "F1": 1.91,
+            "Support": 407
+          },
+          "Backdoor": {
+            "DR": 6.91,
+            "FAR": 0.17,
+            "PR": 31.71,
+            "F1": 11.35,
+            "Support": 376
+          },
+          "Shellcode": {
+            "DR": 50.86,
+            "FAR": 0.56,
+            "PR": 44.85,
+            "F1": 47.67,
+            "Support": 291
+          },
+          "Worms": {
+            "DR": 0.0,
+            "FAR": 0.0,
+            "PR": 0.0,
+            "F1": 0.0,
+            "Support": 34
+          }
+        },
+        "per_class_hybrid": {
+          "Normal": {
+            "DR": 94.69,
+            "FAR": 13.94,
+            "PR": 88.32,
+            "F1": 91.39,
+            "Support": 17144
+          },
+          "Generic": {
+            "DR": 82.63,
+            "FAR": 0.08,
+            "PR": 97.97,
+            "F1": 89.65,
+            "Support": 1520
+          },
+          "Exploits": {
+            "DR": 84.75,
+            "FAR": 4.83,
+            "PR": 78.06,
+            "F1": 81.27,
+            "Support": 5487
+          },
+          "Fuzzers": {
+            "DR": 46.78,
+            "FAR": 3.04,
+            "PR": 69.47,
+            "F1": 55.91,
+            "Support": 4192
+          },
+          "DoS": {
+            "DR": 24.27,
+            "FAR": 3.12,
+            "PR": 21.41,
+            "F1": 22.75,
+            "Support": 1100
+          },
+          "Reconnaissance": {
+            "DR": 70.22,
+            "FAR": 1.4,
+            "PR": 76.58,
+            "F1": 73.26,
+            "Support": 1998
+          },
+          "Analysis": {
+            "DR": 9.34,
+            "FAR": 1.05,
+            "PR": 10.16,
+            "F1": 9.73,
+            "Support": 407
+          },
+          "Backdoor": {
+            "DR": 13.83,
+            "FAR": 0.88,
+            "PR": 15.48,
+            "F1": 14.61,
+            "Support": 376
+          },
+          "Shellcode": {
+            "DR": 59.11,
+            "FAR": 0.42,
+            "PR": 55.84,
+            "F1": 57.43,
+            "Support": 291
+          },
+          "Worms": {
+            "DR": 20.59,
+            "FAR": 0.01,
+            "PR": 77.78,
+            "F1": 32.56,
+            "Support": 34
+          }
+        },
+        "fusion_beta": [
+          0.3214,
+          1.1807,
+          -0.974,
+          0.4914,
+          0.0085,
+          -0.7799
+        ],
+        "normal_bias": 1.06
+      },
+      "rules_catalog": [
+        {
+          "id": "R_UNSW_0",
+          "layer": "Protocole Métier",
+          "class": "Normal",
+          "precision": 1.0,
+          "support": 38975,
+          "rule": "SI sttl <= 64 ET 0 < dttl <= 64 ET ct_state_ttl == 0 ALORS Normal (handshake équilibré)"
+        },
+        {
+          "id": "R_UNSW_EXP",
+          "layer": "Protocole Métier",
+          "class": "Exploits",
+          "precision": 0.6366,
+          "support": 16546,
+          "rule": "SI sttl == 62 ET sbytes > 500 ET dbytes > 0 ALORS Exploits (charge utile asymétrique)"
+        },
+        {
+          "id": "R_UNSW_S1",
+          "layer": "Clause Symbolique",
+          "class": "Normal",
+          "precision": 1.0,
+          "support": 39558,
+          "rule": "SI sttl <= 61 ET sinpkt > 0.0005 ALORS Normal"
+        },
+        {
+          "id": "R_UNSW_S2",
+          "layer": "Clause Symbolique",
+          "class": "Normal",
+          "precision": 1.0,
+          "support": 3163,
+          "rule": "SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst > 1.5 ET ct_dst_sport_ltm <= 2.5 ET ct_state_ttl > 2.5 ET ... ALORS Normal"
+        },
+        {
+          "id": "R_UNSW_S3",
+          "layer": "Clause Symbolique",
+          "class": "Generic",
+          "precision": 1.0,
+          "support": 3822,
+          "rule": "SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst > 1.5 ET ct_dst_sport_ltm > 2.5 ET sbytes <= 117 ET ... ALORS Generic"
+        },
+        {
+          "id": "R_UNSW_S4",
+          "layer": "Clause Symbolique",
+          "class": "Generic",
+          "precision": 1.0,
+          "support": 417,
+          "rule": "SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst > 1.5 ET ct_dst_sport_ltm <= 2.5 ET ct_state_ttl <= 2.5 ET ... ALORS Generic"
+        },
+        {
+          "id": "R_UNSW_S5",
+          "layer": "Clause Symbolique",
+          "class": "Exploits",
+          "precision": 1.0,
+          "support": 267,
+          "rule": "SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst <= 1.5 ET sbytes <= 565 ET sbytes <= 563 ET ... ALORS Exploits"
+        },
+        {
+          "id": "R_UNSW_S6",
+          "layer": "Clause Symbolique",
+          "class": "Exploits",
+          "precision": 1.0,
+          "support": 70,
+          "rule": "SI sttl > 61 ET dbytes > 1.43e+03 ET sttl <= 158 ET dmean > 43.5 ET sloss <= 5.5 ET ... ALORS Exploits"
+        },
+        {
+          "id": "R_UNSW_S7",
+          "layer": "Clause Symbolique",
+          "class": "Fuzzers",
+          "precision": 1.0,
+          "support": 53,
+          "rule": "SI sttl > 61 ET dbytes > 1.43e+03 ET sttl > 158 ET dmean <= 98 ET dinpkt > 1.11e+03 ALORS Fuzzers"
+        },
+        {
+          "id": "R_UNSW_S8",
+          "layer": "Clause Symbolique",
+          "class": "Fuzzers",
+          "precision": 1.0,
+          "support": 43,
+          "rule": "SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst > 1.5 ET ct_dst_sport_ltm <= 2.5 ET ct_state_ttl <= 2.5 ET ... ALORS Fuzzers"
+        },
+        {
+          "id": "R_UNSW_S9",
+          "layer": "Clause Symbolique",
+          "class": "DoS",
+          "precision": 1.0,
+          "support": 107,
+          "rule": "SI sttl > 61 ET dbytes > 1.43e+03 ET sttl > 158 ET dmean <= 98 ET dinpkt <= 1.11e+03 ET ... ALORS DoS"
+        },
+        {
+          "id": "R_UNSW_S10",
+          "layer": "Clause Symbolique",
+          "class": "DoS",
+          "precision": 1.0,
+          "support": 28,
+          "rule": "SI sttl > 61 ET dbytes > 1.43e+03 ET sttl <= 158 ET dmean <= 43.5 ET dur <= 3.38 ALORS DoS"
+        },
+        {
+          "id": "R_UNSW_S11",
+          "layer": "Clause Symbolique",
+          "class": "Reconnaissance",
+          "precision": 1.0,
+          "support": 2298,
+          "rule": "SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst <= 1.5 ET sbytes <= 565 ET sbytes > 563 ET ... ALORS Reconnaissance"
+        },
+        {
+          "id": "R_UNSW_S12",
+          "layer": "Clause Symbolique",
+          "class": "Reconnaissance",
+          "precision": 1.0,
+          "support": 448,
+          "rule": "SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst <= 1.5 ET sbytes <= 565 ET sbytes <= 563 ET ... ALORS Reconnaissance"
+        },
+        {
+          "id": "R_UNSW_S13",
+          "layer": "Clause Symbolique",
+          "class": "Analysis",
+          "precision": 1.0,
+          "support": 17,
+          "rule": "SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst > 1.5 ET ct_dst_sport_ltm <= 2.5 ET ct_state_ttl <= 2.5 ET ... ALORS Analysis"
+        },
+        {
+          "id": "R_UNSW_S14",
+          "layer": "Clause Symbolique",
+          "class": "Backdoor",
+          "precision": 0.9552,
+          "support": 67,
+          "rule": "SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst <= 1.5 ET sbytes <= 565 ET sbytes <= 563 ET ... ALORS Backdoor"
+        },
+        {
+          "id": "R_UNSW_S15",
+          "layer": "Clause Symbolique",
+          "class": "Shellcode",
+          "precision": 0.875,
+          "support": 24,
+          "rule": "SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst <= 1.5 ET sbytes > 565 ET service <= 4 ET ... ALORS Shellcode"
+        },
+        {
+          "id": "R_UNSW_S16",
+          "layer": "Clause Symbolique",
+          "class": "Shellcode",
+          "precision": 0.875,
+          "support": 16,
+          "rule": "SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst <= 1.5 ET sbytes <= 565 ET sbytes <= 563 ET ... ALORS Shellcode"
+        },
+        {
+          "id": "R_UNSW_S17",
+          "layer": "Clause Symbolique",
+          "class": "Worms",
+          "precision": 0.8667,
+          "support": 15,
+          "rule": "SI sttl > 61 ET dbytes > 1.43e+03 ET sttl > 158 ET dmean > 98 ET dbytes > 5.63e+03 ET ... ALORS Worms"
+        }
+      ]
+    },
+    "wsn_ds": {
+      "kfold_table": [
+        {
+          "K": 2,
+          "bin_dl": {
+            "ACC": 99.39,
+            "PR": 97.21,
+            "DR": 96.12,
+            "F1": 96.66,
+            "FAR": 0.28,
+            "TP": 2128,
+            "TN": 21725,
+            "FP": 61,
+            "FN": 86
+          },
+          "bin_hyb": {
+            "ACC": 99.48,
+            "PR": 97.59,
+            "DR": 96.75,
+            "F1": 97.16,
+            "FAR": 0.24,
+            "TP": 2142,
+            "TN": 21733,
+            "FP": 53,
+            "FN": 72
+          },
+          "bin_alpha": 0.3861,
+          "multi_dl": {
+            "ACC": 97.64,
+            "PR": 98.05,
+            "DR": 97.64,
+            "F1": 97.53,
+            "FAR": 1.38,
+            "FAR_normal": 0.31,
+            "Macro_DR": 87.41,
+            "Macro_F1": 85.75
+          },
+          "multi_hyb": {
+            "ACC": 99.39,
+            "PR": 99.41,
+            "DR": 99.39,
+            "F1": 99.39,
+            "FAR": 0.57,
+            "FAR_normal": 0.28,
+            "Macro_DR": 96.95,
+            "Macro_F1": 96.24
+          },
+          "multi_alpha": 0.1171
+        },
+        {
+          "K": 4,
+          "bin_dl": {
+            "ACC": 99.36,
+            "PR": 97.07,
+            "DR": 95.93,
+            "F1": 96.5,
+            "FAR": 0.29,
+            "TP": 2124,
+            "TN": 21722,
+            "FP": 64,
+            "FN": 90
+          },
+          "bin_hyb": {
+            "ACC": 99.48,
+            "PR": 97.24,
+            "DR": 97.11,
+            "F1": 97.18,
+            "FAR": 0.28,
+            "TP": 2150,
+            "TN": 21725,
+            "FP": 61,
+            "FN": 64
+          },
+          "bin_alpha": 0.451,
+          "multi_dl": {
+            "ACC": 97.72,
+            "PR": 98.25,
+            "DR": 97.72,
+            "F1": 97.58,
+            "FAR": 1.54,
+            "FAR_normal": 0.19,
+            "Macro_DR": 87.62,
+            "Macro_F1": 86.13
+          },
+          "multi_hyb": {
+            "ACC": 99.36,
+            "PR": 99.38,
+            "DR": 99.36,
+            "F1": 99.36,
+            "FAR": 0.66,
+            "FAR_normal": 0.26,
+            "Macro_DR": 96.72,
+            "Macro_F1": 96.15
+          },
+          "multi_alpha": 0.1241
+        },
+        {
+          "K": 6,
+          "bin_dl": {
+            "ACC": 98.83,
+            "PR": 89.79,
+            "DR": 98.55,
+            "F1": 93.97,
+            "FAR": 1.14,
+            "TP": 2182,
+            "TN": 21538,
+            "FP": 248,
+            "FN": 32
+          },
+          "bin_hyb": {
+            "ACC": 99.52,
+            "PR": 96.92,
+            "DR": 97.92,
+            "F1": 97.42,
+            "FAR": 0.32,
+            "TP": 2168,
+            "TN": 21717,
+            "FP": 69,
+            "FN": 46
+          },
+          "bin_alpha": 0.1702,
+          "multi_dl": {
+            "ACC": 98.02,
+            "PR": 98.49,
+            "DR": 98.02,
+            "F1": 97.98,
+            "FAR": 0.78,
+            "FAR_normal": 0.3,
+            "Macro_DR": 90.09,
+            "Macro_F1": 87.79
+          },
+          "multi_hyb": {
+            "ACC": 99.46,
+            "PR": 99.48,
+            "DR": 99.46,
+            "F1": 99.46,
+            "FAR": 0.49,
+            "FAR_normal": 0.25,
+            "Macro_DR": 97.22,
+            "Macro_F1": 96.49
+          },
+          "multi_alpha": 0.1409
+        },
+        {
+          "K": 8,
+          "bin_dl": {
+            "ACC": 99.64,
+            "PR": 98.4,
+            "DR": 97.66,
+            "F1": 98.03,
+            "FAR": 0.16,
+            "TP": 6592,
+            "TN": 66301,
+            "FP": 107,
+            "FN": 158
+          },
+          "bin_hyb": {
+            "ACC": 99.68,
+            "PR": 98.56,
+            "DR": 98.01,
+            "F1": 98.28,
+            "FAR": 0.15,
+            "TP": 6616,
+            "TN": 66311,
+            "FP": 97,
+            "FN": 134
+          },
+          "bin_alpha": 0.568,
+          "multi_dl": {
+            "ACC": 97.97,
+            "PR": 98.45,
+            "DR": 97.97,
+            "F1": 97.76,
+            "FAR": 0.76,
+            "FAR_normal": 0.14,
+            "Macro_DR": 85.77,
+            "Macro_F1": 85.3
+          },
+          "multi_hyb": {
+            "ACC": 99.56,
+            "PR": 99.57,
+            "DR": 99.56,
+            "F1": 99.56,
+            "FAR": 0.41,
+            "FAR_normal": 0.19,
+            "Macro_DR": 97.55,
+            "Macro_F1": 97.16
+          },
+          "multi_alpha": 0.1528
+        },
+        {
+          "K": 10,
+          "bin_dl": {
+            "ACC": 99.53,
+            "PR": 97.21,
+            "DR": 97.7,
+            "F1": 97.45,
+            "FAR": 0.28,
+            "TP": 2163,
+            "TN": 21724,
+            "FP": 62,
+            "FN": 51
+          },
+          "bin_hyb": {
+            "ACC": 99.57,
+            "PR": 97.35,
+            "DR": 97.97,
+            "F1": 97.66,
+            "FAR": 0.27,
+            "TP": 2169,
+            "TN": 21727,
+            "FP": 59,
+            "FN": 45
+          },
+          "bin_alpha": 0.6634,
+          "multi_dl": {
+            "ACC": 97.85,
+            "PR": 98.33,
+            "DR": 97.85,
+            "F1": 97.75,
+            "FAR": 1.21,
+            "FAR_normal": 0.26,
+            "Macro_DR": 88.97,
+            "Macro_F1": 87.01
+          },
+          "multi_hyb": {
+            "ACC": 99.38,
+            "PR": 99.4,
+            "DR": 99.38,
+            "F1": 99.38,
+            "FAR": 0.58,
+            "FAR_normal": 0.28,
+            "Macro_DR": 96.96,
+            "Macro_F1": 96.2
+          },
+          "multi_alpha": 0.1334
+        }
+      ],
+      "per_class_dl": {
+        "2": {
+          "Normal": {
+            "DR": 99.69,
+            "FAR": 4.92,
+            "PR": 99.5,
+            "F1": 99.6,
+            "Support": 21786
+          },
+          "Flooding": {
+            "DR": 98.55,
+            "FAR": 0.13,
+            "PR": 87.18,
+            "F1": 92.52,
+            "Support": 207
+          },
+          "TDMA": {
+            "DR": 86.9,
+            "FAR": 0.0,
+            "PR": 99.74,
+            "F1": 92.87,
+            "Support": 435
+          },
+          "Grayhole": {
+            "DR": 51.92,
+            "FAR": 0.23,
+            "PR": 89.77,
+            "F1": 65.79,
+            "Support": 913
+          },
+          "Blackhole": {
+            "DR": 100.0,
+            "FAR": 1.59,
+            "PR": 63.92,
+            "F1": 77.99,
+            "Support": 659
+          }
+        },
+        "4": {
+          "Normal": {
+            "DR": 99.81,
+            "FAR": 5.92,
+            "PR": 99.4,
+            "F1": 99.6,
+            "Support": 21786
+          },
+          "Flooding": {
+            "DR": 99.52,
+            "FAR": 0.13,
+            "PR": 87.29,
+            "F1": 93.0,
+            "Support": 207
+          },
+          "TDMA": {
+            "DR": 88.51,
+            "FAR": 0.0,
+            "PR": 99.74,
+            "F1": 93.79,
+            "Support": 435
+          },
+          "Grayhole": {
+            "DR": 50.27,
+            "FAR": 0.06,
+            "PR": 97.25,
+            "F1": 66.28,
+            "Support": 913
+          },
+          "Blackhole": {
+            "DR": 100.0,
+            "FAR": 1.59,
+            "PR": 63.92,
+            "F1": 77.99,
+            "Support": 659
+          }
+        },
+        "6": {
+          "Normal": {
+            "DR": 99.7,
+            "FAR": 2.03,
+            "PR": 99.79,
+            "F1": 99.75,
+            "Support": 21786
+          },
+          "Flooding": {
+            "DR": 100.0,
+            "FAR": 0.13,
+            "PR": 87.34,
+            "F1": 93.24,
+            "Support": 207
+          },
+          "TDMA": {
+            "DR": 91.95,
+            "FAR": 0.03,
+            "PR": 98.28,
+            "F1": 95.01,
+            "Support": 435
+          },
+          "Grayhole": {
+            "DR": 58.82,
+            "FAR": 0.13,
+            "PR": 94.71,
+            "F1": 72.57,
+            "Support": 913
+          },
+          "Blackhole": {
+            "DR": 100.0,
+            "FAR": 1.56,
+            "PR": 64.42,
+            "F1": 78.36,
+            "Support": 659
+          }
+        },
+        "8": {
+          "Normal": {
+            "DR": 99.86,
+            "FAR": 1.87,
+            "PR": 99.81,
+            "F1": 99.84,
+            "Support": 66408
+          },
+          "Flooding": {
+            "DR": 99.68,
+            "FAR": 0.09,
+            "PR": 90.76,
+            "F1": 95.02,
+            "Support": 631
+          },
+          "TDMA": {
+            "DR": 92.99,
+            "FAR": 0.0,
+            "PR": 99.84,
+            "F1": 96.29,
+            "Support": 1327
+          },
+          "Grayhole": {
+            "DR": 97.99,
+            "FAR": 1.8,
+            "PR": 68.27,
+            "F1": 80.47,
+            "Support": 2782
+          },
+          "Blackhole": {
+            "DR": 38.31,
+            "FAR": 0.04,
+            "PR": 96.86,
+            "F1": 54.9,
+            "Support": 2010
+          }
+        },
+        "10": {
+          "Normal": {
+            "DR": 99.74,
+            "FAR": 4.25,
+            "PR": 99.57,
+            "F1": 99.65,
+            "Support": 21786
+          },
+          "Flooding": {
+            "DR": 99.03,
+            "FAR": 0.13,
+            "PR": 87.23,
+            "F1": 92.76,
+            "Support": 207
+          },
+          "TDMA": {
+            "DR": 92.64,
+            "FAR": 0.01,
+            "PR": 99.26,
+            "F1": 95.84,
+            "Support": 435
+          },
+          "Grayhole": {
+            "DR": 53.45,
+            "FAR": 0.1,
+            "PR": 95.5,
+            "F1": 68.54,
+            "Support": 913
+          },
+          "Blackhole": {
+            "DR": 100.0,
+            "FAR": 1.57,
+            "PR": 64.29,
+            "F1": 78.27,
+            "Support": 659
+          }
+        }
+      },
+      "per_class_hybrid": {
+        "2": {
+          "Normal": {
+            "DR": 99.72,
+            "FAR": 2.44,
+            "PR": 99.75,
+            "F1": 99.73,
+            "Support": 21786
+          },
+          "Flooding": {
+            "DR": 100.0,
+            "FAR": 0.13,
+            "PR": 87.34,
+            "F1": 93.24,
+            "Support": 207
+          },
+          "TDMA": {
+            "DR": 90.11,
+            "FAR": 0.01,
+            "PR": 99.49,
+            "F1": 94.57,
+            "Support": 435
+          },
+          "Grayhole": {
+            "DR": 96.6,
+            "FAR": 0.16,
+            "PR": 95.97,
+            "F1": 96.29,
+            "Support": 913
+          },
+          "Blackhole": {
+            "DR": 98.33,
+            "FAR": 0.1,
+            "PR": 96.43,
+            "F1": 97.37,
+            "Support": 659
+          }
+        },
+        "4": {
+          "Normal": {
+            "DR": 99.74,
+            "FAR": 2.89,
+            "PR": 99.71,
+            "F1": 99.72,
+            "Support": 21786
+          },
+          "Flooding": {
+            "DR": 100.0,
+            "FAR": 0.13,
+            "PR": 87.34,
+            "F1": 93.24,
+            "Support": 207
+          },
+          "TDMA": {
+            "DR": 90.34,
+            "FAR": 0.0,
+            "PR": 100.0,
+            "F1": 94.93,
+            "Support": 435
+          },
+          "Grayhole": {
+            "DR": 94.74,
+            "FAR": 0.13,
+            "PR": 96.54,
+            "F1": 95.63,
+            "Support": 913
+          },
+          "Blackhole": {
+            "DR": 98.79,
+            "FAR": 0.12,
+            "PR": 95.74,
+            "F1": 97.24,
+            "Support": 659
+          }
+        },
+        "6": {
+          "Normal": {
+            "DR": 99.75,
+            "FAR": 2.08,
+            "PR": 99.79,
+            "F1": 99.77,
+            "Support": 21786
+          },
+          "Flooding": {
+            "DR": 100.0,
+            "FAR": 0.13,
+            "PR": 87.34,
+            "F1": 93.24,
+            "Support": 207
+          },
+          "TDMA": {
+            "DR": 90.11,
+            "FAR": 0.0,
+            "PR": 99.75,
+            "F1": 94.69,
+            "Support": 435
+          },
+          "Grayhole": {
+            "DR": 97.15,
+            "FAR": 0.11,
+            "PR": 97.15,
+            "F1": 97.15,
+            "Support": 913
+          },
+          "Blackhole": {
+            "DR": 99.09,
+            "FAR": 0.11,
+            "PR": 96.17,
+            "F1": 97.61,
+            "Support": 659
+          }
+        },
+        "8": {
+          "Normal": {
+            "DR": 99.81,
+            "FAR": 1.78,
+            "PR": 99.82,
+            "F1": 99.82,
+            "Support": 66408
+          },
+          "Flooding": {
+            "DR": 99.68,
+            "FAR": 0.09,
+            "PR": 90.76,
+            "F1": 95.02,
+            "Support": 631
+          },
+          "TDMA": {
+            "DR": 91.41,
+            "FAR": 0.0,
+            "PR": 99.84,
+            "F1": 95.44,
+            "Support": 1327
+          },
+          "Grayhole": {
+            "DR": 97.45,
+            "FAR": 0.1,
+            "PR": 97.45,
+            "F1": 97.45,
+            "Support": 2782
+          },
+          "Blackhole": {
+            "DR": 99.4,
+            "FAR": 0.09,
+            "PR": 96.76,
+            "F1": 98.06,
+            "Support": 2010
+          }
+        },
+        "10": {
+          "Normal": {
+            "DR": 99.72,
+            "FAR": 2.48,
+            "PR": 99.75,
+            "F1": 99.73,
+            "Support": 21786
+          },
+          "Flooding": {
+            "DR": 100.0,
+            "FAR": 0.13,
+            "PR": 87.34,
+            "F1": 93.24,
+            "Support": 207
+          },
+          "TDMA": {
+            "DR": 90.34,
+            "FAR": 0.02,
+            "PR": 98.99,
+            "F1": 94.47,
+            "Support": 435
+          },
+          "Grayhole": {
+            "DR": 95.95,
+            "FAR": 0.15,
+            "PR": 96.26,
+            "F1": 96.11,
+            "Support": 913
+          },
+          "Blackhole": {
+            "DR": 98.79,
+            "FAR": 0.11,
+            "PR": 96.16,
+            "F1": 97.46,
+            "Support": 659
+          }
+        }
+      },
+      "confusion_k8": {
+        "classes": [
+          "Normal",
+          "Flooding",
+          "TDMA",
+          "Grayhole",
+          "Blackhole"
+        ],
+        "cm_cnn_lstm": [
+          [
+            66315,
+            64,
+            2,
+            27,
+            0
+          ],
+          [
+            2,
+            629,
+            0,
+            0,
+            0
+          ],
+          [
+            92,
+            0,
+            1234,
+            0,
+            1
+          ],
+          [
+            32,
+            0,
+            0,
+            2726,
+            24
+          ],
+          [
+            0,
+            0,
+            0,
+            1240,
+            770
+          ]
+        ],
+        "cm_hybrid": [
+          [
+            66283,
+            64,
+            2,
+            59,
+            0
+          ],
+          [
+            2,
+            629,
+            0,
+            0,
+            0
+          ],
+          [
+            91,
+            0,
+            1213,
+            0,
+            23
+          ],
+          [
+            27,
+            0,
+            0,
+            2711,
+            44
+          ],
+          [
+            0,
+            0,
+            0,
+            12,
+            1998
+          ]
+        ],
+        "per_class_cnn_lstm": {
+          "Normal": {
+            "DR": 99.86,
+            "FAR": 1.87,
+            "PR": 99.81,
+            "F1": 99.84,
+            "Support": 66408
+          },
+          "Flooding": {
+            "DR": 99.68,
+            "FAR": 0.09,
+            "PR": 90.76,
+            "F1": 95.02,
+            "Support": 631
+          },
+          "TDMA": {
+            "DR": 92.99,
+            "FAR": 0.0,
+            "PR": 99.84,
+            "F1": 96.29,
+            "Support": 1327
+          },
+          "Grayhole": {
+            "DR": 97.99,
+            "FAR": 1.8,
+            "PR": 68.27,
+            "F1": 80.47,
+            "Support": 2782
+          },
+          "Blackhole": {
+            "DR": 38.31,
+            "FAR": 0.04,
+            "PR": 96.86,
+            "F1": 54.9,
+            "Support": 2010
+          }
+        },
+        "per_class_hybrid": {
+          "Normal": {
+            "DR": 99.81,
+            "FAR": 1.78,
+            "PR": 99.82,
+            "F1": 99.82,
+            "Support": 66408
+          },
+          "Flooding": {
+            "DR": 99.68,
+            "FAR": 0.09,
+            "PR": 90.76,
+            "F1": 95.02,
+            "Support": 631
+          },
+          "TDMA": {
+            "DR": 91.41,
+            "FAR": 0.0,
+            "PR": 99.84,
+            "F1": 95.44,
+            "Support": 1327
+          },
+          "Grayhole": {
+            "DR": 97.45,
+            "FAR": 0.1,
+            "PR": 97.45,
+            "F1": 97.45,
+            "Support": 2782
+          },
+          "Blackhole": {
+            "DR": 99.4,
+            "FAR": 0.09,
+            "PR": 96.76,
+            "F1": 98.06,
+            "Support": 2010
+          }
+        },
+        "fusion_beta": [
+          -0.3501,
+          0.0328,
+          -0.4942,
+          -0.4454,
+          -0.0339,
+          -0.4378
+        ],
+        "normal_bias": 0.95
+      },
+      "rules_catalog": [
+        {
+          "id": "R_WSN_0",
+          "layer": "Protocole Métier",
+          "class": "Normal",
+          "precision": 0.9986,
+          "support": 226350,
+          "rule": "SI Is_CH == 0 ET ADV_S == 0 ET SCH_S == 0 ALORS Normal (membre LEACH standard)"
+        },
+        {
+          "id": "R_WSN_1",
+          "layer": "Protocole Métier",
+          "class": "Blackhole",
+          "precision": 0.9681,
+          "support": 2699,
+          "rule": "SI Is_CH == 1 ET ADV_S == 1 ET DATA_R > 0 ET Data_Sent_To_BS == 0 ALORS Blackhole"
+        },
+        {
+          "id": "R_WSN_2",
+          "layer": "Protocole Métier",
+          "class": "Flooding",
+          "precision": 0.8966,
+          "support": 2465,
+          "rule": "SI Is_CH == 1 ET ADV_S >= 2 ALORS Flooding (inondation HELLO/ADV LEACH)"
+        },
+        {
+          "id": "R_WSN_4",
+          "layer": "Protocole Métier",
+          "class": "TDMA",
+          "precision": 1.0,
+          "support": 3029,
+          "rule": "SI Is_CH == 1 ET ADV_S <= 1 ET SCH_S >= 4.0 ET DATA_R == 0 ALORS TDMA"
+        },
+        {
+          "id": "R_WSN_S1",
+          "layer": "Clause Symbolique",
+          "class": "Normal",
+          "precision": 1.0,
+          "support": 76799,
+          "rule": "SI ADV_S <= 0.5 ET who CH > 2.01e+05 ET DATA_R <= 680 ET Time > 710 ET Time <= 3.55e+03 ET ... ALORS Normal"
+        },
+        {
+          "id": "R_WSN_S2",
+          "layer": "Clause Symbolique",
+          "class": "Normal",
+          "precision": 1.0,
+          "support": 11998,
+          "rule": "SI ADV_S <= 0.5 ET who CH <= 2.01e+05 ET who CH <= 2.01e+05 ET Rank <= 2.5 ET Dist_To_CH > 6 ET ... ALORS Normal"
+        },
+        {
+          "id": "R_WSN_S3",
+          "layer": "Clause Symbolique",
+          "class": "Normal",
+          "precision": 1.0,
+          "support": 9230,
+          "rule": "SI ADV_S <= 0.5 ET who CH <= 2.01e+05 ET who CH <= 2.01e+05 ET Rank > 2.5 ET ADV_R > 13.5 ALORS Normal"
+        },
+        {
+          "id": "R_WSN_S4",
+          "layer": "Clause Symbolique",
+          "class": "Normal",
+          "precision": 1.0,
+          "support": 7796,
+          "rule": "SI ADV_S <= 0.5 ET who CH <= 2.01e+05 ET who CH <= 2.01e+05 ET Rank <= 2.5 ET Dist_To_CH > 6 ET ... ALORS Normal"
+        },
+        {
+          "id": "R_WSN_S5",
+          "layer": "Clause Symbolique",
+          "class": "Flooding",
+          "precision": 1.0,
+          "support": 833,
+          "rule": "SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S > 2 ET ... ALORS Flooding"
+        },
+        {
+          "id": "R_WSN_S6",
+          "layer": "Clause Symbolique",
+          "class": "Flooding",
+          "precision": 1.0,
+          "support": 399,
+          "rule": "SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S > 2 ET ... ALORS Flooding"
+        },
+        {
+          "id": "R_WSN_S7",
+          "layer": "Clause Symbolique",
+          "class": "Flooding",
+          "precision": 1.0,
+          "support": 134,
+          "rule": "SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S > 2 ET ... ALORS Flooding"
+        },
+        {
+          "id": "R_WSN_S8",
+          "layer": "Clause Symbolique",
+          "class": "Flooding",
+          "precision": 1.0,
+          "support": 59,
+          "rule": "SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S > 2 ET ... ALORS Flooding"
+        },
+        {
+          "id": "R_WSN_S9",
+          "layer": "Clause Symbolique",
+          "class": "TDMA",
+          "precision": 1.0,
+          "support": 4016,
+          "rule": "SI ADV_S > 0.5 ET SCH_S > 1.5 ALORS TDMA"
+        },
+        {
+          "id": "R_WSN_S10",
+          "layer": "Clause Symbolique",
+          "class": "TDMA",
+          "precision": 1.0,
+          "support": 247,
+          "rule": "SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S <= 2 ET ... ALORS TDMA"
+        },
+        {
+          "id": "R_WSN_S11",
+          "layer": "Clause Symbolique",
+          "class": "Grayhole",
+          "precision": 1.0,
+          "support": 6971,
+          "rule": "SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy <= 0.166 ET ADV_R > 6.5 ET ... ALORS Grayhole"
+        },
+        {
+          "id": "R_WSN_S12",
+          "layer": "Clause Symbolique",
+          "class": "Grayhole",
+          "precision": 1.0,
+          "support": 553,
+          "rule": "SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S <= 2 ET ... ALORS Grayhole"
+        },
+        {
+          "id": "R_WSN_S13",
+          "layer": "Clause Symbolique",
+          "class": "Grayhole",
+          "precision": 1.0,
+          "support": 134,
+          "rule": "SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S <= 2 ET ... ALORS Grayhole"
+        },
+        {
+          "id": "R_WSN_S14",
+          "layer": "Clause Symbolique",
+          "class": "Grayhole",
+          "precision": 1.0,
+          "support": 77,
+          "rule": "SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S <= 2 ET ... ALORS Grayhole"
+        },
+        {
+          "id": "R_WSN_S15",
+          "layer": "Clause Symbolique",
+          "class": "Blackhole",
+          "precision": 1.0,
+          "support": 3493,
+          "rule": "SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy <= 0.0075 ET Data_Sent_To_BS <= 0.5 ET Expaned Energy <= 0.00579 ET ... ALORS Blackhole"
+        },
+        {
+          "id": "R_WSN_S16",
+          "layer": "Clause Symbolique",
+          "class": "Blackhole",
+          "precision": 1.0,
+          "support": 1250,
+          "rule": "SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy <= 0.0075 ET Data_Sent_To_BS <= 0.5 ET Expaned Energy > 0.00579 ET ... ALORS Blackhole"
+        },
+        {
+          "id": "R_WSN_S17",
+          "layer": "Clause Symbolique",
+          "class": "Blackhole",
+          "precision": 1.0,
+          "support": 547,
+          "rule": "SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy <= 0.0075 ET Data_Sent_To_BS <= 0.5 ET Expaned Energy > 0.00579 ET ... ALORS Blackhole"
+        },
+        {
+          "id": "R_WSN_S18",
+          "layer": "Clause Symbolique",
+          "class": "Blackhole",
+          "precision": 1.0,
+          "support": 446,
+          "rule": "SI ADV_S > 0.5 ET SCH_S <= 1.5 ET Expaned Energy > 0.0075 ET Expaned Energy > 0.166 ET ADV_S <= 2 ET ... ALORS Blackhole"
+        }
+      ]
+    }
+  },
+  "phase5": {
+    "cicids2017": {
+      "binary": {
+        "milestones": [
+          {
+            "epoch": 5,
+            "dl": {
+              "ACC": 98.3,
+              "PR": 97.05,
+              "DR": 98.5,
+              "F1": 97.77,
+              "FAR": 1.83,
+              "TP": 4480,
+              "TN": 7316,
+              "FP": 136,
+              "FN": 68
+            },
+            "hybrid": {
+              "ACC": 99.47,
+              "PR": 99.67,
+              "DR": 98.94,
+              "F1": 99.3,
+              "FAR": 0.2,
+              "TP": 4500,
+              "TN": 7437,
+              "FP": 15,
+              "FN": 48
+            },
+            "alpha_mean": 0.1707,
+            "train_acc": 98.51,
+            "val_acc": 98.2,
+            "train_loss": 0.0428,
+            "val_loss": 0.0539
+          },
+          {
+            "epoch": 10,
+            "dl": {
+              "ACC": 98.68,
+              "PR": 97.72,
+              "DR": 98.83,
+              "F1": 98.27,
+              "FAR": 1.41,
+              "TP": 4495,
+              "TN": 7347,
+              "FP": 105,
+              "FN": 53
+            },
+            "hybrid": {
+              "ACC": 99.59,
+              "PR": 99.65,
+              "DR": 99.27,
+              "F1": 99.46,
+              "FAR": 0.21,
+              "TP": 4515,
+              "TN": 7436,
+              "FP": 16,
+              "FN": 33
+            },
+            "alpha_mean": 0.2391,
+            "train_acc": 98.86,
+            "val_acc": 98.6,
+            "train_loss": 0.0328,
+            "val_loss": 0.0422
+          },
+          {
+            "epoch": 20,
+            "dl": {
+              "ACC": 99.22,
+              "PR": 98.97,
+              "DR": 98.99,
+              "F1": 98.98,
+              "FAR": 0.63,
+              "TP": 4502,
+              "TN": 7405,
+              "FP": 47,
+              "FN": 46
+            },
+            "hybrid": {
+              "ACC": 99.62,
+              "PR": 99.67,
+              "DR": 99.32,
+              "F1": 99.49,
+              "FAR": 0.2,
+              "TP": 4517,
+              "TN": 7437,
+              "FP": 15,
+              "FN": 31
+            },
+            "alpha_mean": 0.4591,
+            "train_acc": 99.14,
+            "val_acc": 99.25,
+            "train_loss": 0.0249,
+            "val_loss": 0.024
+          },
+          {
+            "epoch": 30,
+            "dl": {
+              "ACC": 99.36,
+              "PR": 99.36,
+              "DR": 98.94,
+              "F1": 99.15,
+              "FAR": 0.39,
+              "TP": 4500,
+              "TN": 7423,
+              "FP": 29,
+              "FN": 48
+            },
+            "hybrid": {
+              "ACC": 99.71,
+              "PR": 99.8,
+              "DR": 99.43,
+              "F1": 99.61,
+              "FAR": 0.12,
+              "TP": 4522,
+              "TN": 7443,
+              "FP": 9,
+              "FN": 26
+            },
+            "alpha_mean": 0.5116,
+            "train_acc": 99.4,
+            "val_acc": 99.32,
+            "train_loss": 0.0166,
+            "val_loss": 0.0235
+          },
+          {
+            "epoch": 40,
+            "dl": {
+              "ACC": 99.43,
+              "PR": 99.49,
+              "DR": 99.01,
+              "F1": 99.25,
+              "FAR": 0.31,
+              "TP": 4503,
+              "TN": 7429,
+              "FP": 23,
+              "FN": 45
+            },
+            "hybrid": {
+              "ACC": 99.66,
+              "PR": 99.67,
+              "DR": 99.43,
+              "F1": 99.55,
+              "FAR": 0.2,
+              "TP": 4522,
+              "TN": 7437,
+              "FP": 15,
+              "FN": 26
+            },
+            "alpha_mean": 0.6091,
+            "train_acc": 99.5,
+            "val_acc": 99.42,
+            "train_loss": 0.0132,
+            "val_loss": 0.0209
+          },
+          {
+            "epoch": 50,
+            "dl": {
+              "ACC": 99.49,
+              "PR": 99.28,
+              "DR": 99.38,
+              "F1": 99.33,
+              "FAR": 0.44,
+              "TP": 4520,
+              "TN": 7419,
+              "FP": 33,
+              "FN": 28
+            },
+            "hybrid": {
+              "ACC": 99.71,
+              "PR": 99.69,
+              "DR": 99.54,
+              "F1": 99.61,
+              "FAR": 0.19,
+              "TP": 4527,
+              "TN": 7438,
+              "FP": 14,
+              "FN": 21
+            },
+            "alpha_mean": 0.6407,
+            "train_acc": 99.57,
+            "val_acc": 99.5,
+            "train_loss": 0.0118,
+            "val_loss": 0.0202
+          },
+          {
+            "epoch": 60,
+            "dl": {
+              "ACC": 99.56,
+              "PR": 99.3,
+              "DR": 99.54,
+              "F1": 99.42,
+              "FAR": 0.43,
+              "TP": 4527,
+              "TN": 7420,
+              "FP": 32,
+              "FN": 21
+            },
+            "hybrid": {
+              "ACC": 99.72,
+              "PR": 99.65,
+              "DR": 99.6,
+              "F1": 99.63,
+              "FAR": 0.21,
+              "TP": 4530,
+              "TN": 7436,
+              "FP": 16,
+              "FN": 18
+            },
+            "alpha_mean": 0.6774,
+            "train_acc": 99.6,
+            "val_acc": 99.5,
+            "train_loss": 0.0108,
+            "val_loss": 0.0192
+          }
+        ],
+        "history": {
+          "accuracy": [
+            93.538,
+            97.636,
+            97.993,
+            98.4,
+            98.514,
+            98.59,
+            98.705,
+            98.531,
+            98.771,
+            98.86,
+            98.9,
+            98.893,
+            98.929,
+            99.06,
+            99.01,
+            99.069,
+            99.102,
+            99.195,
+            99.236,
+            99.136,
+            99.245,
+            99.288,
+            99.229,
+            99.226,
+            99.333,
+            99.205,
+            99.279,
+            99.371,
+            99.452,
+            99.405,
+            99.457,
+            99.429,
+            99.455,
+            99.455,
+            99.421,
+            99.452,
+            99.438,
+            99.467,
+            99.483,
+            99.495,
+            99.481,
+            99.502,
+            99.49,
+            99.505,
+            99.533,
+            99.49,
+            99.54,
+            99.545,
+            99.562,
+            99.571,
+            99.583,
+            99.562,
+            99.576,
+            99.59,
+            99.59,
+            99.586,
+            99.569,
+            99.567,
+            99.581,
+            99.598
+          ],
+          "val_accuracy": [
+            97.583,
+            97.517,
+            98.183,
+            98.183,
+            98.2,
+            97.517,
+            97.7,
+            97.917,
+            98.083,
+            98.6,
+            97.5,
+            97.067,
+            98.883,
+            98.85,
+            98.8,
+            99.083,
+            99.033,
+            99.067,
+            98.95,
+            99.25,
+            99.35,
+            99.0,
+            99.067,
+            99.233,
+            98.967,
+            99.183,
+            99.233,
+            99.333,
+            99.333,
+            99.317,
+            99.35,
+            99.217,
+            99.417,
+            99.4,
+            99.367,
+            99.317,
+            99.367,
+            99.283,
+            99.383,
+            99.417,
+            99.45,
+            99.483,
+            99.483,
+            99.4,
+            99.367,
+            99.467,
+            99.417,
+            99.533,
+            99.533,
+            99.5,
+            99.533,
+            99.483,
+            99.533,
+            99.55,
+            99.5,
+            99.55,
+            99.467,
+            99.45,
+            99.467,
+            99.5
+          ],
+          "loss": [
+            0.1558,
+            0.06448,
+            0.05739,
+            0.04602,
+            0.0428,
+            0.0425,
+            0.03732,
+            0.04017,
+            0.03662,
+            0.03285,
+            0.03109,
+            0.03118,
+            0.03123,
+            0.02778,
+            0.0274,
+            0.02769,
+            0.02577,
+            0.02442,
+            0.0238,
+            0.02489,
+            0.02249,
+            0.02125,
+            0.02183,
+            0.02193,
+            0.02022,
+            0.02235,
+            0.02185,
+            0.01788,
+            0.01624,
+            0.01664,
+            0.0155,
+            0.01555,
+            0.01574,
+            0.01489,
+            0.01623,
+            0.0154,
+            0.01528,
+            0.01497,
+            0.01473,
+            0.01319,
+            0.01319,
+            0.01356,
+            0.01331,
+            0.01302,
+            0.01274,
+            0.01284,
+            0.01321,
+            0.01208,
+            0.01197,
+            0.01185,
+            0.01138,
+            0.01177,
+            0.01197,
+            0.01119,
+            0.01154,
+            0.01109,
+            0.01141,
+            0.01107,
+            0.01121,
+            0.01083
+          ],
+          "val_loss": [
+            0.06252,
+            0.06703,
+            0.05201,
+            0.05175,
+            0.05392,
+            0.06799,
+            0.06713,
+            0.05642,
+            0.05296,
+            0.04221,
+            0.07263,
+            0.07271,
+            0.03361,
+            0.03441,
+            0.04162,
+            0.02913,
+            0.03276,
+            0.02866,
+            0.0299,
+            0.02401,
+            0.02282,
+            0.03588,
+            0.0313,
+            0.025,
+            0.03223,
+            0.0265,
+            0.02573,
+            0.02321,
+            0.0239,
+            0.02346,
+            0.0223,
+            0.02475,
+            0.0201,
+            0.02298,
+            0.0219,
+            0.02257,
+            0.02092,
+            0.02215,
+            0.02138,
+            0.02088,
+            0.01937,
+            0.02002,
+            0.01934,
+            0.02119,
+            0.02091,
+            0.0217,
+            0.02228,
+            0.01949,
+            0.02015,
+            0.02025,
+            0.02006,
+            0.01958,
+            0.01892,
+            0.01899,
+            0.01982,
+            0.01864,
+            0.02093,
+            0.02091,
+            0.01956,
+            0.01916
+          ]
+        },
+        "duration_s": 459.0
+      },
+      "multiclass": {
+        "milestones": [
+          {
+            "epoch": 5,
+            "dl": {
+              "ACC": 98.41,
+              "PR": 98.47,
+              "DR": 98.41,
+              "F1": 98.43,
+              "FAR": 0.49,
+              "FAR_normal": 1.13,
+              "Macro_DR": 94.75,
+              "Macro_F1": 93.57
+            },
+            "hybrid": {
+              "ACC": 99.21,
+              "PR": 99.21,
+              "DR": 99.21,
+              "F1": 99.2,
+              "FAR": 0.32,
+              "FAR_normal": 0.08,
+              "Macro_DR": 94.89,
+              "Macro_F1": 97.12
+            },
+            "alpha_mean": 0.3409,
+            "train_acc": 98.18,
+            "val_acc": 98.6,
+            "train_loss": 0.0598,
+            "val_loss": 0.0496
+          },
+          {
+            "epoch": 10,
+            "dl": {
+              "ACC": 98.73,
+              "PR": 98.79,
+              "DR": 98.73,
+              "F1": 98.75,
+              "FAR": 0.38,
+              "FAR_normal": 0.86,
+              "Macro_DR": 94.73,
+              "Macro_F1": 94.28
+            },
+            "hybrid": {
+              "ACC": 99.25,
+              "PR": 99.25,
+              "DR": 99.25,
+              "F1": 99.24,
+              "FAR": 0.28,
+              "FAR_normal": 0.17,
+              "Macro_DR": 95.12,
+              "Macro_F1": 97.16
+            },
+            "alpha_mean": 0.4297,
+            "train_acc": 98.7,
+            "val_acc": 98.7,
+            "train_loss": 0.0423,
+            "val_loss": 0.0445
+          },
+          {
+            "epoch": 20,
+            "dl": {
+              "ACC": 99.02,
+              "PR": 99.09,
+              "DR": 99.02,
+              "F1": 99.05,
+              "FAR": 0.28,
+              "FAR_normal": 0.85,
+              "Macro_DR": 95.97,
+              "Macro_F1": 95.45
+            },
+            "hybrid": {
+              "ACC": 99.53,
+              "PR": 99.53,
+              "DR": 99.53,
+              "F1": 99.53,
+              "FAR": 0.17,
+              "FAR_normal": 0.17,
+              "Macro_DR": 96.78,
+              "Macro_F1": 98.24
+            },
+            "alpha_mean": 0.5981,
+            "train_acc": 98.99,
+            "val_acc": 99.03,
+            "train_loss": 0.0318,
+            "val_loss": 0.0321
+          },
+          {
+            "epoch": 30,
+            "dl": {
+              "ACC": 99.03,
+              "PR": 99.1,
+              "DR": 99.03,
+              "F1": 99.06,
+              "FAR": 0.28,
+              "FAR_normal": 0.87,
+              "Macro_DR": 96.23,
+              "Macro_F1": 95.55
+            },
+            "hybrid": {
+              "ACC": 99.43,
+              "PR": 99.43,
+              "DR": 99.43,
+              "F1": 99.43,
+              "FAR": 0.2,
+              "FAR_normal": 0.24,
+              "Macro_DR": 96.34,
+              "Macro_F1": 97.82
+            },
+            "alpha_mean": 0.7546,
+            "train_acc": 99.13,
+            "val_acc": 99.18,
+            "train_loss": 0.0261,
+            "val_loss": 0.0263
+          },
+          {
+            "epoch": 40,
+            "dl": {
+              "ACC": 98.98,
+              "PR": 99.04,
+              "DR": 98.98,
+              "F1": 99.0,
+              "FAR": 0.29,
+              "FAR_normal": 0.94,
+              "Macro_DR": 96.1,
+              "Macro_F1": 95.36
+            },
+            "hybrid": {
+              "ACC": 99.36,
+              "PR": 99.36,
+              "DR": 99.36,
+              "F1": 99.35,
+              "FAR": 0.22,
+              "FAR_normal": 0.34,
+              "Macro_DR": 96.2,
+              "Macro_F1": 97.73
+            },
+            "alpha_mean": 0.7343,
+            "train_acc": 99.13,
+            "val_acc": 99.08,
+            "train_loss": 0.0246,
+            "val_loss": 0.0287
+          },
+          {
+            "epoch": 50,
+            "dl": {
+              "ACC": 99.21,
+              "PR": 99.25,
+              "DR": 99.21,
+              "F1": 99.22,
+              "FAR": 0.24,
+              "FAR_normal": 0.63,
+              "Macro_DR": 96.82,
+              "Macro_F1": 96.27
+            },
+            "hybrid": {
+              "ACC": 99.28,
+              "PR": 99.3,
+              "DR": 99.28,
+              "F1": 99.28,
+              "FAR": 0.22,
+              "FAR_normal": 0.56,
+              "Macro_DR": 96.89,
+              "Macro_F1": 96.63
+            },
+            "alpha_mean": 0.8344,
+            "train_acc": 99.27,
+            "val_acc": 99.23,
+            "train_loss": 0.0202,
+            "val_loss": 0.022
+          },
+          {
+            "epoch": 60,
+            "dl": {
+              "ACC": 99.31,
+              "PR": 99.34,
+              "DR": 99.31,
+              "F1": 99.32,
+              "FAR": 0.18,
+              "FAR_normal": 0.62,
+              "Macro_DR": 97.74,
+              "Macro_F1": 96.52
+            },
+            "hybrid": {
+              "ACC": 99.36,
+              "PR": 99.38,
+              "DR": 99.36,
+              "F1": 99.37,
+              "FAR": 0.18,
+              "FAR_normal": 0.51,
+              "Macro_DR": 97.4,
+              "Macro_F1": 96.73
+            },
+            "alpha_mean": 0.8644,
+            "train_acc": 99.42,
+            "val_acc": 99.42,
+            "train_loss": 0.0173,
+            "val_loss": 0.0195
+          }
+        ],
+        "history": {
+          "accuracy": [
+            91.845,
+            97.112,
+            97.948,
+            98.081,
+            98.181,
+            98.312,
+            98.669,
+            98.655,
+            98.595,
+            98.695,
+            98.726,
+            98.817,
+            98.814,
+            98.933,
+            98.862,
+            98.895,
+            98.905,
+            98.952,
+            98.955,
+            98.99,
+            98.95,
+            98.919,
+            99.05,
+            98.99,
+            98.983,
+            99.069,
+            99.129,
+            99.157,
+            99.083,
+            99.133,
+            99.145,
+            99.152,
+            99.15,
+            99.157,
+            99.15,
+            99.15,
+            99.19,
+            99.179,
+            99.176,
+            99.133,
+            99.155,
+            99.16,
+            99.143,
+            99.164,
+            99.214,
+            99.219,
+            99.236,
+            99.288,
+            99.288,
+            99.269,
+            99.329,
+            99.279,
+            99.312,
+            99.34,
+            99.329,
+            99.34,
+            99.369,
+            99.367,
+            99.395,
+            99.417
+          ],
+          "val_accuracy": [
+            95.55,
+            98.183,
+            98.3,
+            98.383,
+            98.6,
+            98.417,
+            98.517,
+            98.667,
+            98.717,
+            98.7,
+            98.817,
+            98.933,
+            98.8,
+            98.717,
+            98.7,
+            98.633,
+            98.783,
+            98.983,
+            99.017,
+            99.033,
+            99.033,
+            99.05,
+            98.867,
+            99.1,
+            99.083,
+            99.1,
+            99.133,
+            99.167,
+            99.117,
+            99.183,
+            98.783,
+            99.15,
+            99.2,
+            99.2,
+            99.1,
+            99.217,
+            99.2,
+            99.15,
+            99.183,
+            99.083,
+            99.083,
+            99.267,
+            99.033,
+            99.183,
+            99.267,
+            99.267,
+            99.3,
+            99.433,
+            99.283,
+            99.233,
+            99.317,
+            99.333,
+            99.333,
+            99.317,
+            99.317,
+            99.35,
+            99.383,
+            99.317,
+            99.4,
+            99.417
+          ],
+          "loss": [
+            0.26602,
+            0.0938,
+            0.06863,
+            0.06337,
+            0.05982,
+            0.05449,
+            0.04466,
+            0.04484,
+            0.04534,
+            0.04234,
+            0.04064,
+            0.03889,
+            0.03829,
+            0.03488,
+            0.03708,
+            0.03571,
+            0.0342,
+            0.0339,
+            0.03338,
+            0.03183,
+            0.03277,
+            0.03374,
+            0.03063,
+            0.03137,
+            0.03072,
+            0.0276,
+            0.02665,
+            0.02487,
+            0.02759,
+            0.02606,
+            0.02568,
+            0.02471,
+            0.02478,
+            0.02505,
+            0.02543,
+            0.02483,
+            0.02415,
+            0.02417,
+            0.02544,
+            0.02465,
+            0.02493,
+            0.02426,
+            0.02519,
+            0.02447,
+            0.02277,
+            0.02157,
+            0.02201,
+            0.02044,
+            0.02028,
+            0.02018,
+            0.02011,
+            0.02031,
+            0.01966,
+            0.01951,
+            0.01973,
+            0.01969,
+            0.01823,
+            0.01888,
+            0.01803,
+            0.01735
+          ],
+          "val_loss": [
+            0.13473,
+            0.06313,
+            0.05665,
+            0.05458,
+            0.04962,
+            0.04787,
+            0.04186,
+            0.04255,
+            0.04064,
+            0.0445,
+            0.0379,
+            0.03291,
+            0.03549,
+            0.03686,
+            0.03714,
+            0.04164,
+            0.03687,
+            0.03086,
+            0.02911,
+            0.03212,
+            0.02985,
+            0.03004,
+            0.03471,
+            0.03182,
+            0.02956,
+            0.03005,
+            0.0278,
+            0.02766,
+            0.0278,
+            0.02628,
+            0.03113,
+            0.02499,
+            0.02529,
+            0.02649,
+            0.02765,
+            0.02665,
+            0.02714,
+            0.02482,
+            0.02451,
+            0.02868,
+            0.0291,
+            0.02671,
+            0.0296,
+            0.02612,
+            0.02601,
+            0.02326,
+            0.02233,
+            0.0233,
+            0.02328,
+            0.02195,
+            0.02422,
+            0.02313,
+            0.02348,
+            0.02221,
+            0.02198,
+            0.02398,
+            0.02095,
+            0.02211,
+            0.02046,
+            0.01954
+          ]
+        },
+        "duration_s": 410.5
+      }
+    },
+    "unsw_nb15": {
+      "binary": {
+        "milestones": [
+          {
+            "epoch": 5,
+            "dl": {
+              "ACC": 89.17,
+              "PR": 91.06,
+              "DR": 85.53,
+              "F1": 88.2,
+              "FAR": 7.55,
+              "TP": 4857,
+              "TN": 5844,
+              "FP": 477,
+              "FN": 822
+            },
+            "hybrid": {
+              "ACC": 90.57,
+              "PR": 91.16,
+              "DR": 88.66,
+              "F1": 89.89,
+              "FAR": 7.72,
+              "TP": 5035,
+              "TN": 5833,
+              "FP": 488,
+              "FN": 644
+            },
+            "alpha_mean": 0.2185,
+            "train_acc": 89.16,
+            "val_acc": 89.7,
+            "train_loss": 0.2173,
+            "val_loss": 0.2061
+          },
+          {
+            "epoch": 10,
+            "dl": {
+              "ACC": 89.25,
+              "PR": 92.59,
+              "DR": 84.01,
+              "F1": 88.09,
+              "FAR": 6.04,
+              "TP": 4771,
+              "TN": 5939,
+              "FP": 382,
+              "FN": 908
+            },
+            "hybrid": {
+              "ACC": 90.55,
+              "PR": 91.92,
+              "DR": 87.74,
+              "F1": 89.78,
+              "FAR": 6.93,
+              "TP": 4983,
+              "TN": 5883,
+              "FP": 438,
+              "FN": 696
+            },
+            "alpha_mean": 0.2802,
+            "train_acc": 89.99,
+            "val_acc": 89.97,
+            "train_loss": 0.1998,
+            "val_loss": 0.2004
+          },
+          {
+            "epoch": 20,
+            "dl": {
+              "ACC": 89.89,
+              "PR": 91.99,
+              "DR": 86.14,
+              "F1": 88.97,
+              "FAR": 6.74,
+              "TP": 4892,
+              "TN": 5895,
+              "FP": 426,
+              "FN": 787
+            },
+            "hybrid": {
+              "ACC": 90.67,
+              "PR": 92.0,
+              "DR": 87.92,
+              "F1": 89.92,
+              "FAR": 6.87,
+              "TP": 4993,
+              "TN": 5887,
+              "FP": 434,
+              "FN": 686
+            },
+            "alpha_mean": 0.4097,
+            "train_acc": 90.66,
+            "val_acc": 90.58,
+            "train_loss": 0.1885,
+            "val_loss": 0.1861
+          },
+          {
+            "epoch": 30,
+            "dl": {
+              "ACC": 90.44,
+              "PR": 92.04,
+              "DR": 87.36,
+              "F1": 89.64,
+              "FAR": 6.79,
+              "TP": 4961,
+              "TN": 5892,
+              "FP": 429,
+              "FN": 718
+            },
+            "hybrid": {
+              "ACC": 90.9,
+              "PR": 91.95,
+              "DR": 88.52,
+              "F1": 90.2,
+              "FAR": 6.96,
+              "TP": 5027,
+              "TN": 5881,
+              "FP": 440,
+              "FN": 652
+            },
+            "alpha_mean": 0.5219,
+            "train_acc": 91.07,
+            "val_acc": 91.02,
+            "train_loss": 0.1786,
+            "val_loss": 0.1799
+          },
+          {
+            "epoch": 40,
+            "dl": {
+              "ACC": 90.58,
+              "PR": 91.77,
+              "DR": 87.99,
+              "F1": 89.84,
+              "FAR": 7.09,
+              "TP": 4997,
+              "TN": 5873,
+              "FP": 448,
+              "FN": 682
+            },
+            "hybrid": {
+              "ACC": 90.86,
+              "PR": 92.58,
+              "DR": 87.71,
+              "F1": 90.08,
+              "FAR": 6.31,
+              "TP": 4981,
+              "TN": 5922,
+              "FP": 399,
+              "FN": 698
+            },
+            "alpha_mean": 0.5624,
+            "train_acc": 91.5,
+            "val_acc": 91.1,
+            "train_loss": 0.1696,
+            "val_loss": 0.1794
+          },
+          {
+            "epoch": 50,
+            "dl": {
+              "ACC": 90.82,
+              "PR": 92.12,
+              "DR": 88.13,
+              "F1": 90.08,
+              "FAR": 6.77,
+              "TP": 5005,
+              "TN": 5893,
+              "FP": 428,
+              "FN": 674
+            },
+            "hybrid": {
+              "ACC": 90.9,
+              "PR": 91.48,
+              "DR": 89.06,
+              "F1": 90.26,
+              "FAR": 7.45,
+              "TP": 5058,
+              "TN": 5850,
+              "FP": 471,
+              "FN": 621
+            },
+            "alpha_mean": 0.5754,
+            "train_acc": 91.79,
+            "val_acc": 91.32,
+            "train_loss": 0.1652,
+            "val_loss": 0.1788
+          },
+          {
+            "epoch": 60,
+            "dl": {
+              "ACC": 90.97,
+              "PR": 91.92,
+              "DR": 88.73,
+              "F1": 90.3,
+              "FAR": 7.01,
+              "TP": 5039,
+              "TN": 5878,
+              "FP": 443,
+              "FN": 640
+            },
+            "hybrid": {
+              "ACC": 90.98,
+              "PR": 91.26,
+              "DR": 89.52,
+              "F1": 90.38,
+              "FAR": 7.7,
+              "TP": 5084,
+              "TN": 5834,
+              "FP": 487,
+              "FN": 595
+            },
+            "alpha_mean": 0.5821,
+            "train_acc": 91.85,
+            "val_acc": 91.32,
+            "train_loss": 0.1626,
+            "val_loss": 0.1791
+          }
+        ],
+        "history": {
+          "accuracy": [
+            84.636,
+            87.738,
+            88.452,
+            88.888,
+            89.157,
+            89.369,
+            89.826,
+            89.921,
+            90.026,
+            89.99,
+            90.181,
+            90.393,
+            90.405,
+            90.452,
+            90.445,
+            90.49,
+            90.636,
+            90.636,
+            90.66,
+            90.664,
+            90.779,
+            90.812,
+            90.876,
+            90.743,
+            90.864,
+            90.979,
+            90.95,
+            90.848,
+            90.962,
+            91.069,
+            91.15,
+            91.219,
+            91.271,
+            91.286,
+            91.405,
+            91.374,
+            91.41,
+            91.393,
+            91.512,
+            91.505,
+            91.538,
+            91.717,
+            91.657,
+            91.769,
+            91.638,
+            91.81,
+            91.76,
+            91.762,
+            91.829,
+            91.788,
+            91.945,
+            91.921,
+            91.881,
+            91.84,
+            91.717,
+            91.85,
+            91.833,
+            91.898,
+            91.833,
+            91.848
+          ],
+          "val_accuracy": [
+            88.617,
+            87.833,
+            89.133,
+            88.25,
+            89.7,
+            90.1,
+            89.533,
+            90.15,
+            89.45,
+            89.967,
+            90.317,
+            90.367,
+            89.817,
+            90.033,
+            89.233,
+            89.533,
+            90.517,
+            90.067,
+            90.05,
+            90.583,
+            90.333,
+            90.9,
+            90.983,
+            90.717,
+            91.033,
+            90.9,
+            90.217,
+            90.65,
+            90.967,
+            91.017,
+            91.017,
+            91.433,
+            91.067,
+            91.2,
+            91.15,
+            90.983,
+            91.2,
+            91.133,
+            91.217,
+            91.1,
+            91.317,
+            91.283,
+            91.2,
+            91.217,
+            91.45,
+            91.417,
+            91.383,
+            91.467,
+            91.25,
+            91.317,
+            91.35,
+            91.467,
+            91.483,
+            91.5,
+            91.45,
+            91.417,
+            91.45,
+            91.45,
+            91.467,
+            91.317
+          ],
+          "loss": [
+            0.31513,
+            0.24837,
+            0.23304,
+            0.22253,
+            0.21731,
+            0.21497,
+            0.20681,
+            0.20335,
+            0.20185,
+            0.19982,
+            0.19764,
+            0.19628,
+            0.19427,
+            0.19428,
+            0.19217,
+            0.19165,
+            0.18947,
+            0.18825,
+            0.1872,
+            0.1885,
+            0.18693,
+            0.18638,
+            0.18343,
+            0.18592,
+            0.18483,
+            0.18294,
+            0.18311,
+            0.18158,
+            0.18367,
+            0.1786,
+            0.17681,
+            0.17619,
+            0.1752,
+            0.17499,
+            0.17382,
+            0.17261,
+            0.17277,
+            0.17334,
+            0.16954,
+            0.16959,
+            0.16983,
+            0.16886,
+            0.16802,
+            0.16839,
+            0.16631,
+            0.16596,
+            0.1659,
+            0.16486,
+            0.16476,
+            0.16519,
+            0.16374,
+            0.16313,
+            0.16387,
+            0.1636,
+            0.16394,
+            0.16325,
+            0.16284,
+            0.16256,
+            0.16238,
+            0.16262
+          ],
+          "val_loss": [
+            0.24417,
+            0.23887,
+            0.22196,
+            0.22489,
+            0.20608,
+            0.19936,
+            0.20289,
+            0.19454,
+            0.20318,
+            0.20044,
+            0.18887,
+            0.18988,
+            0.19426,
+            0.19444,
+            0.20231,
+            0.19806,
+            0.18621,
+            0.19385,
+            0.19415,
+            0.18613,
+            0.18763,
+            0.18064,
+            0.17908,
+            0.18195,
+            0.17904,
+            0.18152,
+            0.19234,
+            0.18495,
+            0.18186,
+            0.17993,
+            0.17844,
+            0.17677,
+            0.17964,
+            0.178,
+            0.17953,
+            0.18015,
+            0.17937,
+            0.17955,
+            0.17886,
+            0.17937,
+            0.17794,
+            0.17854,
+            0.17905,
+            0.17858,
+            0.17787,
+            0.17822,
+            0.17806,
+            0.17812,
+            0.17909,
+            0.17879,
+            0.17825,
+            0.17792,
+            0.17808,
+            0.17794,
+            0.17827,
+            0.17854,
+            0.17868,
+            0.17884,
+            0.17868,
+            0.17912
+          ]
+        },
+        "duration_s": 382.3
+      },
+      "multiclass": {
+        "milestones": [
+          {
+            "epoch": 5,
+            "dl": {
+              "ACC": 76.32,
+              "PR": 75.07,
+              "DR": 76.32,
+              "F1": 75.02,
+              "FAR": 3.35,
+              "FAR_normal": 7.31,
+              "Macro_DR": 45.84,
+              "Macro_F1": 45.2
+            },
+            "hybrid": {
+              "ACC": 79.47,
+              "PR": 78.82,
+              "DR": 79.47,
+              "F1": 78.62,
+              "FAR": 2.94,
+              "FAR_normal": 6.11,
+              "Macro_DR": 53.56,
+              "Macro_F1": 54.1
+            },
+            "alpha_mean": 0.3947,
+            "train_acc": 76.59,
+            "val_acc": 76.25,
+            "train_loss": 0.5802,
+            "val_loss": 0.5819
+          },
+          {
+            "epoch": 10,
+            "dl": {
+              "ACC": 78.6,
+              "PR": 77.05,
+              "DR": 78.6,
+              "F1": 77.14,
+              "FAR": 3.14,
+              "FAR_normal": 5.98,
+              "Macro_DR": 45.75,
+              "Macro_F1": 46.91
+            },
+            "hybrid": {
+              "ACC": 79.71,
+              "PR": 78.65,
+              "DR": 79.71,
+              "F1": 78.83,
+              "FAR": 2.91,
+              "FAR_normal": 5.87,
+              "Macro_DR": 49.67,
+              "Macro_F1": 50.12
+            },
+            "alpha_mean": 0.6162,
+            "train_acc": 77.88,
+            "val_acc": 78.75,
+            "train_loss": 0.5377,
+            "val_loss": 0.5211
+          },
+          {
+            "epoch": 20,
+            "dl": {
+              "ACC": 79.48,
+              "PR": 78.9,
+              "DR": 79.48,
+              "F1": 78.86,
+              "FAR": 2.93,
+              "FAR_normal": 5.93,
+              "Macro_DR": 49.98,
+              "Macro_F1": 52.49
+            },
+            "hybrid": {
+              "ACC": 80.0,
+              "PR": 79.24,
+              "DR": 80.0,
+              "F1": 79.13,
+              "FAR": 2.88,
+              "FAR_normal": 5.16,
+              "Macro_DR": 52.46,
+              "Macro_F1": 53.97
+            },
+            "alpha_mean": 0.6593,
+            "train_acc": 79.34,
+            "val_acc": 79.08,
+            "train_loss": 0.5004,
+            "val_loss": 0.5097
+          },
+          {
+            "epoch": 30,
+            "dl": {
+              "ACC": 79.7,
+              "PR": 79.07,
+              "DR": 79.7,
+              "F1": 78.95,
+              "FAR": 2.91,
+              "FAR_normal": 6.33,
+              "Macro_DR": 51.21,
+              "Macro_F1": 53.44
+            },
+            "hybrid": {
+              "ACC": 80.02,
+              "PR": 79.56,
+              "DR": 80.02,
+              "F1": 79.21,
+              "FAR": 2.9,
+              "FAR_normal": 5.55,
+              "Macro_DR": 52.78,
+              "Macro_F1": 53.91
+            },
+            "alpha_mean": 0.7678,
+            "train_acc": 79.95,
+            "val_acc": 79.75,
+            "train_loss": 0.4808,
+            "val_loss": 0.489
+          },
+          {
+            "epoch": 40,
+            "dl": {
+              "ACC": 80.08,
+              "PR": 78.55,
+              "DR": 80.08,
+              "F1": 78.71,
+              "FAR": 2.94,
+              "FAR_normal": 5.35,
+              "Macro_DR": 50.76,
+              "Macro_F1": 53.62
+            },
+            "hybrid": {
+              "ACC": 80.48,
+              "PR": 79.99,
+              "DR": 80.48,
+              "F1": 79.51,
+              "FAR": 2.87,
+              "FAR_normal": 4.67,
+              "Macro_DR": 54.5,
+              "Macro_F1": 55.62
+            },
+            "alpha_mean": 0.8136,
+            "train_acc": 80.56,
+            "val_acc": 80.45,
+            "train_loss": 0.4662,
+            "val_loss": 0.4817
+          },
+          {
+            "epoch": 50,
+            "dl": {
+              "ACC": 80.23,
+              "PR": 79.22,
+              "DR": 80.23,
+              "F1": 79.43,
+              "FAR": 2.84,
+              "FAR_normal": 5.79,
+              "Macro_DR": 53.59,
+              "Macro_F1": 55.22
+            },
+            "hybrid": {
+              "ACC": 80.47,
+              "PR": 80.04,
+              "DR": 80.47,
+              "F1": 79.81,
+              "FAR": 2.81,
+              "FAR_normal": 5.49,
+              "Macro_DR": 55.04,
+              "Macro_F1": 55.84
+            },
+            "alpha_mean": 0.8115,
+            "train_acc": 81.33,
+            "val_acc": 80.02,
+            "train_loss": 0.4422,
+            "val_loss": 0.4811
+          },
+          {
+            "epoch": 60,
+            "dl": {
+              "ACC": 80.66,
+              "PR": 79.72,
+              "DR": 80.66,
+              "F1": 79.83,
+              "FAR": 2.79,
+              "FAR_normal": 5.25,
+              "Macro_DR": 53.17,
+              "Macro_F1": 55.07
+            },
+            "hybrid": {
+              "ACC": 80.78,
+              "PR": 80.2,
+              "DR": 80.78,
+              "F1": 80.07,
+              "FAR": 2.79,
+              "FAR_normal": 4.7,
+              "Macro_DR": 54.54,
+              "Macro_F1": 55.86
+            },
+            "alpha_mean": 0.8352,
+            "train_acc": 81.78,
+            "val_acc": 80.55,
+            "train_loss": 0.4298,
+            "val_loss": 0.4769
+          }
+        ],
+        "history": {
+          "accuracy": [
+            67.386,
+            73.529,
+            74.66,
+            75.781,
+            76.586,
+            76.743,
+            77.314,
+            77.671,
+            77.924,
+            77.879,
+            78.274,
+            78.357,
+            78.367,
+            78.648,
+            78.933,
+            78.671,
+            78.955,
+            79.236,
+            79.1,
+            79.343,
+            79.257,
+            79.593,
+            79.329,
+            79.674,
+            79.65,
+            79.717,
+            79.66,
+            79.669,
+            79.929,
+            79.948,
+            80.029,
+            80.083,
+            80.107,
+            80.088,
+            80.195,
+            80.195,
+            80.214,
+            80.195,
+            80.376,
+            80.557,
+            80.433,
+            80.617,
+            80.557,
+            80.945,
+            81.021,
+            81.15,
+            81.088,
+            81.174,
+            81.369,
+            81.329,
+            81.569,
+            81.662,
+            81.64,
+            81.681,
+            81.79,
+            81.769,
+            81.75,
+            81.705,
+            81.955,
+            81.781
+          ],
+          "val_accuracy": [
+            72.35,
+            75.267,
+            75.133,
+            76.817,
+            76.25,
+            76.75,
+            78.433,
+            78.367,
+            78.533,
+            78.75,
+            77.683,
+            79.217,
+            78.8,
+            78.6,
+            78.8,
+            78.817,
+            79.1,
+            79.0,
+            79.05,
+            79.083,
+            79.45,
+            78.933,
+            79.4,
+            79.233,
+            79.383,
+            79.983,
+            79.267,
+            79.567,
+            79.8,
+            79.75,
+            79.45,
+            79.85,
+            80.067,
+            80.133,
+            80.017,
+            79.733,
+            80.15,
+            79.3,
+            80.117,
+            80.45,
+            80.133,
+            79.817,
+            79.517,
+            79.95,
+            79.967,
+            79.667,
+            80.15,
+            79.517,
+            80.133,
+            80.017,
+            80.05,
+            80.15,
+            80.1,
+            80.283,
+            80.2,
+            79.933,
+            80.05,
+            80.367,
+            80.5,
+            80.55
+          ],
+          "loss": [
+            0.90855,
+            0.67228,
+            0.6273,
+            0.59998,
+            0.58019,
+            0.57151,
+            0.55814,
+            0.54983,
+            0.54092,
+            0.53771,
+            0.53133,
+            0.52604,
+            0.52411,
+            0.51994,
+            0.51666,
+            0.51554,
+            0.50983,
+            0.50731,
+            0.50136,
+            0.50039,
+            0.49879,
+            0.49855,
+            0.50184,
+            0.49237,
+            0.49271,
+            0.4893,
+            0.48663,
+            0.48687,
+            0.48669,
+            0.48077,
+            0.47809,
+            0.47686,
+            0.47621,
+            0.47538,
+            0.47258,
+            0.47323,
+            0.4716,
+            0.46965,
+            0.46986,
+            0.46619,
+            0.46654,
+            0.46452,
+            0.46483,
+            0.45347,
+            0.45219,
+            0.44856,
+            0.44769,
+            0.44604,
+            0.44454,
+            0.4422,
+            0.43585,
+            0.43651,
+            0.43489,
+            0.43507,
+            0.43343,
+            0.4302,
+            0.43176,
+            0.43062,
+            0.42897,
+            0.42982
+          ],
+          "val_loss": [
+            0.71877,
+            0.61529,
+            0.63334,
+            0.564,
+            0.58194,
+            0.56513,
+            0.53781,
+            0.52879,
+            0.53331,
+            0.5211,
+            0.54401,
+            0.51216,
+            0.52157,
+            0.51681,
+            0.52873,
+            0.5095,
+            0.51626,
+            0.51445,
+            0.50993,
+            0.50965,
+            0.50291,
+            0.5201,
+            0.49811,
+            0.50422,
+            0.49743,
+            0.49509,
+            0.49765,
+            0.49556,
+            0.4905,
+            0.48898,
+            0.49493,
+            0.48805,
+            0.48996,
+            0.49171,
+            0.48738,
+            0.48322,
+            0.48165,
+            0.49589,
+            0.49084,
+            0.48174,
+            0.48374,
+            0.48618,
+            0.49131,
+            0.48402,
+            0.48269,
+            0.48561,
+            0.48764,
+            0.49324,
+            0.48374,
+            0.48108,
+            0.47871,
+            0.48423,
+            0.48212,
+            0.48068,
+            0.47984,
+            0.47952,
+            0.48341,
+            0.47806,
+            0.47853,
+            0.47694
+          ]
+        },
+        "duration_s": 420.1
+      }
+    },
+    "wsn_ds": {
+      "binary": {
+        "milestones": [
+          {
+            "epoch": 5,
+            "dl": {
+              "ACC": 99.52,
+              "PR": 97.21,
+              "DR": 97.56,
+              "F1": 97.39,
+              "FAR": 0.28,
+              "TP": 1080,
+              "TN": 10862,
+              "FP": 31,
+              "FN": 27
+            },
+            "hybrid": {
+              "ACC": 99.58,
+              "PR": 97.23,
+              "DR": 98.28,
+              "F1": 97.75,
+              "FAR": 0.28,
+              "TP": 1088,
+              "TN": 10862,
+              "FP": 31,
+              "FN": 19
+            },
+            "alpha_mean": 0.5386,
+            "train_acc": 99.31,
+            "val_acc": 99.48,
+            "train_loss": 0.0229,
+            "val_loss": 0.0213
+          },
+          {
+            "epoch": 10,
+            "dl": {
+              "ACC": 99.62,
+              "PR": 97.16,
+              "DR": 98.74,
+              "F1": 97.94,
+              "FAR": 0.29,
+              "TP": 1093,
+              "TN": 10861,
+              "FP": 32,
+              "FN": 14
+            },
+            "hybrid": {
+              "ACC": 99.63,
+              "PR": 97.33,
+              "DR": 98.74,
+              "F1": 98.03,
+              "FAR": 0.28,
+              "TP": 1093,
+              "TN": 10863,
+              "FP": 30,
+              "FN": 14
+            },
+            "alpha_mean": 0.68,
+            "train_acc": 99.5,
+            "val_acc": 99.65,
+            "train_loss": 0.018,
+            "val_loss": 0.018
+          },
+          {
+            "epoch": 20,
+            "dl": {
+              "ACC": 99.62,
+              "PR": 97.41,
+              "DR": 98.55,
+              "F1": 97.98,
+              "FAR": 0.27,
+              "TP": 1091,
+              "TN": 10864,
+              "FP": 29,
+              "FN": 16
+            },
+            "hybrid": {
+              "ACC": 99.66,
+              "PR": 97.76,
+              "DR": 98.55,
+              "F1": 98.16,
+              "FAR": 0.23,
+              "TP": 1091,
+              "TN": 10868,
+              "FP": 25,
+              "FN": 16
+            },
+            "alpha_mean": 0.7211,
+            "train_acc": 99.65,
+            "val_acc": 99.67,
+            "train_loss": 0.0145,
+            "val_loss": 0.0162
+          },
+          {
+            "epoch": 30,
+            "dl": {
+              "ACC": 99.69,
+              "PR": 98.11,
+              "DR": 98.55,
+              "F1": 98.33,
+              "FAR": 0.19,
+              "TP": 1091,
+              "TN": 10872,
+              "FP": 21,
+              "FN": 16
+            },
+            "hybrid": {
+              "ACC": 99.71,
+              "PR": 98.29,
+              "DR": 98.55,
+              "F1": 98.42,
+              "FAR": 0.17,
+              "TP": 1091,
+              "TN": 10874,
+              "FP": 19,
+              "FN": 16
+            },
+            "alpha_mean": 0.7446,
+            "train_acc": 99.68,
+            "val_acc": 99.67,
+            "train_loss": 0.0125,
+            "val_loss": 0.0154
+          },
+          {
+            "epoch": 40,
+            "dl": {
+              "ACC": 99.74,
+              "PR": 98.64,
+              "DR": 98.55,
+              "F1": 98.6,
+              "FAR": 0.14,
+              "TP": 1091,
+              "TN": 10878,
+              "FP": 15,
+              "FN": 16
+            },
+            "hybrid": {
+              "ACC": 99.74,
+              "PR": 98.64,
+              "DR": 98.55,
+              "F1": 98.6,
+              "FAR": 0.14,
+              "TP": 1091,
+              "TN": 10878,
+              "FP": 15,
+              "FN": 16
+            },
+            "alpha_mean": 0.7071,
+            "train_acc": 99.73,
+            "val_acc": 99.68,
+            "train_loss": 0.0107,
+            "val_loss": 0.0167
+          },
+          {
+            "epoch": 50,
+            "dl": {
+              "ACC": 99.73,
+              "PR": 98.64,
+              "DR": 98.46,
+              "F1": 98.55,
+              "FAR": 0.14,
+              "TP": 1090,
+              "TN": 10878,
+              "FP": 15,
+              "FN": 17
+            },
+            "hybrid": {
+              "ACC": 99.74,
+              "PR": 98.64,
+              "DR": 98.55,
+              "F1": 98.6,
+              "FAR": 0.14,
+              "TP": 1091,
+              "TN": 10878,
+              "FP": 15,
+              "FN": 16
+            },
+            "alpha_mean": 0.6637,
+            "train_acc": 99.75,
+            "val_acc": 99.7,
+            "train_loss": 0.0102,
+            "val_loss": 0.0178
+          },
+          {
+            "epoch": 60,
+            "dl": {
+              "ACC": 99.74,
+              "PR": 98.64,
+              "DR": 98.55,
+              "F1": 98.6,
+              "FAR": 0.14,
+              "TP": 1091,
+              "TN": 10878,
+              "FP": 15,
+              "FN": 16
+            },
+            "hybrid": {
+              "ACC": 99.73,
+              "PR": 98.55,
+              "DR": 98.55,
+              "F1": 98.55,
+              "FAR": 0.15,
+              "TP": 1091,
+              "TN": 10877,
+              "FP": 16,
+              "FN": 16
+            },
+            "alpha_mean": 0.6543,
+            "train_acc": 99.75,
+            "val_acc": 99.7,
+            "train_loss": 0.0103,
+            "val_loss": 0.0182
+          }
+        ],
+        "history": {
+          "accuracy": [
+            97.255,
+            99.093,
+            99.181,
+            99.25,
+            99.307,
+            99.29,
+            99.386,
+            99.4,
+            99.381,
+            99.502,
+            99.557,
+            99.355,
+            99.543,
+            99.479,
+            99.426,
+            99.56,
+            99.338,
+            99.45,
+            99.602,
+            99.645,
+            99.636,
+            99.629,
+            99.681,
+            99.657,
+            99.617,
+            99.674,
+            99.681,
+            99.679,
+            99.676,
+            99.676,
+            99.7,
+            99.688,
+            99.679,
+            99.676,
+            99.705,
+            99.729,
+            99.702,
+            99.717,
+            99.714,
+            99.729,
+            99.74,
+            99.724,
+            99.75,
+            99.726,
+            99.714,
+            99.748,
+            99.731,
+            99.726,
+            99.738,
+            99.755,
+            99.757,
+            99.75,
+            99.748,
+            99.738,
+            99.724,
+            99.755,
+            99.733,
+            99.76,
+            99.767,
+            99.752
+          ],
+          "val_accuracy": [
+            99.1,
+            99.317,
+            99.35,
+            99.317,
+            99.483,
+            99.417,
+            99.133,
+            99.267,
+            99.483,
+            99.65,
+            99.633,
+            99.45,
+            99.583,
+            99.683,
+            99.433,
+            99.567,
+            99.5,
+            99.55,
+            99.683,
+            99.667,
+            99.667,
+            99.65,
+            99.667,
+            99.633,
+            99.667,
+            99.667,
+            99.683,
+            99.667,
+            99.617,
+            99.667,
+            99.683,
+            99.667,
+            99.667,
+            99.617,
+            99.667,
+            99.667,
+            99.667,
+            99.683,
+            99.667,
+            99.683,
+            99.667,
+            99.7,
+            99.667,
+            99.7,
+            99.683,
+            99.683,
+            99.7,
+            99.683,
+            99.683,
+            99.7,
+            99.683,
+            99.683,
+            99.683,
+            99.683,
+            99.683,
+            99.683,
+            99.7,
+            99.683,
+            99.683,
+            99.7
+          ],
+          "loss": [
+            0.06824,
+            0.02787,
+            0.02488,
+            0.02428,
+            0.02288,
+            0.02279,
+            0.02008,
+            0.0201,
+            0.02024,
+            0.01801,
+            0.01729,
+            0.02066,
+            0.01721,
+            0.01849,
+            0.01985,
+            0.01653,
+            0.02205,
+            0.01812,
+            0.01538,
+            0.01453,
+            0.01497,
+            0.01458,
+            0.01392,
+            0.01407,
+            0.01433,
+            0.01333,
+            0.01261,
+            0.01306,
+            0.01321,
+            0.01248,
+            0.0124,
+            0.01227,
+            0.01265,
+            0.01257,
+            0.01246,
+            0.01149,
+            0.01191,
+            0.01189,
+            0.01133,
+            0.01067,
+            0.01107,
+            0.01091,
+            0.01047,
+            0.01068,
+            0.01098,
+            0.01033,
+            0.01085,
+            0.01073,
+            0.01009,
+            0.01023,
+            0.01015,
+            0.01015,
+            0.01015,
+            0.00987,
+            0.01005,
+            0.0095,
+            0.01021,
+            0.00944,
+            0.00968,
+            0.01032
+          ],
+          "val_loss": [
+            0.0317,
+            0.02653,
+            0.02477,
+            0.02561,
+            0.02133,
+            0.02274,
+            0.02861,
+            0.02664,
+            0.02091,
+            0.01804,
+            0.01849,
+            0.02346,
+            0.01881,
+            0.01641,
+            0.02162,
+            0.01871,
+            0.02125,
+            0.01906,
+            0.01612,
+            0.01623,
+            0.01609,
+            0.01785,
+            0.01625,
+            0.01693,
+            0.01645,
+            0.01593,
+            0.01639,
+            0.01589,
+            0.0167,
+            0.01539,
+            0.01643,
+            0.01712,
+            0.01597,
+            0.01659,
+            0.01606,
+            0.01604,
+            0.0164,
+            0.0163,
+            0.01683,
+            0.0167,
+            0.01791,
+            0.01723,
+            0.01759,
+            0.01761,
+            0.01765,
+            0.01778,
+            0.01746,
+            0.01756,
+            0.01767,
+            0.01784,
+            0.01785,
+            0.01799,
+            0.01804,
+            0.01806,
+            0.01806,
+            0.01805,
+            0.01808,
+            0.01815,
+            0.01822,
+            0.01822
+          ]
+        },
+        "duration_s": 183.2
+      },
+      "multiclass": {
+        "milestones": [
+          {
+            "epoch": 5,
+            "dl": {
+              "ACC": 97.83,
+              "PR": 98.19,
+              "DR": 97.83,
+              "F1": 97.8,
+              "FAR": 0.9,
+              "FAR_normal": 0.33,
+              "Macro_DR": 88.23,
+              "Macro_F1": 86.79
+            },
+            "hybrid": {
+              "ACC": 99.4,
+              "PR": 99.41,
+              "DR": 99.4,
+              "F1": 99.4,
+              "FAR": 0.5,
+              "FAR_normal": 0.23,
+              "Macro_DR": 96.83,
+              "Macro_F1": 96.37
+            },
+            "alpha_mean": 0.1133,
+            "train_acc": 97.48,
+            "val_acc": 97.77,
+            "train_loss": 0.0538,
+            "val_loss": 0.048
+          },
+          {
+            "epoch": 10,
+            "dl": {
+              "ACC": 97.97,
+              "PR": 98.37,
+              "DR": 97.97,
+              "F1": 97.93,
+              "FAR": 0.83,
+              "FAR_normal": 0.2,
+              "Macro_DR": 88.64,
+              "Macro_F1": 87.27
+            },
+            "hybrid": {
+              "ACC": 99.44,
+              "PR": 99.46,
+              "DR": 99.44,
+              "F1": 99.44,
+              "FAR": 0.44,
+              "FAR_normal": 0.21,
+              "Macro_DR": 96.97,
+              "Macro_F1": 96.49
+            },
+            "alpha_mean": 0.1585,
+            "train_acc": 97.89,
+            "val_acc": 97.87,
+            "train_loss": 0.0453,
+            "val_loss": 0.0441
+          },
+          {
+            "epoch": 20,
+            "dl": {
+              "ACC": 98.17,
+              "PR": 98.64,
+              "DR": 98.17,
+              "F1": 98.15,
+              "FAR": 0.7,
+              "FAR_normal": 0.2,
+              "Macro_DR": 90.6,
+              "Macro_F1": 88.8
+            },
+            "hybrid": {
+              "ACC": 99.46,
+              "PR": 99.47,
+              "DR": 99.46,
+              "F1": 99.46,
+              "FAR": 0.44,
+              "FAR_normal": 0.2,
+              "Macro_DR": 97.06,
+              "Macro_F1": 96.56
+            },
+            "alpha_mean": 0.1945,
+            "train_acc": 98.08,
+            "val_acc": 98.03,
+            "train_loss": 0.0399,
+            "val_loss": 0.0402
+          },
+          {
+            "epoch": 30,
+            "dl": {
+              "ACC": 98.12,
+              "PR": 98.61,
+              "DR": 98.12,
+              "F1": 98.05,
+              "FAR": 0.93,
+              "FAR_normal": 0.16,
+              "Macro_DR": 90.13,
+              "Macro_F1": 88.51
+            },
+            "hybrid": {
+              "ACC": 99.45,
+              "PR": 99.46,
+              "DR": 99.45,
+              "F1": 99.45,
+              "FAR": 0.47,
+              "FAR_normal": 0.18,
+              "Macro_DR": 96.93,
+              "Macro_F1": 96.5
+            },
+            "alpha_mean": 0.2262,
+            "train_acc": 98.16,
+            "val_acc": 98.13,
+            "train_loss": 0.0379,
+            "val_loss": 0.039
+          },
+          {
+            "epoch": 40,
+            "dl": {
+              "ACC": 98.38,
+              "PR": 98.61,
+              "DR": 98.38,
+              "F1": 98.37,
+              "FAR": 0.61,
+              "FAR_normal": 0.13,
+              "Macro_DR": 90.99,
+              "Macro_F1": 89.79
+            },
+            "hybrid": {
+              "ACC": 99.47,
+              "PR": 99.48,
+              "DR": 99.47,
+              "F1": 99.47,
+              "FAR": 0.44,
+              "FAR_normal": 0.18,
+              "Macro_DR": 97.02,
+              "Macro_F1": 96.55
+            },
+            "alpha_mean": 0.2504,
+            "train_acc": 98.29,
+            "val_acc": 98.12,
+            "train_loss": 0.0351,
+            "val_loss": 0.038
+          },
+          {
+            "epoch": 50,
+            "dl": {
+              "ACC": 98.48,
+              "PR": 98.6,
+              "DR": 98.48,
+              "F1": 98.49,
+              "FAR": 0.59,
+              "FAR_normal": 0.15,
+              "Macro_DR": 91.44,
+              "Macro_F1": 90.49
+            },
+            "hybrid": {
+              "ACC": 99.46,
+              "PR": 99.47,
+              "DR": 99.46,
+              "F1": 99.46,
+              "FAR": 0.44,
+              "FAR_normal": 0.18,
+              "Macro_DR": 96.96,
+              "Macro_F1": 96.5
+            },
+            "alpha_mean": 0.2483,
+            "train_acc": 98.31,
+            "val_acc": 98.17,
+            "train_loss": 0.0345,
+            "val_loss": 0.0376
+          },
+          {
+            "epoch": 60,
+            "dl": {
+              "ACC": 98.48,
+              "PR": 98.54,
+              "DR": 98.48,
+              "F1": 98.49,
+              "FAR": 0.59,
+              "FAR_normal": 0.13,
+              "Macro_DR": 91.1,
+              "Macro_F1": 90.38
+            },
+            "hybrid": {
+              "ACC": 99.45,
+              "PR": 99.46,
+              "DR": 99.45,
+              "F1": 99.45,
+              "FAR": 0.44,
+              "FAR_normal": 0.18,
+              "Macro_DR": 96.92,
+              "Macro_F1": 96.45
+            },
+            "alpha_mean": 0.2561,
+            "train_acc": 98.33,
+            "val_acc": 98.07,
+            "train_loss": 0.034,
+            "val_loss": 0.0375
+          }
+        ],
+        "history": {
+          "accuracy": [
+            94.052,
+            97.336,
+            97.438,
+            97.564,
+            97.483,
+            97.564,
+            97.655,
+            97.719,
+            97.838,
+            97.893,
+            97.798,
+            97.938,
+            97.945,
+            97.907,
+            98.017,
+            98.081,
+            97.995,
+            97.893,
+            98.04,
+            98.076,
+            97.995,
+            98.09,
+            98.017,
+            98.064,
+            98.029,
+            97.819,
+            98.031,
+            98.117,
+            98.136,
+            98.157,
+            98.124,
+            98.14,
+            98.11,
+            98.188,
+            98.255,
+            98.255,
+            98.302,
+            98.233,
+            98.274,
+            98.288,
+            98.274,
+            98.288,
+            98.288,
+            98.24,
+            98.36,
+            98.314,
+            98.302,
+            98.326,
+            98.35,
+            98.312,
+            98.352,
+            98.31,
+            98.324,
+            98.407,
+            98.336,
+            98.364,
+            98.345,
+            98.3,
+            98.276,
+            98.326
+          ],
+          "val_accuracy": [
+            97.567,
+            97.667,
+            97.8,
+            97.683,
+            97.767,
+            97.683,
+            97.867,
+            97.883,
+            97.983,
+            97.867,
+            98.033,
+            98.067,
+            97.883,
+            98.117,
+            98.15,
+            98.1,
+            98.0,
+            97.933,
+            98.183,
+            98.033,
+            98.183,
+            97.85,
+            98.15,
+            98.167,
+            98.133,
+            98.167,
+            98.15,
+            98.183,
+            97.967,
+            98.133,
+            98.017,
+            98.183,
+            98.217,
+            98.167,
+            98.167,
+            98.15,
+            98.2,
+            98.233,
+            98.183,
+            98.117,
+            98.05,
+            98.167,
+            98.117,
+            97.983,
+            98.1,
+            98.117,
+            97.917,
+            98.133,
+            98.133,
+            98.167,
+            98.183,
+            98.1,
+            98.1,
+            98.067,
+            97.983,
+            97.95,
+            97.983,
+            97.95,
+            97.967,
+            98.067
+          ],
+          "loss": [
+            0.18559,
+            0.06228,
+            0.05706,
+            0.05289,
+            0.05377,
+            0.05187,
+            0.04984,
+            0.04782,
+            0.04685,
+            0.04527,
+            0.0459,
+            0.04357,
+            0.04277,
+            0.04546,
+            0.04187,
+            0.04135,
+            0.04182,
+            0.04365,
+            0.04101,
+            0.0399,
+            0.04122,
+            0.04005,
+            0.04215,
+            0.0392,
+            0.03999,
+            0.04556,
+            0.03945,
+            0.03852,
+            0.03746,
+            0.03792,
+            0.0385,
+            0.03804,
+            0.03751,
+            0.03729,
+            0.03622,
+            0.03671,
+            0.03613,
+            0.03599,
+            0.03561,
+            0.03514,
+            0.03494,
+            0.03468,
+            0.03487,
+            0.03504,
+            0.03468,
+            0.03481,
+            0.03437,
+            0.03465,
+            0.03422,
+            0.03454,
+            0.0345,
+            0.03409,
+            0.03373,
+            0.03385,
+            0.03423,
+            0.034,
+            0.03392,
+            0.03441,
+            0.03412,
+            0.03405
+          ],
+          "val_loss": [
+            0.0602,
+            0.05536,
+            0.05198,
+            0.05453,
+            0.04805,
+            0.05003,
+            0.04624,
+            0.04534,
+            0.0442,
+            0.04412,
+            0.04317,
+            0.04113,
+            0.04849,
+            0.041,
+            0.03882,
+            0.04046,
+            0.04466,
+            0.04403,
+            0.0383,
+            0.04018,
+            0.03801,
+            0.04386,
+            0.04022,
+            0.0381,
+            0.03867,
+            0.03892,
+            0.03802,
+            0.03733,
+            0.04384,
+            0.03904,
+            0.04385,
+            0.03801,
+            0.0379,
+            0.03766,
+            0.03762,
+            0.0376,
+            0.03735,
+            0.03787,
+            0.03787,
+            0.03796,
+            0.03801,
+            0.03763,
+            0.03764,
+            0.03774,
+            0.03739,
+            0.03805,
+            0.03802,
+            0.03762,
+            0.03766,
+            0.03759,
+            0.03784,
+            0.03778,
+            0.03769,
+            0.0377,
+            0.03787,
+            0.03819,
+            0.03781,
+            0.038,
+            0.03761,
+            0.03753
+          ]
+        },
+        "duration_s": 220.8
+      }
+    }
+  },
+  "phase6": {
+    "table18": [
+      {
+        "Reference": "Littérature [1]",
+        "Algorithme": "SVM",
+        "ACC (%)": 62.42,
+        "FAR (%)": "-",
+        "DR (%)": 88.58
+      },
+      {
+        "Reference": "Littérature [2]",
+        "Algorithme": "ICVAE-DNN",
+        "ACC (%)": 89.08,
+        "FAR (%)": 19.01,
+        "DR (%)": 95.68
+      },
+      {
+        "Reference": "Littérature [2]",
+        "Algorithme": "DBN",
+        "ACC (%)": 85.77,
+        "FAR (%)": 30.32,
+        "DR (%)": 98.9
+      },
+      {
+        "Reference": "Halbouni et al. (2022)",
+        "Algorithme": "CNN-LSTM (5 ép., K=8)",
+        "ACC (%)": 93.78,
+        "FAR (%)": 6.0,
+        "DR (%)": 94.53
+      },
+      {
+        "Reference": "Notre reproduction",
+        "Algorithme": "CNN-LSTM seul (5 ép., K=8)",
+        "ACC (%)": 90.18,
+        "FAR (%)": 6.42,
+        "DR (%)": 86.41
+      },
+      {
+        "Reference": "Innovation CyberGuard",
+        "Algorithme": "CNN-LSTM + Règles Expertes (5 ép., K=8)",
+        "ACC (%)": 91.1,
+        "FAR (%)": 7.07,
+        "DR (%)": 89.06
+      },
+      {
+        "Reference": "Innovation CyberGuard (Opt.)",
+        "Algorithme": "CNN-LSTM + Règles Expertes (optimal, K=8)",
+        "ACC (%)": 90.98,
+        "FAR (%)": 7.7,
+        "DR (%)": 89.52
+      }
+    ],
+    "table19": [
+      {
+        "Reference": "Littérature [3]",
+        "Algorithme": "KNN",
+        "ACC (%)": 80.91,
+        "FAR (%)": "-",
+        "DR (%)": 91.28
+      },
+      {
+        "Reference": "Littérature [4]",
+        "Algorithme": "REP Tree",
+        "ACC (%)": 96.67,
+        "FAR (%)": 1.145,
+        "DR (%)": 94.47
+      },
+      {
+        "Reference": "Littérature [5]",
+        "Algorithme": "MLP",
+        "ACC (%)": 85.24,
+        "FAR (%)": 7.35,
+        "DR (%)": 77.83
+      },
+      {
+        "Reference": "Halbouni et al. (2022)",
+        "Algorithme": "CNN-LSTM (5 ép., K=8)",
+        "ACC (%)": 99.64,
+        "FAR (%)": 0.1,
+        "DR (%)": 99.7
+      },
+      {
+        "Reference": "Notre reproduction",
+        "Algorithme": "CNN-LSTM seul (5 ép., K=8)",
+        "ACC (%)": 99.2,
+        "FAR (%)": 0.39,
+        "DR (%)": 98.52
+      },
+      {
+        "Reference": "Innovation CyberGuard",
+        "Algorithme": "CNN-LSTM + Règles Expertes (5 ép., K=8)",
+        "ACC (%)": 99.6,
+        "FAR (%)": 0.17,
+        "DR (%)": 99.23
+      },
+      {
+        "Reference": "Innovation CyberGuard (Opt.)",
+        "Algorithme": "CNN-LSTM + Règles Expertes (optimal, K=8)",
+        "ACC (%)": 99.72,
+        "FAR (%)": 0.21,
+        "DR (%)": 99.6
+      }
+    ],
+    "table20": [
+      {
+        "Reference": "Littérature [4]",
+        "Algorithme": "Logistic Regression (LR)",
+        "ACC (%)": 97.0,
+        "FAR (%)": "-",
+        "DR (%)": 77.7
+      },
+      {
+        "Reference": "Littérature [4]",
+        "Algorithme": "Naïve Bayes (NB)",
+        "ACC (%)": 83.1,
+        "FAR (%)": "-",
+        "DR (%)": 76.5
+      },
+      {
+        "Reference": "Littérature [4]",
+        "Algorithme": "Decision Tree (DT)",
+        "ACC (%)": 99.1,
+        "FAR (%)": "-",
+        "DR (%)": 95.1
+      },
+      {
+        "Reference": "Halbouni et al. (2022)",
+        "Algorithme": "CNN-LSTM (5 ép., K=8)",
+        "ACC (%)": 99.58,
+        "FAR (%)": 0.24,
+        "DR (%)": 97.77
+      },
+      {
+        "Reference": "Notre reproduction",
+        "Algorithme": "CNN-LSTM seul (5 ép., K=8)",
+        "ACC (%)": 99.64,
+        "FAR (%)": 0.16,
+        "DR (%)": 97.66
+      },
+      {
+        "Reference": "Innovation CyberGuard",
+        "Algorithme": "CNN-LSTM + Règles Expertes (5 ép., K=8)",
+        "ACC (%)": 99.68,
+        "FAR (%)": 0.15,
+        "DR (%)": 98.01
+      },
+      {
+        "Reference": "Innovation CyberGuard (Opt.)",
+        "Algorithme": "CNN-LSTM + Règles Expertes (optimal, K=8)",
+        "ACC (%)": 99.74,
+        "FAR (%)": 0.14,
+        "DR (%)": 98.55
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+id,layer,class,precision,support,rule
+R_UNSW_0,Protocole Métier,Normal,1.0,38975,SI sttl <= 64 ET 0 < dttl <= 64 ET ct_state_ttl == 0 ALORS Normal (handshake équilibré)
+R_UNSW_EXP,Protocole Métier,Exploits,0.6366,16546,SI sttl == 62 ET sbytes > 500 ET dbytes > 0 ALORS Exploits (charge utile asymétrique)
+R_UNSW_S1,Clause Symbolique,Normal,1.0,39558,SI sttl <= 61 ET sinpkt > 0.0005 ALORS Normal
+R_UNSW_S2,Clause Symbolique,Normal,1.0,3163,SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst > 1.5 ET ct_dst_sport_ltm <= 2.5 ET ct_state_ttl > 2.5 ET ... ALORS Normal
+R_UNSW_S3,Clause Symbolique,Generic,1.0,3822,SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst > 1.5 ET ct_dst_sport_ltm > 2.5 ET sbytes <= 117 ET ... ALORS Generic
+R_UNSW_S4,Clause Symbolique,Generic,1.0,417,SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst > 1.5 ET ct_dst_sport_ltm <= 2.5 ET ct_state_ttl <= 2.5 ET ... ALORS Generic
+R_UNSW_S5,Clause Symbolique,Exploits,1.0,267,SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst <= 1.5 ET sbytes <= 565 ET sbytes <= 563 ET ... ALORS Exploits
+R_UNSW_S6,Clause Symbolique,Exploits,1.0,70,SI sttl > 61 ET dbytes > 1.43e+03 ET sttl <= 158 ET dmean > 43.5 ET sloss <= 5.5 ET ... ALORS Exploits
+R_UNSW_S7,Clause Symbolique,Fuzzers,1.0,53,SI sttl > 61 ET dbytes > 1.43e+03 ET sttl > 158 ET dmean <= 98 ET dinpkt > 1.11e+03 ALORS Fuzzers
+R_UNSW_S8,Clause Symbolique,Fuzzers,1.0,43,SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst > 1.5 ET ct_dst_sport_ltm <= 2.5 ET ct_state_ttl <= 2.5 ET ... ALORS Fuzzers
+R_UNSW_S9,Clause Symbolique,DoS,1.0,107,SI sttl > 61 ET dbytes > 1.43e+03 ET sttl > 158 ET dmean <= 98 ET dinpkt <= 1.11e+03 ET ... ALORS DoS
+R_UNSW_S10,Clause Symbolique,DoS,1.0,28,SI sttl > 61 ET dbytes > 1.43e+03 ET sttl <= 158 ET dmean <= 43.5 ET dur <= 3.38 ALORS DoS
+R_UNSW_S11,Clause Symbolique,Reconnaissance,1.0,2298,SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst <= 1.5 ET sbytes <= 565 ET sbytes > 563 ET ... ALORS Reconnaissance
+R_UNSW_S12,Clause Symbolique,Reconnaissance,1.0,448,SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst <= 1.5 ET sbytes <= 565 ET sbytes <= 563 ET ... ALORS Reconnaissance
+R_UNSW_S13,Clause Symbolique,Analysis,1.0,17,SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst > 1.5 ET ct_dst_sport_ltm <= 2.5 ET ct_state_ttl <= 2.5 ET ... ALORS Analysis
+R_UNSW_S14,Clause Symbolique,Backdoor,0.9552,67,SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst <= 1.5 ET sbytes <= 565 ET sbytes <= 563 ET ... ALORS Backdoor
+R_UNSW_S15,Clause Symbolique,Shellcode,0.875,24,SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst <= 1.5 ET sbytes > 565 ET service <= 4 ET ... ALORS Shellcode
+R_UNSW_S16,Clause Symbolique,Shellcode,0.875,16,SI sttl > 61 ET dbytes <= 1.43e+03 ET ct_srv_dst <= 1.5 ET sbytes <= 565 ET sbytes <= 563 ET ... ALORS Shellcode
+R_UNSW_S17,Clause Symbolique,Worms,0.8667,15,SI sttl > 61 ET dbytes > 1.43e+03 ET sttl > 158 ET dmean > 98 ET dbytes > 5.63e+03 ET ... ALORS Worms

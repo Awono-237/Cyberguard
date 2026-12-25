@@ -1,0 +1,4 @@
+Dataset,Lignes_Brutes,NaN_Inf_Supprimes,Doublons_Supprimes,Lignes_Nettoyees_Totales,Lignes_Travail_Experimentation,Caracteristiques_Disponibles,Caracteristiques_Optimales_SelectKBest
+CIC-IDS2017,2313810,0,82004,2230322,193249,69,50
+UNSW-NB15,257673,0,94928,162745,162745,42,42
+WSN-DS,374661,0,8873,365788,365788,18,18
