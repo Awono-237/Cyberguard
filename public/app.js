@@ -30,25 +30,25 @@ const INNOVATION_GAINS_3DS = [
 ];
 
 const SCIENTIFIC_FIGURES = [
-  { file: "fig19_benchmark_global_innovation.png", label: "Fig. 19 — Benchmark Global (Halbouni CNN-LSTM vs Innovation CyberGuard sur 3 Datasets)" },
-  { file: "fig01_methodologie_hybride.png", label: "Fig. 1 — Organigramme Méthodologique Hybride (Nettoyage, K-Fold, CNN-LSTM & Règles Expertes)" },
-  { file: "fig02_architecture_cnn_lstm_regles.png", label: "Fig. 2 — Architecture Détaillée 3 Blocs CNN-LSTM (16→32→64) + Branche Règles Expertes" },
-  { file: "fig03_convolution_et_lstm.png", label: "Fig. 3 — Formules Mathématiques : Convolution 1D, BatchNorm, Portes LSTM & Fusion" },
-  { file: "fig04_nettoyage_et_selectkbest.png", label: "Fig. 4 — Sélection de Caractéristiques SelectKBest sur les 3 Datasets" },
-  { file: "fig15_confusion_matrix_cicids2017.png", label: "Fig. 15 — Matrices de Confusion Comparatives : CIC-IDS2017 (K=8, 5 ép.)" },
-  { file: "fig16_confusion_matrix_unsw_nb15.png", label: "Fig. 16 — Matrices de Confusion Comparatives : UNSW-NB15 (K=8, 5 ép.)" },
-  { file: "fig17_confusion_matrix_wsn_ds.png", label: "Fig. 17 — Matrices de Confusion Comparatives : WSN-DS (Blackhole 38,3% → 99,4%)" },
-  { file: "fig18_anti_overfitting_courbes.png", label: "Fig. 18 — Preuve Anti-Surapprentissage sur 60 Époques (Dropout 0.2 + BatchNorm)" },
-  { file: "fig05_kfold_dr_cicids2017.png", label: "Fig. 5 — Effet Stratified K-Fold sur DR par classe (CIC-IDS2017)" },
-  { file: "fig06_kfold_far_cicids2017.png", label: "Fig. 6 — Effet Stratified K-Fold sur FAR par classe (CIC-IDS2017)" },
-  { file: "fig07_kfold_dr_unsw_nb15.png", label: "Fig. 7 — Effet Stratified K-Fold sur DR par classe (UNSW-NB15)" },
-  { file: "fig08_kfold_far_unsw_nb15.png", label: "Fig. 8 — Effet Stratified K-Fold sur FAR par classe (UNSW-NB15)" },
-  { file: "fig09_kfold_dr_wsn_ds.png", label: "Fig. 9 — Effet Stratified K-Fold sur DR par classe (WSN-DS)" },
-  { file: "fig10_kfold_far_wsn_ds.png", label: "Fig. 10 — Effet Stratified K-Fold sur FAR par classe (WSN-DS)" },
-  { file: "fig11_epochs_dr_binary.png", label: "Fig. 11 — Effet des Époques (5→60) sur DR en Classification Binaire" },
-  { file: "fig12_epochs_far_binary.png", label: "Fig. 12 — Effet des Époques (5→60) sur FAR en Classification Binaire" },
-  { file: "fig13_epochs_dr_multiclass.png", label: "Fig. 13 — Effet des Époques (5→60) sur DR en Classification Multiclasse" },
-  { file: "fig14_epochs_far_multiclass.png", label: "Fig. 14 — Effet des Époques (5→60) sur FAR en Classification Multiclasse" }
+  { file: "fig19_benchmark_global_innovation.png", label: "Fig. 19 — Benchmark Global (Halbouni CNN-LSTM vs Innovation CyberGuard sur 3 Datasets)", desc: "Synthèse finale ACC / DR / FAR sur les 3 datasets : CyberGuard Hybride bat le CNN-LSTM seul sur tous les benchmarks et dépasse Halbouni (2022) sur CIC-IDS2017 (99,72 %–99,74 %) et WSN-DS (99,74 %, FAR 0,14 %)." },
+  { file: "fig01_methodologie_hybride.png", label: "Fig. 1 — Organigramme Méthodologique Hybride (Nettoyage, K-Fold, CNN-LSTM & Règles Expertes)", desc: "Chaîne complète anti-fuite : nettoyage strict des 3 datasets, prétraitement sur Train, traitement parallèle CNN-LSTM 3 blocs + Règles Expertes bicouche et Fusion Adaptative Neuro-Symbolique α(x)." },
+  { file: "fig02_architecture_cnn_lstm_regles.png", label: "Fig. 2 — Architecture Détaillée 3 Blocs CNN-LSTM (16→32→64) + Branche Règles Expertes", desc: "Empilement de 3 blocs Conv1D(ReLU) → MaxPool1D → BatchNorm(0,9) → LSTM → Dropout(0,2) couplé à la branche symbolique (règles LEACH/TCP/TTL + clauses SI...ET...ALORS) et la porte α(x)." },
+  { file: "fig03_convolution_et_lstm.png", label: "Fig. 3 — Formules Mathématiques : Convolution 1D, BatchNorm, Portes LSTM & Fusion", desc: "Illustration complète des Équations 1 à 11 : extraction spatiale Conv1D, normalisation BatchNorm, cellule LSTM à 4 portes et pondération entropique u(P)." },
+  { file: "fig04_nettoyage_et_selectkbest.png", label: "Fig. 4 — Sélection de Caractéristiques SelectKBest sur les 3 Datasets", desc: "Les courbes hybrides (traits pleins) surpassent systématiquement le CNN-LSTM seul (pointillés) en ACC et FAR. Optima retenus : 50 variables (CIC-IDS2017), 42 (UNSW-NB15) et 18 (WSN-DS)." },
+  { file: "fig15_confusion_matrix_cicids2017.png", label: "Fig. 15 — Matrices de Confusion Comparatives : CIC-IDS2017 (K=8, 5 ép.)", desc: "Les 149 faux positifs Normal → Web Attack du CNN-LSTM seul tombent à 0 avec le système hybride, et le rappel progresse sur toutes les classes (SSH-Patator 90,4 % → 98,3 %, Web Attack 93,2 % → 94,9 %)." },
+  { file: "fig16_confusion_matrix_unsw_nb15.png", label: "Fig. 16 — Matrices de Confusion Comparatives : UNSW-NB15 (K=8, 5 ép.)", desc: "Réactivation nette des diagonales sur les attaques ultra-rares : Worms (0 % → 20,6 %), Analysis (1 % → 9,3 %), Backdoor (6,9 % → 13,8 %), Shellcode (50,9 % → 59,1 %) et Fuzzers (42,8 % → 46,8 %)." },
+  { file: "fig17_confusion_matrix_wsn_ds.png", label: "Fig. 17 — Matrices de Confusion Comparatives : WSN-DS (Blackhole 38,3% → 99,4%)", desc: "Les règles physiques LEACH éliminent quasi totalement la confusion Blackhole/Grayhole : Blackhole bondit de 38,3 % à 99,4 % (+61,1 pts) et l'Accuracy multiclasse atteint 99,56 %." },
+  { file: "fig18_anti_overfitting_courbes.png", label: "Fig. 18 — Preuve Anti-Surapprentissage sur 60 Époques (Dropout 0.2 + BatchNorm)", desc: "Les 6 courbes Train vs Validation (Accuracy et Loss) confirment l'absence totale de surapprentissage sur 60 époques : écart |Train-Val| de 0,00 % (CIC-IDS2017), 0,26 % (WSN-DS) et 1,23 % (UNSW-NB15)." },
+  { file: "fig05_kfold_dr_cicids2017.png", label: "Fig. 5 — Effet Stratified K-Fold sur DR par classe (CIC-IDS2017)", desc: "Le panneau hybride (droite) stabilise toutes les 6 classes entre 95 % et 100 % sur K=2..10, supprimant les creux de rappel de SSH-Patator et Web Attack." },
+  { file: "fig06_kfold_far_cicids2017.png", label: "Fig. 6 — Effet Stratified K-Fold sur FAR par classe (CIC-IDS2017)", desc: "Suppression des pics de faux positifs sur Normal et Web Attack : le FAR multiclasse à K=8 chute de 0,35 % à 0,14 % (-60 % de fausses alertes)." },
+  { file: "fig07_kfold_dr_unsw_nb15.png", label: "Fig. 7 — Effet Stratified K-Fold sur DR par classe (UNSW-NB15)", desc: "Les classes rares (Worms, Analysis, Backdoor, Shellcode) décollent durablement sur K=2..10 dans le panneau hybride tout en stabilisant les classes majeures." },
+  { file: "fig08_kfold_far_unsw_nb15.png", label: "Fig. 8 — Effet Stratified K-Fold sur FAR par classe (UNSW-NB15)", desc: "Lissage des oscillations de faux positifs sur Normal, Exploits et DoS et réduction systématique du FAR multiclasse sur chaque pli K (jusqu'à 2,75 %)." },
+  { file: "fig09_kfold_dr_wsn_ds.png", label: "Fig. 9 — Effet Stratified K-Fold sur DR par classe (WSN-DS)", desc: "La courbe Blackhole, bloquée entre 38 % et 72 % en CNN-LSTM seul, se plaque autour de 99 % sur l'ensemble des plis K grâce aux règles LEACH." },
+  { file: "fig10_kfold_far_wsn_ds.png", label: "Fig. 10 — Effet Stratified K-Fold sur FAR par classe (WSN-DS)", desc: "Effondrement du FAR sur Grayhole (1,80 % → 0,10 %) et baisse du FAR multiclasse global de 0,76 % à 0,41 % à K=8." },
+  { file: "fig11_epochs_dr_binary.png", label: "Fig. 11 — Effet des Époques (5→60) sur DR en Classification Binaire", desc: "L'hybride domine dès l'époque 5 et culmine à 99,60 % (CIC-IDS2017), 98,74 % (WSN-DS) et 89,52 % (UNSW-NB15)." },
+  { file: "fig12_epochs_far_binary.png", label: "Fig. 12 — Effet des Époques (5→60) sur FAR en Classification Binaire", desc: "Verrouillage immédiat du FAR à 0,20 %–0,21 % sur CIC-IDS2017 (vs 1,83 % en DL à l'ép. 5) et 0,14 %–0,15 % sur WSN-DS." },
+  { file: "fig13_epochs_dr_multiclass.png", label: "Fig. 13 — Effet des Époques (5→60) sur DR en Classification Multiclasse", desc: "Convergence accélérée : WSN-DS atteint 99,40 %–99,47 % dès l'époque 5 (+1,6 pt sur le DL seul) et CIC-IDS2017 culmine à 99,53 %." },
+  { file: "fig14_epochs_far_multiclass.png", label: "Fig. 14 — Effet des Époques (5→60) sur FAR en Classification Multiclasse", desc: "Baisse continue du FAR multiclasse jusqu'à 0,17 %–0,18 % (CIC-IDS2017), 0,44 % (WSN-DS) et 2,79 % (UNSW-NB15)." }
 ];
 
 const MITRE_CATALOG = [
@@ -555,9 +555,21 @@ function renderEvalTables() {
       const url = `/figures/${f.file}`;
       img.src = url;
       img.alt = f.label;
-      cap.textContent = f.label;
+      cap.innerHTML = `<strong>${escapeHtml(f.label)}</strong><br/><span>${escapeHtml(f.desc || "")}</span>`;
       openBtn.href = url;
     };
+    const grid = document.getElementById("eval-figures-grid");
+    if (grid) {
+      grid.innerHTML = SCIENTIFIC_FIGURES.map((f, idx) => `
+        <div style="background:#161b26; border:1px solid #2b3447; border-radius:8px; padding:0.65rem; display:flex; flex-direction:column; gap:0.45rem;">
+          <div style="font-weight:600; font-size:0.86rem; color:#e2e8f0;">${escapeHtml(f.label)}</div>
+          <a href="/figures/${f.file}" target="_blank" rel="noopener" style="background:#ffffff; border-radius:6px; padding:0.35rem; display:block;">
+            <img src="/figures/${f.file}" alt="${escapeHtml(f.label)}" loading="lazy" style="width:100%; height:auto; display:block; border-radius:4px;" />
+          </a>
+          <div class="muted" style="font-size:0.79rem; line-height:1.38;">${escapeHtml(f.desc || "")}</div>
+        </div>
+      `).join("");
+    }
     sel.addEventListener("change", (e) => updateFig(e.target.value));
     updateFig(0);
   }

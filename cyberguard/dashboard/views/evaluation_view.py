@@ -21,6 +21,7 @@ from cyberguard.dashboard.charts import (
     plot_top_features_importance,
     plot_training_curves,
 )
+from cyberguard.dashboard.figures_catalog import render_scientific_figures_gallery
 from cyberguard.dashboard.resources import (
     get_pipeline_bundle,
     list_available_models,
@@ -337,10 +338,9 @@ def render_evaluation_view() -> None:
                     st.dataframe(pd.read_csv(fp), use_container_width=True, hide_index=True)
 
         if os.path.isdir(figs_root):
-            pngs = sorted(f for f in os.listdir(figs_root) if f.endswith(".png"))
-            if pngs:
-                sel_fig = st.selectbox("Afficher une des 19 figures haute résolution (300 DPI)", options=pngs, index=len(pngs) - 1, key="hal_fig_sel")
-                st.image(os.path.join(figs_root, sel_fig), caption=sel_fig, use_container_width=True)
+            st.divider()
+            st.markdown("### Galerie Interactive des 19 Figures Scientifiques Améliorées (300 DPI)")
+            render_scientific_figures_gallery(key_prefix="eval_hal_figs", default_view="Grille (2 colonnes)")
 
     with tab_soc:
         _render_soc_briefing(sel_model, rep, art.get("per_class_df"), art.get("conf_mat_df"), art.get("comparison_df"))
