@@ -14,8 +14,11 @@ Contient TOUT le nécessaire pour une soutenance devant un jury scientifique :
 
 from __future__ import annotations
 
+import base64
+import io
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 import nbformat as nbf
@@ -23,6 +26,34 @@ import nbformat as nbf
 ROOT_DIR = Path(__file__).resolve().parents[1]
 NB_PATH = ROOT_DIR / "CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.ipynb"
 HTML_PATH = ROOT_DIR / "docs" / "CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.html"
+
+
+def _build_offline_bundle_b64() -> str:
+    """Empaquette (ZIP niveau 9 + base64) tout le nécessaire pour exécuter le notebook
+    100 % hors-ligne et de manière autonome, même si le .ipynb est copié seul sans le dépôt.
+    """
+    rel_files = [
+        "cyberguard/__init__.py",
+        "cyberguard/halbouni_hybrid/__init__.py",
+        "cyberguard/halbouni_hybrid/datasets.py",
+        "cyberguard/halbouni_hybrid/expert_rules.py",
+        "cyberguard/halbouni_hybrid/metrics.py",
+        "cyberguard/halbouni_hybrid/models.py",
+        "reports/halbouni_hybrid/results_all.json",
+        "scripts/generate_halbouni_figures.py",
+    ]
+    tables_dir = ROOT_DIR / "reports" / "halbouni_hybrid" / "tables"
+    for csv_path in sorted(tables_dir.glob("*.csv")):
+        rel_files.append(csv_path.relative_to(ROOT_DIR).as_posix())
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, mode="w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        for rel in rel_files:
+            src = ROOT_DIR / rel
+            if not src.exists():
+                raise FileNotFoundError(f"Fichier requis pour le bundle hors-ligne introuvable : {src}")
+            zf.write(src, arcname=rel)
+    return base64.b64encode(buf.getvalue()).decode("ascii")
 
 
 def build_notebook() -> Path:
@@ -58,37 +89,63 @@ def build_notebook() -> Path:
 | **Résultats clés (Hybride vs CNN-LSTM seul)** | **CIC-IDS2017 :** `99,74 %` binaire (`FAR 0,15 %`), `99,63 %` multiclasse (`149 → 0` FP *Web Attack*, *SSH-Patator* `90,4 % → 98,3 %`).<br>**WSN-DS :** `99,74 %` binaire (`FAR 0,14 %`), `99,56 %` multiclasse (**`Blackhole : 38,3 % → 99,4 %`**, soit **+61,1 pts**).<br>**UNSW-NB15** *(dédoublonné strict `162 745`)* : gain sur tous les $K$, réactivation de *Worms* (`0 % → 20,6 %`), *Analysis* (`1 % → 9,6 %`), *Backdoor* (`6,9 % → 14,1 %`), *Shellcode* (`49 % → 58,4 %`). |
 | **Garantie Anti-Fuite & Anti-Surapprentissage** | Zéro fuite (`StandardScaler`, `SelectKBest`, `OrdinalEncoder` et règles appris uniquement sur Train ; fusion apprise sur Validation ; test 20 % intact). Sur 60 époques : `Train ≈ Val` (`CIC-IDS2017 : 99,42 % / 99,42 %`, `WSN-DS : 98,33 % / 98,07 %`, `UNSW-NB15 : 81,78 % / 80,55 %`). |
 
-> **Compatibilité VS Code & Google Colab :** Par défaut (`RUN_FULL_TRAINING = False`), ce notebook recharge les résultats réels pré-calculés (`reports/halbouni_hybrid/results_all.json`), affiche tous les tableaux stylisés, les 19 figures 300 DPI, le code source des modules et exécute en direct le réseau Keras et les règles expertes. Passez `RUN_FULL_TRAINING = True` pour ré-exécuter l'entraînement complet des 6 phases.
+> **Exécution 100 % Hors-Ligne & Autonome (VS Code, Jupyter, Google Colab) :** Aucune connexion Internet n'est requise. Si le notebook est ouvert dans le projet local, il lit directement les artefacts sur disque. S'il est copié **seul** sur une autre machine (clé USB, poste hors-ligne ou importé seul dans Colab), il extrait automatiquement son bundle embarqué (code source, `results_all.json`, 22 tableaux CSV et générateur des 19 figures 300 DPI) et exécute l'intégralité des cellules localement. Passez `RUN_FULL_TRAINING = True` uniquement si les datasets bruts (`data/raw/`) sont présents localement pour relancer les 6 phases d'entraînement.
 """)
 
     # ------------------------------------------------------------------
-    # CELLULE 1 : ENVIRONNEMENT & UTILITAIRES
+    # CELLULE 0 (MASQUÉE) : BUNDLE EMBARQUÉ 100 % HORS-LIGNE
+    # ------------------------------------------------------------------
+    bundle_b64 = _build_offline_bundle_b64()
+    bundle_cell = nbf.v4.new_code_cell(
+        "#@title Ressources embarquées (Mode 100 % Hors-Ligne — aucune connexion Internet requise)\n"
+        f'_OFFLINE_BUNDLE_B64 = "{bundle_b64}"\n'
+        'print(f"Bundle autonome hors-ligne prêt ({len(_OFFLINE_BUNDLE_B64) // 1024} Ko encodés).")'
+    )
+    bundle_cell["metadata"]["tags"] = ["hide_input"]
+    bundle_cell["metadata"]["jupyter"] = {"source_hidden": True}
+    bundle_cell["metadata"]["cellView"] = "form"
+    cells.append(bundle_cell)
+
+    # ------------------------------------------------------------------
+    # CELLULE 1 : ENVIRONNEMENT & UTILITAIRES (ZÉRO INTERNET)
     # ------------------------------------------------------------------
     code(r"""
 %matplotlib inline
 
+import base64
 import importlib.metadata
 import inspect
+import io
 import json
 import os
 import subprocess
 import sys
 import time
+import zipfile
 from pathlib import Path
 
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 
-# Support automatique Google Colab
-REPO_URL = "https://github.com/Awono-237/Cyberguard.git"
-if not (Path.cwd() / "cyberguard" / "halbouni_hybrid").exists():
-    base_dir = Path("/content") if Path("/content").exists() else Path.cwd()
-    colab_dir = base_dir / "Cyberguard"
-    if not colab_dir.exists():
-        print("Clonage automatique du dépôt CyberGuard...")
-        subprocess.run(["git", "clone", "--depth", "1", REPO_URL, str(colab_dir)], check=True)
-    os.chdir(colab_dir)
+# Résolution 100 % HORS-LIGNE :
+# 1) Utilise le dépôt local si présent (dossier courant ou parent) ;
+# 2) Sinon extrait le bundle autonome embarqué dans ./_cyberguard_offline (zéro connexion Internet).
+def _resolve_offline_root() -> tuple[Path, str]:
+    for cand in [Path.cwd(), Path.cwd().parent]:
+        if (cand / "cyberguard" / "halbouni_hybrid").exists() and (
+            cand / "reports" / "halbouni_hybrid" / "results_all.json"
+        ).exists():
+            return cand.resolve(), "Dépôt local (hors-ligne)"
 
-ROOT = Path.cwd()
+    offline_dir = (Path.cwd() / "_cyberguard_offline").resolve()
+    marker = offline_dir / "reports" / "halbouni_hybrid" / "results_all.json"
+    if not marker.exists():
+        offline_dir.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(io.BytesIO(base64.b64decode(_OFFLINE_BUNDLE_B64)), "r") as zf:
+            zf.extractall(offline_dir)
+    return offline_dir, "Bundle autonome embarqué (100 % hors-ligne)"
+
+
+ROOT, RUNTIME_MODE = _resolve_offline_root()
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -103,9 +160,18 @@ RESULTS_JSON = ROOT / "reports" / "halbouni_hybrid" / "results_all.json"
 TABLES_DIR = ROOT / "reports" / "halbouni_hybrid" / "tables"
 FIG_DIR = ROOT / "reports" / "halbouni_hybrid" / "figures"
 
-if RUN_FULL_TRAINING or not RESULTS_JSON.exists():
-    subprocess.run([sys.executable, "scripts/run_halbouni_hybrid_study.py", "--phases", "1", "2", "3", "4", "5", "6", "--seed", "42"], check=True)
-    subprocess.run([sys.executable, "scripts/generate_halbouni_figures.py"], check=True)
+if RUN_FULL_TRAINING:
+    train_script = ROOT / "scripts" / "run_halbouni_hybrid_study.py"
+    if not train_script.exists():
+        raise FileNotFoundError(
+            "Le ré-entraînement complet (RUN_FULL_TRAINING=True) nécessite le dépôt complet avec data/raw/."
+        )
+    subprocess.run(
+        [sys.executable, str(train_script), "--phases", "1", "2", "3", "4", "5", "6", "--seed", "42"],
+        check=True,
+        cwd=str(ROOT),
+    )
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "generate_halbouni_figures.py")], check=True, cwd=str(ROOT))
 
 with open(RESULTS_JSON, "r", encoding="utf-8") as f:
     RES = json.load(f)
@@ -114,7 +180,12 @@ with open(RESULTS_JSON, "r", encoding="utf-8") as f:
 def show_fig(filename: str, width: int = 980) -> None:
     path = FIG_DIR / filename
     if not path.exists():
-        subprocess.run([sys.executable, "scripts/generate_halbouni_figures.py"], check=True)
+        print("Génération locale hors-ligne des 19 figures haute résolution (300 DPI)...")
+        subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "generate_halbouni_figures.py")],
+            check=True,
+            cwd=str(ROOT),
+        )
     display(Image(filename=str(path), width=width))
 
 
@@ -140,13 +211,21 @@ def show_table(df: pd.DataFrame, title: str, highlight_cols: list[str] | None = 
     display(styler)
 
 
+def _pkg_version(pkg: str) -> str:
+    try:
+        return importlib.metadata.version(pkg)
+    except importlib.metadata.PackageNotFoundError:
+        return "non installé (optionnel)"
+
+
 env_pkgs = ["numpy", "pandas", "scikit-learn", "scipy", "tensorflow", "keras", "matplotlib", "pyarrow"]
 env_df = pd.DataFrame(
-    [{"Composant": "Python", "Version": sys.version.split()[0]}]
-    + [{"Composant": p, "Version": importlib.metadata.version(p)} for p in env_pkgs]
+    [{"Composant": "Python", "Version": sys.version.split()[0]}, {"Composant": "Mode d'exécution", "Version": RUNTIME_MODE}]
+    + [{"Composant": p, "Version": _pkg_version(p)} for p in env_pkgs]
 )
-show_table(env_df, "Environnement Logiciel Reproductible (CyberGuard)")
-print(f"Artefacts vérifiés : {len(list(FIG_DIR.glob('*.png')))} figures (300 DPI) | {len(list(TABLES_DIR.glob('*.csv')))} tableaux CSV")
+show_table(env_df, "Environnement Logiciel Reproductible — Exécution 100 % Hors-Ligne (CyberGuard)")
+print(f"Mode : {RUNTIME_MODE} | Répertoire actif : {ROOT}")
+print(f"Artefacts vérifiés : {len(list(FIG_DIR.glob('*.png')))} figures prêtes | {len(list(TABLES_DIR.glob('*.csv')))} tableaux CSV")
 """)
 
     # ------------------------------------------------------------------
@@ -551,37 +630,43 @@ show_fig("fig19_benchmark_global_innovation.png", width=980)
     return NB_PATH
 
 
+def export_html(nb_path: Path = NB_PATH, html_path: Path = HTML_PATH) -> Path:
+    from nbconvert import HTMLExporter
+    from nbconvert.preprocessors import TagRemovePreprocessor
+    from traitlets.config import Config
+
+    cfg = Config()
+    cfg.TagRemovePreprocessor.enabled = True
+    cfg.TagRemovePreprocessor.remove_input_tags = {"hide_input"}
+    exporter = HTMLExporter(config=cfg)
+    exporter.register_preprocessor(TagRemovePreprocessor(config=cfg), enabled=True)
+
+    nb = nbf.read(nb_path, as_version=4)
+    body, _ = exporter.from_notebook_node(nb)
+    html_path.parent.mkdir(parents=True, exist_ok=True)
+    html_path.write_text(body, encoding="utf-8")
+    return html_path
+
+
 def compile_and_export() -> None:
+    from nbclient import NotebookClient
+
     build_notebook()
-    print("Compilation (exécution intégrale) du notebook Jury...")
-    subprocess.run(
-        [
-            sys.executable, "-m", "jupyter", "nbconvert",
-            "--to", "notebook",
-            "--execute",
-            "--inplace",
-            "--ExecutePreprocessor.timeout=300",
-            str(NB_PATH),
-        ],
-        check=True,
-        cwd=str(ROOT_DIR),
+    print("Compilation (exécution intégrale hors-ligne) du notebook Jury...")
+    nb = nbf.read(NB_PATH, as_version=4)
+    client = NotebookClient(
+        nb,
+        timeout=300,
+        kernel_name="python3",
+        resources={"metadata": {"path": str(ROOT_DIR)}},
     )
+    client.execute()
+    nbf.write(nb, NB_PATH)
     print(f"Notebook Jury compilé : {NB_PATH}")
 
     print("Export HTML autonome pour le site & la soutenance...")
-    HTML_PATH.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
-        [
-            sys.executable, "-m", "jupyter", "nbconvert",
-            "--to", "html",
-            "--output-dir", str(HTML_PATH.parent),
-            "--output", HTML_PATH.name,
-            str(NB_PATH),
-        ],
-        check=True,
-        cwd=str(ROOT_DIR),
-    )
-    print(f"Export HTML généré : {HTML_PATH}")
+    out_html = export_html(NB_PATH, HTML_PATH)
+    print(f"Export HTML généré : {out_html}")
 
 
 if __name__ == "__main__":

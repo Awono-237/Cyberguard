@@ -271,7 +271,7 @@ def render_evaluation_view() -> None:
                 m6.metric("FNR", f"{hyb['FNR']:.2f} %")
 
     downloads = [
-        ("Notebook Jury compilé — 3 Datasets (.ipynb)", "CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.ipynb", "application/x-ipynb+json"),
+        ("Notebook Jury 100 % Hors-Ligne (.ipynb)", "CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.ipynb", "application/x-ipynb+json"),
         ("Notebook Jury compilé — HTML (19 figures)", os.path.join("docs", "CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.html"), "text/html"),
         ("Rapport Scientifique 3 Datasets (.md)", os.path.join("docs", "RAPPORT_METHODE_CNN_LSTM_REGLES_EXPERTES.md"), "text/markdown"),
         ("Archive Notebook v1 (.ipynb)", "CyberGuard_IDS_Hybride_Scientifique.ipynb", "application/x-ipynb+json"),
@@ -279,7 +279,7 @@ def render_evaluation_view() -> None:
     ]
     avail_dl = [(lbl, p, mime) for lbl, p, mime in downloads if os.path.exists(p)]
     if avail_dl:
-        with st.expander("Télécharger le Notebook Jury compilé (.ipynb / HTML) & les Rapports"):
+        with st.expander("Télécharger le Notebook Jury 100 % Hors-Ligne (.ipynb / HTML) & les Rapports"):
             dl_cols = st.columns(min(len(avail_dl), 3))
             for idx, (lbl, path, mime) in enumerate(avail_dl):
                 with open(path, "rb") as f:
