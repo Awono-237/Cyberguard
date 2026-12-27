@@ -26,6 +26,7 @@ import nbformat as nbf
 ROOT_DIR = Path(__file__).resolve().parents[1]
 NB_PATH = ROOT_DIR / "CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.ipynb"
 HTML_PATH = ROOT_DIR / "docs" / "CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.html"
+PDF_PATH = ROOT_DIR / "CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.pdf"
 
 
 def _build_offline_bundle_b64() -> str:
@@ -648,6 +649,265 @@ def export_html(nb_path: Path = NB_PATH, html_path: Path = HTML_PATH) -> Path:
     return html_path
 
 
+def _find_headless_browser() -> str:
+    candidates = [
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    ]
+    for path in candidates:
+        if Path(path).exists():
+            return path
+    raise FileNotFoundError("Aucun navigateur Chromium (Chrome/Edge) trouvé pour l'export PDF.")
+
+
+def export_pdf(nb_path: Path = NB_PATH, pdf_path: Path = PDF_PATH) -> Path:
+    """Génère un PDF académique A4 prêt à envoyer au Jury directement depuis le notebook compilé."""
+    import tempfile
+    from nbconvert import HTMLExporter
+    from nbconvert.preprocessors import TagRemovePreprocessor
+    from traitlets.config import Config
+
+    cfg = Config()
+    cfg.HTMLExporter.exclude_input = True
+    cfg.HTMLExporter.exclude_input_prompt = True
+    cfg.HTMLExporter.exclude_output_prompt = True
+    cfg.TagRemovePreprocessor.enabled = True
+    cfg.TagRemovePreprocessor.remove_cell_tags = {"hide_input"}
+
+    exporter = HTMLExporter(config=cfg)
+    exporter.register_preprocessor(TagRemovePreprocessor(config=cfg), enabled=True)
+
+    nb = nbf.read(nb_path, as_version=4)
+    body, _ = exporter.from_notebook_node(nb)
+
+    jury_print_css = """
+<style>
+@page {
+  size: A4 portrait;
+  margin: 12mm 11mm 14mm 11mm;
+  @bottom-left {
+    content: "CyberGuard — Dossier Scientifique Jury (CNN-LSTM + Règles Expertes · 3 Datasets)";
+    font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    font-size: 7.5pt;
+    color: #64748B;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " / " counter(pages);
+    font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    font-size: 7.5pt;
+    font-weight: 600;
+    color: #1E3A8A;
+  }
+}
+
+html, body {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif !important;
+  font-size: 9.4pt !important;
+  line-height: 1.42 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.jp-Notebook, main, .jp-Cell, .jp-Cell-outputWrapper, .jp-Cell-outputArea,
+.jp-OutputArea, .jp-OutputArea-child, .jp-OutputArea-output, .jp-RenderedHTMLCommon {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+
+.jp-InputPrompt, .jp-OutputPrompt, .jp-Collapser, .anchor-link {
+  display: none !important;
+}
+
+.jp-Cell {
+  margin-bottom: 6px !important;
+  padding: 2px 0 !important;
+}
+
+h1 {
+  font-size: 16.5pt !important;
+  color: #0F172A !important;
+  border-bottom: 3px solid #1E3A8A !important;
+  padding-bottom: 6px !important;
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+  line-height: 1.25 !important;
+}
+
+h2 {
+  font-size: 12.5pt !important;
+  color: #1E3A8A !important;
+  border-bottom: 1.5px solid #CBD5E1 !important;
+  padding-bottom: 3px !important;
+  margin-top: 14px !important;
+  margin-bottom: 6px !important;
+  break-after: avoid !important;
+  page-break-after: avoid !important;
+}
+
+h3 {
+  font-size: 10.5pt !important;
+  color: #1E293B !important;
+  margin-top: 10px !important;
+  margin-bottom: 4px !important;
+  break-after: avoid !important;
+  page-break-after: avoid !important;
+}
+
+h4 {
+  font-size: 9.4pt !important;
+  margin-top: 10px !important;
+  margin-bottom: 4px !important;
+  break-after: avoid !important;
+  page-break-after: avoid !important;
+}
+
+hr {
+  border: none !important;
+  border-top: 1px solid #CBD5E1 !important;
+  margin: 10px 0 !important;
+}
+
+blockquote {
+  background: #EFF6FF !important;
+  border-left: 4px solid #1D4ED8 !important;
+  padding: 7px 10px !important;
+  margin: 8px 0 !important;
+  font-size: 8.6pt !important;
+  color: #1E293B !important;
+  border-radius: 0 4px 4px 0 !important;
+  break-inside: avoid !important;
+}
+
+table {
+  width: 100% !important;
+  max-width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 7.0pt !important;
+  margin-top: 4px !important;
+  margin-bottom: 10px !important;
+  table-layout: auto !important;
+  page-break-inside: auto !important;
+}
+
+thead {
+  display: table-header-group !important;
+}
+
+tr {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+th, td {
+  padding: 3px 4px !important;
+  border: 1px solid #CBD5E1 !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.25 !important;
+}
+
+th {
+  white-space: normal !important;
+}
+
+td:not(:last-child) {
+  white-space: nowrap !important;
+}
+
+.jp-RenderedMarkdown table td:not(:last-child) {
+  white-space: normal !important;
+}
+
+/* Tables Markdown (Fiche synthèse Jury) */
+.jp-RenderedMarkdown table th {
+  background: #1E3A8A !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+}
+
+.jp-RenderedMarkdown table td {
+  text-align: left !important;
+  font-size: 8.2pt !important;
+}
+
+img {
+  display: block !important;
+  margin: 4px auto 7px auto !important;
+  max-width: 100% !important;
+  max-height: 194mm !important;
+  width: auto !important;
+  height: auto !important;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+ol, ul {
+  margin-top: 3px !important;
+  margin-bottom: 4px !important;
+}
+
+li {
+  line-height: 1.32 !important;
+  margin-bottom: 2px !important;
+}
+
+pre, code {
+  font-family: "Consolas", "DejaVu Sans Mono", monospace !important;
+}
+
+pre {
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+  font-size: 7.1pt !important;
+  line-height: 1.3 !important;
+  background: #F8FAFC !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 5px !important;
+  padding: 7px 9px !important;
+  margin: 6px 0 8px 0 !important;
+  overflow: visible !important;
+}
+
+.MathJax_Display, mjx-container[display="true"] {
+  margin: 6px 0 !important;
+  overflow: visible !important;
+  break-inside: avoid !important;
+}
+</style>
+"""
+    if "</head>" in body:
+        body = body.replace("</head>", jury_print_css + "\n</head>", 1)
+    else:
+        body = jury_print_css + body
+
+    browser = _find_headless_browser()
+    pdf_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="cyberguard_pdf_") as tmp_dir:
+        tmp_html = Path(tmp_dir) / "jury_print.html"
+        tmp_html.write_text(body, encoding="utf-8")
+        cmd = [
+            browser,
+            "--headless=new",
+            "--disable-gpu",
+            "--no-sandbox",
+            "--no-pdf-header-footer",
+            "--virtual-time-budget=25000",
+            f"--print-to-pdf={pdf_path.resolve()}",
+            tmp_html.resolve().as_uri(),
+        ]
+        subprocess.run(cmd, check=True)
+    return pdf_path
+
+
 def compile_and_export() -> None:
     from nbclient import NotebookClient
 
@@ -667,6 +927,10 @@ def compile_and_export() -> None:
     print("Export HTML autonome pour le site & la soutenance...")
     out_html = export_html(NB_PATH, HTML_PATH)
     print(f"Export HTML généré : {out_html}")
+
+    print("Export PDF académique A4 prêt à envoyer au Jury...")
+    out_pdf = export_pdf(NB_PATH, PDF_PATH)
+    print(f"Export PDF généré : {out_pdf} ({out_pdf.stat().st_size / (1024 * 1024):.2f} Mo)")
 
 
 if __name__ == "__main__":

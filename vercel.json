@@ -31,6 +31,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.pdf",
+      "use": "@vercel/static"
+    },
+    {
       "src": "CyberGuard_IDS_Hybride_Scientifique.ipynb",
       "use": "@vercel/static"
     }
@@ -51,6 +55,14 @@
     {
       "src": "/CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.ipynb",
       "dest": "/CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.ipynb"
+    },
+    {
+      "src": "/CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.pdf",
+      "dest": "/CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.pdf"
+    },
+    {
+      "src": "/notebook.pdf",
+      "dest": "/CyberGuard_CNN_LSTM_Regles_Expertes_3Datasets.pdf"
     },
     {
       "src": "/CyberGuard_IDS_Hybride_Scientifique.ipynb",
