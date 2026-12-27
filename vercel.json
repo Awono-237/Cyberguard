@@ -11,7 +11,7 @@
       "use": "@vercel/static"
     },
     {
-      "src": "reports/halbouni_hybrid/figures/*.png",
+      "src": "reports/halbouni_hybrid/results_all.json",
       "use": "@vercel/static"
     },
     {
@@ -69,8 +69,8 @@
       "dest": "/CyberGuard_IDS_Hybride_Scientifique.ipynb"
     },
     {
-      "src": "/figures/(.*)",
-      "dest": "/reports/halbouni_hybrid/figures/$1"
+      "src": "/data/results_all.json",
+      "dest": "/reports/halbouni_hybrid/results_all.json"
     },
     {
       "src": "/reports/(.*)",

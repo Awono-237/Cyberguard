@@ -337,10 +337,9 @@ def render_evaluation_view() -> None:
                     st.markdown(f"**{lbl_t}**")
                     st.dataframe(pd.read_csv(fp), use_container_width=True, hide_index=True)
 
-        if os.path.isdir(figs_root):
-            st.divider()
-            st.markdown("### Galerie Interactive des 19 Figures Scientifiques Améliorées (300 DPI)")
-            render_scientific_figures_gallery(key_prefix="eval_hal_figs", default_view="Grille (2 colonnes)")
+        st.divider()
+        st.markdown("### Galerie Interactive des 19 Figures Codées en Direct (Matplotlib adaptatif aux données)")
+        render_scientific_figures_gallery(key_prefix="eval_hal_figs", default_view="Grille (2 colonnes)")
 
     with tab_soc:
         _render_soc_briefing(sel_model, rep, art.get("per_class_df"), art.get("conf_mat_df"), art.get("comparison_df"))

@@ -422,19 +422,29 @@
         </div>
 
         <div class="box">
-          <h3 style="margin-top:0;">Galerie Interactive des 19 Figures Scientifiques Améliorées (300 DPI)</h3>
+          <h3 style="margin-top:0;">Galerie Interactive des 19 Figures Scientifiques Codées en Direct (SVG Dynamique)</h3>
+          <p class="muted" style="margin:0 0 0.7rem 0; font-size:0.84rem;">Aucune image statique : chaque graphique est généré dynamiquement en SVG depuis <code>/data/results_all.json</code> et s'adapte instantanément aux filtres ci-dessous.</p>
+          <div class="btn-row" style="margin-bottom:0.65rem; align-items:center; flex-wrap:wrap; gap:0.85rem;">
+            <span style="font-weight:600; font-size:0.86rem;">Datasets :</span>
+            <label style="display:inline-flex;align-items:center;gap:0.3rem;margin:0;cursor:pointer;"><input type="checkbox" class="dyn-ds-filter" value="cicids2017" checked /> CIC-IDS2017</label>
+            <label style="display:inline-flex;align-items:center;gap:0.3rem;margin:0;cursor:pointer;"><input type="checkbox" class="dyn-ds-filter" value="unsw_nb15" checked /> UNSW-NB15</label>
+            <label style="display:inline-flex;align-items:center;gap:0.3rem;margin:0;cursor:pointer;"><input type="checkbox" class="dyn-ds-filter" value="wsn_ds" checked /> WSN-DS</label>
+            <span style="font-weight:600; font-size:0.86rem; margin-left:0.6rem;">Plis K-Fold :</span>
+            <label style="display:inline-flex;align-items:center;gap:0.25rem;margin:0;cursor:pointer;"><input type="checkbox" class="dyn-k-filter" value="2" checked /> K=2</label>
+            <label style="display:inline-flex;align-items:center;gap:0.25rem;margin:0;cursor:pointer;"><input type="checkbox" class="dyn-k-filter" value="4" checked /> K=4</label>
+            <label style="display:inline-flex;align-items:center;gap:0.25rem;margin:0;cursor:pointer;"><input type="checkbox" class="dyn-k-filter" value="6" checked /> K=6</label>
+            <label style="display:inline-flex;align-items:center;gap:0.25rem;margin:0;cursor:pointer;"><input type="checkbox" class="dyn-k-filter" value="8" checked /> K=8</label>
+            <label style="display:inline-flex;align-items:center;gap:0.25rem;margin:0;cursor:pointer;"><input type="checkbox" class="dyn-k-filter" value="10" checked /> K=10</label>
+          </div>
           <div class="btn-row" style="margin-bottom:0.85rem; align-items:center;">
-            <label for="eval-figure-select" style="margin:0; font-weight:600;">Sélectionner une figure :</label>
-            <select id="eval-figure-select" style="max-width:520px;"></select>
-            <a id="eval-figure-open" class="btn" href="/figures/fig19_benchmark_global_innovation.png" target="_blank" rel="noopener">Ouvrir en plein écran (300 DPI)</a>
+            <label for="eval-figure-select" style="margin:0; font-weight:600;">Sélectionner une figure codée :</label>
+            <select id="eval-figure-select" style="max-width:560px;"></select>
           </div>
-          <div style="background:#ffffff; border-radius:8px; padding:0.75rem; text-align:center;">
-            <img id="eval-figure-img" src="/figures/fig19_benchmark_global_innovation.png" alt="Figure scientifique CyberGuard" style="max-width:100%; height:auto; border-radius:4px;" />
-          </div>
+          <div id="eval-figure-stage" style="background:#ffffff; border-radius:8px; padding:0.55rem; text-align:center;"></div>
           <p id="eval-figure-caption" class="muted" style="margin-top:0.6rem; text-align:left; line-height:1.45;"></p>
           <details style="margin-top:0.9rem;" open>
-            <summary style="cursor:pointer; font-weight:600; color:#93c5fd; margin-bottom:0.75rem;">Afficher la grille complète des 19 figures avec explications (300 DPI)</summary>
-            <div id="eval-figures-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:0.85rem;"></div>
+            <summary style="cursor:pointer; font-weight:600; color:#93c5fd; margin-bottom:0.75rem;">Afficher la grille complète des 19 figures codées en SVG avec explications</summary>
+            <div id="eval-figures-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:0.85rem;"></div>
           </details>
         </div>
       </section>
@@ -475,6 +485,7 @@
     </main>
   </div>
 
+  <script src="/figures.js"></script>
   <script src="/app.js"></script>
 </body>
 

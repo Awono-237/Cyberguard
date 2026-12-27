@@ -17,8 +17,9 @@ from cyberguard.dashboard.charts import (
 )
 from cyberguard.dashboard.components import format_severity_badge
 from cyberguard.dashboard.figures_catalog import (
-    FIGURES_DIR,
     SCIENTIFIC_FIGURES_CATALOG,
+    build_scientific_figure,
+    load_halbouni_results,
     render_scientific_figures_gallery,
 )
 from cyberguard.dashboard.resources import get_ui_snapshot
@@ -132,35 +133,30 @@ def render_overview(alert_manager: AlertManager) -> None:
                     st.caption("Aucun incident.")
 
         st.divider()
-        st.subheader("Nouvelles Figures Scientifiques — Méthode Hybride CNN-LSTM + Règles (3 Datasets)")
+        st.subheader("Figures Scientifiques Codées en Direct — Méthode Hybride (3 Datasets)")
         st.caption(
-            "Aperçu des figures clés (300 DPI) sur CIC-IDS2017, UNSW-NB15 et WSN-DS — "
-            "consultez l'onglet « Figures Scientifiques (19 · 3 Datasets) » pour parcourir l'intégralité des 19 figures."
+            "Graphiques générés dynamiquement par Matplotlib depuis les résultats réels (zéro image statique) — "
+            "consultez l'onglet « Figures Scientifiques (19 · 3 Datasets) » pour filtrer par dataset / K-Fold et explorer les 19 figures."
         )
-        highlight_files = {
-            "fig19_benchmark_global_innovation.png",
-            "fig18_anti_overfitting_courbes.png",
-            "fig17_confusion_matrix_wsn_ds.png",
-            "fig15_confusion_matrix_cicids2017.png",
-        }
-        highlights = [
-            e for e in SCIENTIFIC_FIGURES_CATALOG
-            if e["file"] in highlight_files and os.path.exists(os.path.join(FIGURES_DIR, e["file"]))
-        ]
-        # Affichage dans l'ordre le plus parlant : Benchmark (19), Anti-Overfitting (18), WSN-DS (17), CIC-IDS2017 (15)
-        highlights.sort(key=lambda e: e["file"], reverse=True)
-        for i in range(0, len(highlights), 2):
-            hcols = st.columns(2)
-            for idx_c, entry in enumerate(highlights[i : i + 2]):
-                with hcols[idx_c]:
-                    with st.container(border=True):
-                        st.markdown(f"**{entry['title']}**")
-                        st.image(os.path.join(FIGURES_DIR, entry["file"]), use_container_width=True)
-                        st.caption(f"**Explication :** {entry['explanation']}")
+        res_hal = load_halbouni_results()
+        if res_hal:
+            highlight_ids = ["fig19", "fig18", "fig17", "fig15"]
+            entry_map = {e["id"]: e for e in SCIENTIFIC_FIGURES_CATALOG}
+            highlights = [entry_map[fid] for fid in highlight_ids if fid in entry_map]
+            for i in range(0, len(highlights), 2):
+                hcols = st.columns(2)
+                for idx_c, entry in enumerate(highlights[i : i + 2]):
+                    with hcols[idx_c]:
+                        with st.container(border=True):
+                            st.markdown(f"**{entry['title']}**")
+                            fig_live = build_scientific_figure(entry["id"], res_hal, dpi=125)
+                            st.pyplot(fig_live, use_container_width=True)
+                            plt.close(fig_live)
+                            st.caption(f"**Explication :** {entry['explanation']}")
 
     with tab_figs:
-        st.subheader("Galerie complète des 19 Figures Scientifiques Améliorées (300 DPI)")
-        st.caption("Méthodologie Halbouni CNN-LSTM 3 blocs + Règles Expertes Neuro-Symboliques sur CIC-IDS2017, UNSW-NB15 et WSN-DS.")
+        st.subheader("Galerie Interactive des 19 Figures Codées en Direct (Matplotlib)")
+        st.caption("Chaque figure est tracée dynamiquement depuis les données réelles (`results_all.json`) et s'adapte aux filtres ci-dessous.")
         render_scientific_figures_gallery(key_prefix="overview_figs", default_view="Grille (2 colonnes)")
 
     with tab_recent:

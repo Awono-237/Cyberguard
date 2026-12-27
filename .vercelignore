@@ -9,7 +9,7 @@ models/
 data/
 reports/phase6/
 reports/halbouni_hybrid/tables/
-reports/halbouni_hybrid/results_all.json
+reports/halbouni_hybrid/figures/
 scripts/
 tests/
 .venv/
