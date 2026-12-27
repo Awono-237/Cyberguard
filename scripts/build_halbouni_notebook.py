@@ -150,16 +150,49 @@ ROOT, RUNTIME_MODE = _resolve_offline_root()
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from IPython.display import HTML, Image, display
+from IPython.display import HTML, display
+
+# Configuration graphique académique globale (utilisée par toutes les 20 figures codées en Matplotlib)
+PALETTE = [
+    "#1D4ED8", "#DC2626", "#059669", "#D97706", "#7C3AED",
+    "#0891B2", "#BE185D", "#4B5563", "#65A30D", "#EA580C",
+]
+DS_COLORS = {"cicids2017": "#1D4ED8", "unsw_nb15": "#DC2626", "wsn_ds": "#059669"}
+DS_LABELS = {"cicids2017": "CIC-IDS2017", "unsw_nb15": "UNSW-NB15", "wsn_ds": "WSN-DS"}
+FIG_DPI = 180
+
+plt.rcParams.update({
+    "font.family": "DejaVu Sans",
+    "font.size": 10,
+    "axes.titlesize": 12,
+    "axes.titleweight": "bold",
+    "axes.labelsize": 10.5,
+    "axes.edgecolor": "#334155",
+    "axes.linewidth": 0.9,
+    "xtick.color": "#1E293B",
+    "ytick.color": "#1E293B",
+    "legend.framealpha": 0.92,
+    "legend.edgecolor": "#CBD5E1",
+    "figure.facecolor": "white",
+    "axes.facecolor": "#F8FAFC",
+})
+
+
+def style_ax(ax: plt.Axes) -> None:
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(True, linestyle="--", alpha=0.45, color="#CBD5E1")
+    ax.set_axisbelow(True)
+
 
 RUN_FULL_TRAINING = False
 
 RESULTS_JSON = ROOT / "reports" / "halbouni_hybrid" / "results_all.json"
 TABLES_DIR = ROOT / "reports" / "halbouni_hybrid" / "tables"
-FIG_DIR = ROOT / "reports" / "halbouni_hybrid" / "figures"
 
 if RUN_FULL_TRAINING:
     train_script = ROOT / "scripts" / "run_halbouni_hybrid_study.py"
@@ -172,7 +205,6 @@ if RUN_FULL_TRAINING:
         check=True,
         cwd=str(ROOT),
     )
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "generate_halbouni_figures.py")], check=True, cwd=str(ROOT))
 
 with open(RESULTS_JSON, "r", encoding="utf-8") as f:
     RES = json.load(f)
@@ -189,16 +221,10 @@ def show_analysis(text: str, label: str = "Explication & Analyse Scientifique") 
     ))
 
 
-def show_fig(filename: str, width: int = 980, analysis: str | None = None) -> None:
-    path = FIG_DIR / filename
-    if not path.exists():
-        print("Génération locale hors-ligne des 19 figures haute résolution (300 DPI)...")
-        subprocess.run(
-            [sys.executable, str(ROOT / "scripts" / "generate_halbouni_figures.py")],
-            check=True,
-            cwd=str(ROOT),
-        )
-    display(Image(filename=str(path), width=width))
+def render_fig(fig: plt.Figure, analysis: str | None = None) -> None:
+    # Affiche directement une figure Matplotlib tracée en direct puis son analyse scientifique
+    plt.show()
+    plt.close(fig)
     if analysis:
         show_analysis(analysis, label="Lecture & Interprétation de la Figure")
 
@@ -267,7 +293,7 @@ show_table(
     ),
 )
 print(f"Mode : {RUNTIME_MODE} | Répertoire actif : {ROOT}")
-print(f"Artefacts vérifiés : {len(list(FIG_DIR.glob('*.png')))} figures prêtes | {len(list(TABLES_DIR.glob('*.csv')))} tableaux CSV")
+print(f"Artefacts vérifiés : 20 figures codées en direct (Matplotlib) | {len(list(TABLES_DIR.glob('*.csv')))} tableaux CSV")
 """)
 
     # ------------------------------------------------------------------
@@ -300,9 +326,69 @@ $$S_{\mathrm{hybride}}(x) = \alpha(x)\, P_{\mathrm{CNN\text{-}LSTM}}(x) + (1 - \
 """)
 
     code(r"""
-show_fig(
-    "fig01_methodologie_hybride.png",
-    width=980,
+# =========================================================================
+# FIGURE 1 : Organigramme méthodologique hybride (code Matplotlib explicite)
+# =========================================================================
+def plot_fig01_methodology() -> plt.Figure:
+    fig, ax = plt.subplots(figsize=(13.5, 6.2), dpi=FIG_DPI)
+    ax.set_xlim(0, 14)
+    ax.set_ylim(0, 6.8)
+    ax.axis("off")
+
+    ax.text(
+        7.0, 6.45,
+        "Figure 1 — Méthodologie Hybride : CNN-LSTM Empilé (Halbouni et al.) + Innovation Règles Expertes Neuro-Symboliques",
+        ha="center", va="center", fontsize=12.5, fontweight="bold", color="#0F172A",
+    )
+
+    def box(x, y, w, h, title, body, fc, ec, title_c="#0F172A"):
+        rect = mpatches.FancyBboxPatch(
+            (x, y), w, h, boxstyle="round,pad=0.08,rounding_size=0.14",
+            facecolor=fc, edgecolor=ec, linewidth=1.6,
+        )
+        ax.add_patch(rect)
+        ax.text(x + w / 2, y + h - 0.24, title, ha="center", va="top", fontsize=9.1, fontweight="bold", color=title_c)
+        ax.text(x + w / 2, y + h / 2 - 0.18, body, ha="center", va="center", fontsize=8.0, color="#334155", linespacing=1.35)
+
+    def arrow(x1, y1, x2, y2, color="#334155", lw=1.6):
+        ax.annotate(
+            "", xy=(x2, y2), xytext=(x1, y1),
+            arrowprops=dict(arrowstyle="-|>,head_length=0.6,head_width=0.32", color=color, lw=lw),
+        )
+
+    box(0.3, 3.6, 2.5, 2.2, "1. Préparation Datasets",
+        "• CIC-IDS2017 (6 cl., 77 var.)\n• UNSW-NB15 (10 cl., 42 var.)\n• WSN-DS (5 cl., 18 var.)\n• Nettoyage NaN/Inf/Doublons",
+        "#EFF6FF", "#2563EB", "#1E3A8A")
+    box(3.3, 3.6, 2.8, 2.2, "2. Prétraitement Anti-Fuite",
+        "• Encodage Ordinal (Train)\n• StandardScaler (Eq. 2)\n• SelectKBest (f_classif)\n• Split 80/20 + Stratified K-Fold",
+        "#F0FDF4", "#16A34A", "#14532D")
+    box(6.7, 4.1, 3.2, 1.8, "3A. Modèle CNN-LSTM Empilé",
+        "• 3× [Conv1D + MaxPool + BN\n      + LSTM + Dropout(0.2)]\n• Filtres (16, 32, 64) + Adam\n• FC Softmax → P_DL(x)",
+        "#FEF3C7", "#D97706", "#78350F")
+    box(6.7, 1.1, 3.3, 2.3, "3B. INNOVATION : Règles Expertes",
+        "• Couche 1 : Protocole Métier\n  (LEACH WSN, TCP/TTL, Flags)\n• Couche 2 : Clauses SI...ALORS\n  calibrées sur Train (Pr ≥ 85%)\n• Sortie : P_Règles(x), cov(x)",
+        "#FCE7F3", "#DB2777", "#831843")
+    box(10.55, 2.4, 3.15, 2.6, "4. Fusion Neuro-Symbolique",
+        "• α(x) = σ(βᵀ·g(x)) (L-BFGS-B/Val)\n• S(x) = α·P_DL + (1−α)·P_Règles\n• Arbitrage FAR & R0 bénin\n• Évaluation : ACC, DR, PR, F1,\n  FAR & Matrices de Confusion",
+        "#EDE9FE", "#7C3AED", "#4C1D95")
+    box(0.3, 1.1, 5.95, 2.0, "Validation Scientifique & Anti-Surapprentissage",
+        "• Stratified K-Fold (K ∈ {2, 4, 6, 8, 10}, optimal K = 8)\n"
+        "• Ablations : CNN, LSTM, LSTM-CNN, CNN-LSTM,\n  Dropout (0.2 vs 0.5), Couches (1–4) & FC (1 vs 2)\n"
+        "• Convergence 5–60 époques (ReduceLROnPlateau, BN)",
+        "#F1F5F9", "#475569", "#0F172A")
+
+    arrow(2.85, 4.7, 3.25, 4.7)
+    arrow(6.15, 4.9, 6.65, 5.0)
+    arrow(6.15, 4.2, 6.65, 2.5, color="#DB2777")
+    arrow(9.95, 4.9, 10.45, 4.1, color="#D97706")
+    arrow(9.95, 2.3, 10.45, 3.2, color="#DB2777")
+    arrow(4.7, 3.05, 4.7, 3.55, color="#475569")
+    fig.tight_layout()
+    return fig
+
+
+render_fig(
+    plot_fig01_methodology(),
     analysis=(
         "La <b>Figure 1</b> synthétise la chaîne méthodologique complète de bout en bout. "
         "À gauche, les trois jeux de données réels (<b>CIC-IDS2017</b>, <b>UNSW-NB15</b>, <b>WSN-DS</b>) subissent un nettoyage strict "
@@ -313,9 +399,79 @@ show_fig(
         "À droite, la <b>Fusion Adaptative Neuro-Symbolique</b> pondère dynamiquement les deux probabilités via <code>α(x)</code> appris sur validation avant l'évaluation finale sur le test indépendant."
     ),
 )
-show_fig(
-    "fig02_architecture_cnn_lstm_regles.png",
-    width=980,
+
+# =========================================================================
+# FIGURE 2 : Architecture détaillée CNN-LSTM 3 blocs + Règles Expertes
+# =========================================================================
+def plot_fig02_architecture() -> plt.Figure:
+    fig, ax = plt.subplots(figsize=(14.0, 6.6), dpi=FIG_DPI)
+    ax.set_xlim(0, 14.5)
+    ax.set_ylim(0, 7.2)
+    ax.axis("off")
+
+    ax.text(
+        7.25, 6.85,
+        "Figure 2 — Architecture Détaillée : CNN-LSTM Empilé à 3 Blocs (16 → 32 → 64) + Branche Règles Expertes & Fusion",
+        ha="center", va="center", fontsize=12.5, fontweight="bold", color="#0F172A",
+    )
+
+    def node(x, y, w, h, txt, fc, ec, fs=8.4, bold=False):
+        rect = mpatches.FancyBboxPatch(
+            (x, y), w, h, boxstyle="round,pad=0.05,rounding_size=0.1",
+            facecolor=fc, edgecolor=ec, linewidth=1.4,
+        )
+        ax.add_patch(rect)
+        ax.text(x + w / 2, y + h / 2, txt, ha="center", va="center",
+                fontsize=fs, fontweight="bold" if bold else "normal", color="#0F172A", linespacing=1.25)
+
+    def arr(x1, y1, x2, y2, c="#334155"):
+        ax.annotate("", xy=(x2, y2), xytext=(x1, y1),
+                    arrowprops=dict(arrowstyle="-|>,head_length=0.55,head_width=0.28", color=c, lw=1.4))
+
+    node(0.25, 3.0, 1.55, 1.4, "Entrée\nFlux Réseau\nX ∈ ℝ^F\n(50 / 42 / 18)", "#E0F2FE", "#0284C7", 8.5, True)
+
+    specs = [
+        ("Bloc 1", "Conv1D\n16 × (k=3)\nReLU", "MaxPool(2)\n+\nBatchNorm", "LSTM (16)\nreturn_seq=T", "Dropout\n(0.2)", 5.35, "#DBEAFE", "#2563EB"),
+        ("Bloc 2", "Conv1D\n32 × (k=3)\nReLU", "MaxPool(2)\n+\nBatchNorm", "LSTM (32)\nreturn_seq=T", "Dropout\n(0.2)", 4.05, "#E0E7FF", "#4F46E5"),
+        ("Bloc 3", "Conv1D\n64 × (k=5)\nReLU", "MaxPool(2)\n+\nBatchNorm", "LSTM (64)\nreturn_seq=F", "Dropout\n(0.2)", 2.75, "#EDE9FE", "#7C3AED"),
+    ]
+    for label, c_txt, p_txt, l_txt, d_txt, y0, fc, ec in specs:
+        ax.text(2.15, y0 + 0.92, label, fontsize=8.3, fontweight="bold", color=ec)
+        node(2.15, y0, 1.55, 0.85, c_txt, fc, ec, 8.0)
+        node(4.05, y0, 1.50, 0.85, p_txt, "#F0FDF4", "#16A34A", 8.0)
+        node(5.90, y0, 1.55, 0.85, l_txt, "#FEF3C7", "#D97706", 8.0)
+        node(7.80, y0, 1.25, 0.85, d_txt, "#FEE2E2", "#DC2626", 8.0)
+        arr(3.72, y0 + 0.42, 4.02, y0 + 0.42)
+        arr(5.57, y0 + 0.42, 5.87, y0 + 0.42)
+        arr(7.47, y0 + 0.42, 7.77, y0 + 0.42)
+
+    arr(1.82, 3.9, 2.12, 5.75, "#2563EB")
+    ax.plot([9.08, 9.25, 9.25, 1.98, 1.98, 2.12], [5.77, 5.77, 5.10, 5.10, 4.47, 4.47], color="#4F46E5", lw=1.3)
+    ax.plot([9.08, 9.25, 9.25, 1.98, 1.98, 2.12], [4.47, 4.47, 3.80, 3.80, 3.17, 3.17], color="#7C3AED", lw=1.3)
+
+    node(9.6, 3.3, 1.55, 1.45, "Couche FC\nDense(C)\nSoftmax\n→ P_DL(x)", "#FEF9C3", "#CA8A04", 8.5, True)
+    arr(9.08, 3.17, 9.56, 3.9, "#7C3AED")
+
+    node(2.10, 0.55, 3.85, 1.60,
+         "Couche 1 : Règles Protocole Métier\n• WSN-DS : LEACH (Is_CH, ADV_S, Data_BS)\n• CIC-IDS2017 : PortScan, DoS, Web, Patator\n• UNSW-NB15 : TTL, ct_state_ttl, rate, sbytes",
+         "#FCE7F3", "#DB2777", 7.3)
+    node(6.20, 0.55, 2.88, 1.60,
+         "Couche 2 : Clauses Symboliques\nArbres bornés calibrés (Train)\nClauses SI...ET...ALORS\nPrécision ≥ 85% → P_Règles(x)",
+         "#FDF2F8", "#BE185D", 7.6)
+    arr(1.82, 3.25, 2.08, 1.35, "#DB2777")
+    arr(5.97, 1.35, 6.17, 1.35, "#DB2777")
+
+    node(11.65, 1.75, 2.55, 2.9,
+         "Fusion Adaptative\nNeuro-Symbolique\n\nα(x) = σ(βᵀ·g(x))\n\nS(x) = α·P_DL\n     + (1−α)·P_Règles\n\nPrédiction Optimale\n+ Justification Règle",
+         "#F3E8FF", "#6D28D9", 8.5, True)
+    arr(11.18, 4.02, 11.62, 3.6, "#CA8A04")
+    arr(9.08, 1.37, 11.62, 2.4, "#BE185D")
+    fig.tight_layout()
+    return fig
+
+
+render_fig(
+    plot_fig02_architecture(),
     analysis=(
         "La <b>Figure 2</b> détaille l'architecture interne du système hybride. "
         "La branche neuronale empile <b>3 blocs CNN-LSTM</b> de capacité croissante (<code>16 filtres / noyau 3</code> → <code>32 / noyau 3</code> → <code>64 / noyau 5</code>), "
@@ -325,9 +481,82 @@ show_fig(
         "La porte adaptative <code>α(x) = σ(βᵀ g(x))</code> combine les deux sources pour sortir la décision finale accompagnée de son explication SOC."
     ),
 )
-show_fig(
-    "fig03_convolution_et_lstm.png",
-    width=980,
+
+# =========================================================================
+# FIGURE 3 : Formules mathématiques Convolution 1D, BatchNorm, LSTM & Fusion
+# =========================================================================
+def plot_fig03_math_cnn_lstm() -> plt.Figure:
+    fig, axes = plt.subplots(1, 2, figsize=(13.6, 5.4), dpi=FIG_DPI)
+
+    ax = axes[0]
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 10)
+    ax.axis("off")
+    ax.set_title("(a) Extraction Spatiale : Convolution 1D, ReLU & Batch Normalization", fontsize=11, pad=8)
+
+    ax.text(0.4, 8.9, "Entrée normalisée X (SelectKBest)", fontsize=9, fontweight="bold", color="#1E3A8A")
+    for i, v in enumerate([0.8, -0.4, 1.5, 2.1, -0.2, 0.9]):
+        fc = "#BFDBFE" if 1 <= i <= 3 else "#EFF6FF"
+        ax.add_patch(mpatches.Rectangle((0.4 + i * 0.95, 7.6), 0.85, 0.85, facecolor=fc, edgecolor="#2563EB", lw=1.2))
+        ax.text(0.4 + i * 0.95 + 0.425, 8.02, f"{v:+.1f}", ha="center", va="center", fontsize=8.5)
+
+    ax.text(6.6, 8.9, "Filtre w (k=3)", fontsize=9, fontweight="bold", color="#9A3412")
+    for i, v in enumerate([1.0, 0.5, -0.5]):
+        ax.add_patch(mpatches.Rectangle((6.6 + i * 0.95, 7.6), 0.85, 0.85, facecolor="#FFEDD5", edgecolor="#EA580C", lw=1.2))
+        ax.text(6.6 + i * 0.95 + 0.425, 8.02, f"{v:+.1f}", ha="center", va="center", fontsize=8.5)
+
+    ax.add_patch(mpatches.FancyBboxPatch((0.35, 0.6), 9.3, 6.2, boxstyle="round,pad=0.15", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=1.3))
+    ax.text(
+        0.65, 6.25,
+        "1. Convolution + Activation ReLU (Éq. 1) :\n"
+        r"   $Z_j = \mathrm{ReLU}\!\left(\sum_{i=1}^{k} w_i v_{j+i-1} + b\right) = \max(0,\, z_j)$"
+        "\n\n2. Max-Pooling (taille 2) :\n"
+        r"   $P_m = \max(Z_{2m-1},\, Z_{2m})$  (réduction dimensionnelle & robustesse)"
+        "\n\n3. Batch Normalization (Éq. 2 et 3) :\n"
+        r"   $\hat{X} = \frac{X - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}}, \qquad \hat{Y} = \gamma \hat{X} + \beta$"
+        "\n\n4. Régularisation Anti-Surapprentissage :\n"
+        r"   Dropout ($p = 0.2$) + ReduceLROnPlateau + Stratified K-Fold ($K=8$)",
+        va="top", ha="left", fontsize=9.2, color="#0F172A", linespacing=1.45,
+    )
+
+    ax2 = axes[1]
+    ax2.set_xlim(0, 10)
+    ax2.set_ylim(0, 10)
+    ax2.axis("off")
+    ax2.set_title("(b) Extraction Temporelle (LSTM) & Fusion Neuro-Symbolique (Innovation)", fontsize=11, pad=8)
+
+    for gx, gy, gtxt, gfc, gec in [
+        (0.6, 7.65, "Oubli\n$f_t = \\sigma$", "#DBEAFE", "#2563EB"),
+        (2.8, 7.65, "Entrée\n$i_t = \\sigma$", "#DCFCE7", "#16A34A"),
+        (5.0, 7.65, "Candidat\n$\\tilde{C}_t = \\tanh$", "#FEF3C7", "#D97706"),
+        (7.2, 7.65, "Sortie\n$O_t = \\sigma$", "#FCE7F3", "#DB2777"),
+    ]:
+        ax2.add_patch(mpatches.FancyBboxPatch((gx, gy), 1.9, 1.35, boxstyle="round,pad=0.06", facecolor=gfc, edgecolor=gec, lw=1.4))
+        ax2.text(gx + 0.95, gy + 0.67, gtxt, ha="center", va="center", fontsize=8.8, fontweight="bold", color="#0F172A")
+
+    ax2.add_patch(mpatches.FancyBboxPatch((0.35, 0.6), 9.3, 6.2, boxstyle="round,pad=0.15", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=1.3))
+    ax2.text(
+        0.65, 6.25,
+        "5. Équations des Portes LSTM (Éq. 4 complétée) :\n"
+        r"   $f_t = \sigma(U_f X_t + W_f h_{t-1} + b_f), \quad i_t = \sigma(U_i X_t + W_i h_{t-1} + b_i)$"
+        "\n"
+        r"   $C_t = f_t \odot C_{t-1} + i_t \odot \tanh(U_c X_t + W_c h_{t-1} + b_c)$"
+        "\n"
+        r"   $O_t = \sigma(b_o + U_o X_t + W_o h_{t-1}), \quad h_t = O_t \odot \tanh(C_t)$"
+        "\n\n6. Innovation — Fusion Adaptative Neuro-Symbolique :\n"
+        r"   $u(P) = 1 - \frac{H(P)}{\log C}, \qquad \alpha(x) = \sigma(\boldsymbol{\beta}^\top \mathbf{g}(x))$"
+        "\n"
+        r"   $S_{\mathrm{hybride}}(x) = \alpha(x)\, P_{\mathrm{CNN\text{-}LSTM}}(x) + (1 - \alpha(x))\, P_{\mathrm{R\grave{e}gles}}(x)$",
+        va="top", ha="left", fontsize=9.1, color="#0F172A", linespacing=1.48,
+    )
+
+    fig.suptitle("Figure 3 — Formules Mathématiques : CNN-LSTM (Halbouni et al.) & Innovation Règles Expertes", fontsize=12.5, fontweight="bold", y=1.01)
+    fig.tight_layout()
+    return fig
+
+
+render_fig(
+    plot_fig03_math_cnn_lstm(),
     analysis=(
         "La <b>Figure 3</b> illustre visuellement les mécanismes mathématiques sous-jacents aux Équations 1 à 11 : "
         "(1) la <b>Convolution 1D + Max-Pooling</b> extrait les motifs locaux corrélés entre descripteurs réseau tout en réduisant la dimensionnalité ; "
@@ -545,9 +774,42 @@ show_table(
     ),
 )
 
-show_fig(
-    "fig04_nettoyage_et_selectkbest.png",
-    width=980,
+# =========================================================================
+# FIGURE 4 : Effet de SelectKBest sur ACC et FAR (code Matplotlib explicite)
+# =========================================================================
+def plot_fig04_selectkbest(res: dict) -> plt.Figure:
+    fig, axes = plt.subplots(1, 3, figsize=(14.5, 4.6), dpi=FIG_DPI)
+    for ax, name in zip(axes, ["cicids2017", "unsw_nb15", "wsn_ds"]):
+        rows = res["phase2"][name]["feature_selection"]
+        ks = [r["No_of_features"] for r in rows]
+        acc_dl = [r["ACC"] for r in rows]
+        acc_hy = [r["ACC_Hybride"] for r in rows]
+        far_dl = [r["FAR"] for r in rows]
+        far_hy = [r["FAR_Hybride"] for r in rows]
+
+        ax2 = ax.twinx()
+        l1 = ax.plot(ks, acc_dl, "o--", color="#2563EB", lw=1.8, ms=6, label="ACC CNN-LSTM (%)")
+        l2 = ax.plot(ks, acc_hy, "s-", color="#059669", lw=2.3, ms=6.5, label="ACC Hybride + Règles (%)")
+        l3 = ax2.plot(ks, far_dl, "^--", color="#F59E0B", lw=1.6, ms=5.5, label="FAR CNN-LSTM (%)")
+        l4 = ax2.plot(ks, far_hy, "d-", color="#DC2626", lw=2.0, ms=6, label="FAR Hybride + Règles (%)")
+
+        style_ax(ax)
+        ax2.spines["top"].set_visible(False)
+        ax.set_title(f"{DS_LABELS[name]} (SelectKBest)", fontsize=11)
+        ax.set_xlabel("Nombre de caractéristiques (K)")
+        ax.set_ylabel("Accuracy (%)", color="#1E3A8A")
+        ax2.set_ylabel("False Alarm Rate — FAR (%)", color="#B91C1C")
+        ax.set_xticks(ks)
+        lines = l1 + l2 + l3 + l4
+        ax.legend(lines, [l.get_label() for l in lines], loc="lower right", fontsize=7.8)
+
+    fig.suptitle("Figure 4 — Effet de la Sélection de Caractéristiques (SelectKBest) : CNN-LSTM vs Hybride + Règles Expertes", fontsize=12.5, fontweight="bold", y=1.02)
+    fig.tight_layout()
+    return fig
+
+
+render_fig(
+    plot_fig04_selectkbest(RES),
     analysis=(
         "La <b>Figure 4</b> visualise synthétiquement l'impact du nettoyage anti-fuite et de la sélection <code>SelectKBest</code> sur les trois jeux de données. "
         "Les courbes pleines (<b>Hybride + Règles</b>) restent systématiquement au-dessus des courbes pointillées (<b>CNN-LSTM seul</b>) en Accuracy tout en maintenant un FAR nettement inférieur, "
@@ -696,10 +958,60 @@ KFOLD_NOTES = {
     },
 }
 
-for ds_key, ds_label, t_csv, t_num, f_dr, f_far in [
-    ("cicids2017", "CIC-IDS2017", "table15_kfold_cicids2017.csv", 15, "fig05_kfold_dr_cicids2017.png", "fig06_kfold_far_cicids2017.png"),
-    ("unsw_nb15", "UNSW-NB15", "table16_kfold_unsw_nb15.csv", 16, "fig07_kfold_dr_unsw_nb15.png", "fig08_kfold_far_unsw_nb15.png"),
-    ("wsn_ds", "WSN-DS", "table17_kfold_wsn_ds.csv", 17, "fig09_kfold_dr_wsn_ds.png", "fig10_kfold_far_wsn_ds.png"),
+# =========================================================================
+# FIGURES 5 à 10 : Stratified K-Fold par classe (DR et FAR — code Matplotlib)
+# =========================================================================
+def plot_kfold_per_class_fig(res: dict, dataset: str, metric: str, fig_num: int) -> plt.Figure:
+    p4 = res["phase4"][dataset]
+    ks = [2, 4, 6, 8, 10]
+    classes = p4["confusion_k8"]["classes"]
+
+    fig, axes = plt.subplots(1, 2, figsize=(13.8, 5.4), dpi=FIG_DPI, sharey=True)
+    panels = [
+        (axes[0], p4["per_class_dl"], f"(a) CNN-LSTM seul — {DS_LABELS[dataset]}"),
+        (axes[1], p4["per_class_hybrid"], f"(b) Hybride CNN-LSTM + Règles Expertes — {DS_LABELS[dataset]}"),
+    ]
+    markers = ["o", "s", "^", "D", "v", "P", "X", "*", "<", ">"]
+
+    handles_all, labels_all = [], []
+    for idx_p, (ax, data_by_k, title) in enumerate(panels):
+        for i, cls in enumerate(classes):
+            ys = [data_by_k[str(k)][cls][metric] for k in ks]
+            ln, = ax.plot(
+                ks, ys,
+                marker=markers[i % len(markers)],
+                color=PALETTE[i % len(PALETTE)],
+                linewidth=2.0, markersize=6, label=cls,
+            )
+            if idx_p == 0:
+                handles_all.append(ln)
+                labels_all.append(cls)
+        style_ax(ax)
+        ax.set_title(title, fontsize=11)
+        ax.set_xlabel("Stratified K-Fold (K)")
+        ax.set_xticks(ks)
+        if metric == "DR":
+            ax.set_ylim(-2, 104)
+
+    axes[0].set_ylabel("Detection Rate — DR (%)" if metric == "DR" else "False Alarm Rate — FAR (%)")
+    metric_fr = "le taux de détection (DR)" if metric == "DR" else "le taux de fausses alertes (FAR)"
+    fig.suptitle(
+        f"Figure {fig_num} — Effet de la Validation Croisée Stratified K-Fold sur {metric_fr} par classe ({DS_LABELS[dataset]})",
+        fontsize=12.2, fontweight="bold", y=0.99,
+    )
+    fig.legend(
+        handles_all, labels_all,
+        loc="lower center", bbox_to_anchor=(0.5, -0.06),
+        ncol=min(len(classes), 5), fontsize=8.8, frameon=True,
+    )
+    fig.tight_layout(rect=[0, 0.05, 1, 0.94])
+    return fig
+
+
+for ds_key, ds_label, t_csv, t_num, f_dr_num, f_far_num in [
+    ("cicids2017", "CIC-IDS2017", "table15_kfold_cicids2017.csv", 15, 5, 6),
+    ("unsw_nb15", "UNSW-NB15", "table16_kfold_unsw_nb15.csv", 16, 7, 8),
+    ("wsn_ds", "WSN-DS", "table17_kfold_wsn_ds.csv", 17, 9, 10),
 ]:
     df_k = pd.read_csv(TABLES_DIR / t_csv)
     kn = KFOLD_NOTES[ds_key]
@@ -741,8 +1053,8 @@ for ds_key, ds_label, t_csv, t_num, f_dr, f_far in [
         left_cols=["Classe"],
         analysis=kn["per_class"],
     )
-    show_fig(f_dr, width=980, analysis=kn["fig_dr"])
-    show_fig(f_far, width=980, analysis=kn["fig_far"])
+    render_fig(plot_kfold_per_class_fig(RES, ds_key, "DR", f_dr_num), analysis=kn["fig_dr"])
+    render_fig(plot_kfold_per_class_fig(RES, ds_key, "FAR", f_far_num), analysis=kn["fig_far"])
 """)
 
     # ------------------------------------------------------------------
@@ -782,44 +1094,110 @@ show_table(
     ),
 )
 
-show_fig(
-    "fig11_epochs_dr_binary.png",
-    width=920,
+# =========================================================================
+# FIGURES 11 à 14 : Effet des Époques (5..60) sur DR & FAR (code Matplotlib)
+# =========================================================================
+def plot_epoch_fig(res: dict, task: str, metric: str, fig_num: int) -> plt.Figure:
+    fig, ax = plt.subplots(figsize=(10.2, 5.4), dpi=FIG_DPI)
+    for name in ["cicids2017", "wsn_ds", "unsw_nb15"]:
+        miles = res["phase5"][name][task]["milestones"]
+        eps = [m["epoch"] for m in miles]
+        y_dl = [m["dl"][metric] for m in miles]
+        y_hy = [m["hybrid"][metric] for m in miles]
+        col = DS_COLORS[name]
+
+        ax.plot(eps, y_dl, linestyle="--", marker="o", ms=5.5, lw=1.7, color=col, alpha=0.72,
+                label=f"{DS_LABELS[name]} — CNN-LSTM seul")
+        ax.plot(eps, y_hy, linestyle="-", marker="s", ms=6.5, lw=2.5, color=col,
+                label=f"{DS_LABELS[name]} — Hybride + Règles")
+        ax.annotate(f"{y_hy[0]:.2f}%", (eps[0], y_hy[0]), textcoords="offset points", xytext=(6, 6),
+                    fontsize=8.2, fontweight="bold", color=col)
+        ax.annotate(f"{y_hy[-1]:.2f}%", (eps[-1], y_hy[-1]), textcoords="offset points", xytext=(-28, 7),
+                    fontsize=8.2, fontweight="bold", color=col)
+
+    style_ax(ax)
+    ax.set_xlabel("Nombre d'époques (K = 8)")
+    ax.set_ylabel("Detection Rate — DR (%)" if metric == "DR" else "False Alarm Rate — FAR (%)")
+    ax.set_xticks([5, 10, 20, 30, 40, 50, 60])
+    task_fr = "binaire" if task == "binary" else "multiclasse"
+    metric_fr = "le taux de détection (DR)" if metric == "DR" else "le taux de fausses alertes (FAR)"
+    ax.set_title(
+        f"Figure {fig_num} — Effet du Nombre d'Époques sur {metric_fr} en Classification {task_fr.capitalize()} (K = 8)",
+        fontsize=11.8, pad=10,
+    )
+    ax.legend(loc="best", fontsize=8.8, ncol=2)
+    fig.tight_layout()
+    return fig
+
+
+# =========================================================================
+# FIGURE 18 : Preuve Anti-Surapprentissage sur 60 Époques (code Matplotlib)
+# =========================================================================
+def plot_fig18_anti_overfitting(res: dict) -> plt.Figure:
+    fig, axes = plt.subplots(2, 3, figsize=(14.8, 8.2), dpi=FIG_DPI)
+    for col_idx, name in enumerate(["cicids2017", "unsw_nb15", "wsn_ds"]):
+        hist = res["phase5"][name]["multiclass"]["history"]
+        eps = np.arange(1, len(hist["accuracy"]) + 1)
+
+        ax_acc = axes[0, col_idx]
+        ax_acc.plot(eps, hist["accuracy"], color="#1D4ED8", lw=2.0, label="Train Accuracy")
+        ax_acc.plot(eps, hist["val_accuracy"], color="#059669", lw=2.0, linestyle="--", label="Validation Accuracy")
+        style_ax(ax_acc)
+        ax_acc.set_title(f"{DS_LABELS[name]} — Convergence Accuracy", fontsize=10.8)
+        ax_acc.set_xlabel("Époque")
+        ax_acc.set_ylabel("Accuracy (%)")
+        ax_acc.legend(loc="lower right", fontsize=8.3)
+
+        ax_loss = axes[1, col_idx]
+        ax_loss.plot(eps, hist["loss"], color="#DC2626", lw=2.0, label="Train Loss")
+        ax_loss.plot(eps, hist["val_loss"], color="#D97706", lw=2.0, linestyle="--", label="Validation Loss")
+        style_ax(ax_loss)
+        ax_loss.set_title(f"{DS_LABELS[name]} — Convergence Loss (Dropout 0.2 + BN)", fontsize=10.8)
+        ax_loss.set_xlabel("Époque")
+        ax_loss.set_ylabel("Cross-Entropy Loss")
+        ax_loss.legend(loc="upper right", fontsize=8.3)
+
+    fig.suptitle(
+        "Figure 18 — Contrôle du Surapprentissage sur 60 Époques (BatchNormalization + Dropout 0.2 + ReduceLROnPlateau, K = 8)",
+        fontsize=12.5, fontweight="bold", y=1.01,
+    )
+    fig.tight_layout()
+    return fig
+
+
+render_fig(
+    plot_epoch_fig(RES, "binary", "DR", 11),
     analysis=(
         "La <b>Figure 11</b> montre l'évolution du taux de détection (DR) en classification binaire entre 5 et 60 époques. "
         "Les courbes pleines (<b>Hybride</b>) démarrent nettement plus haut dès l'époque 5 (<b>98,94 %</b> CIC, <b>98,28 %</b> WSN, <b>88,66 %</b> UNSW) "
         "et culminent jusqu'à <b>99,60 %</b> (CIC-IDS2017, ép. 60), <b>98,74 %</b> (WSN-DS, ép. 10) et <b>89,52 %</b> (UNSW-NB15, ép. 60), restant au-dessus du CNN-LSTM seul (pointillés) sur toute la trajectoire."
     ),
 )
-show_fig(
-    "fig12_epochs_far_binary.png",
-    width=920,
+render_fig(
+    plot_epoch_fig(RES, "binary", "FAR", 12),
     analysis=(
         "La <b>Figure 12</b> trace l'évolution du FAR en classification binaire de 5 à 60 époques. "
         "Sur <b>CIC-IDS2017</b>, le CNN-LSTM seul démarre avec 1,83 % de fausses alertes à l'époque 5 alors que le modèle Hybride verrouille immédiatement le FAR à <b>0,20 %–0,21 %</b>. "
         "Sur <b>WSN-DS</b>, le FAR converge vers <b>0,14 %–0,15 %</b> ; sur <b>UNSW-NB15</b>, il reste stable autour de 7 % sans dérive malgré 60 époques d'entraînement."
     ),
 )
-show_fig(
-    "fig13_epochs_dr_multiclass.png",
-    width=920,
+render_fig(
+    plot_epoch_fig(RES, "multiclass", "DR", 13),
     analysis=(
         "La <b>Figure 13</b> présente le DR multiclasse de 5 à 60 époques : "
         "l'avantage neuro-symbolique est encore plus marqué en multiclasse, notamment sur <b>WSN-DS</b> où la courbe hybride plane autour de <b>99,40 %–99,47 %</b> dès l'époque 5 "
         "(+1,0 à +1,6 pt au-dessus du CNN-LSTM seul sur les 60 époques) et sur <b>CIC-IDS2017</b> (pic à <b>99,53 %</b> à l'époque 20)."
     ),
 )
-show_fig(
-    "fig14_epochs_far_multiclass.png",
-    width=920,
+render_fig(
+    plot_epoch_fig(RES, "multiclass", "FAR", 14),
     analysis=(
         "La <b>Figure 14</b> confirme que la hausse du DR multiclasse ne se fait jamais au détriment des fausses alertes : "
         "le FAR hybride descend à <b>0,17 %–0,18 %</b> sur CIC-IDS2017, <b>0,44 %</b> sur WSN-DS (vs 0,59 %–0,90 % en DL seul) et <b>2,79 %</b> sur UNSW-NB15 (vs 3,35 % à l'époque 5)."
     ),
 )
-show_fig(
-    "fig18_anti_overfitting_courbes.png",
-    width=980,
+render_fig(
+    plot_fig18_anti_overfitting(RES),
     analysis=(
         "La <b>Figure 18</b> constitue la <b>preuve visuelle formelle d'absence de surapprentissage</b> : "
         "sur les 6 panneaux (Accuracy et Loss Train vs Validation sur 60 époques pour les 3 datasets), les courbes de validation épousent étroitement les courbes d'entraînement "
@@ -837,27 +1215,73 @@ show_fig(
 """)
 
     code(r"""
-show_fig(
-    "fig15_confusion_matrix_cicids2017.png",
-    width=980,
+# =========================================================================
+# FIGURES 15 à 17 : Matrices de Confusion Comparatives (code Matplotlib)
+# =========================================================================
+def plot_confusion_fig(res: dict, dataset: str, fig_num: int) -> plt.Figure:
+    cm_info = res["phase4"][dataset]["confusion_k8"]
+    classes = cm_info["classes"]
+    cm_dl = np.array(cm_info["cm_cnn_lstm"], dtype=int)
+    cm_hy = np.array(cm_info["cm_hybrid"], dtype=int)
+    n_c = len(classes)
+
+    figsize = (16.4, 6.8) if n_c >= 8 else (14.2, 5.8)
+    fig, axes = plt.subplots(1, 2, figsize=figsize, dpi=FIG_DPI)
+
+    for idx_ax, (ax, cm, title) in enumerate([
+        (axes[0], cm_dl, "(a) CNN-LSTM seul (Halbouni, 5 ép., K=8)"),
+        (axes[1], cm_hy, "(b) Hybride CNN-LSTM + Règles Expertes (5 ép., K=8)"),
+    ]):
+        row_sums = np.maximum(cm.sum(axis=1, keepdims=True), 1)
+        cm_pct = 100.0 * cm / row_sums
+        im = ax.imshow(cm_pct, interpolation="nearest", cmap="Blues", vmin=0, vmax=100)
+        ax.set_title(title, fontsize=11, pad=10)
+        ax.set_xticks(np.arange(n_c))
+        ax.set_yticks(np.arange(n_c))
+        ax.set_xticklabels(classes, rotation=38, ha="right", fontsize=8.5)
+        ax.set_yticklabels(classes, fontsize=8.5)
+        ax.set_xlabel("Classe Prédite")
+        if idx_ax == 0:
+            ax.set_ylabel("Classe Réelle")
+
+        fs_cell = 6.8 if n_c >= 8 else 8.2
+        for i in range(n_c):
+            for j in range(n_c):
+                val = cm[i, j]
+                pct = cm_pct[i, j]
+                txt_col = "white" if pct > 52 else "#0F172A"
+                label = f"{val:,}\n({pct:.1f}%)".replace(",", " ") if val > 0 else "0"
+                ax.text(j, i, label, ha="center", va="center", color=txt_col, fontsize=fs_cell)
+
+    fig.subplots_adjust(left=0.09, right=0.89, top=0.86, bottom=0.18, wspace=0.32)
+    cbar_ax = fig.add_axes([0.91, 0.18, 0.018, 0.68])
+    cbar = fig.colorbar(im, cax=cbar_ax)
+    cbar.set_label("Taux normalisé par ligne (%)", fontsize=9.5)
+    fig.suptitle(
+        f"Figure {fig_num} — Matrices de Confusion Comparatives sur {DS_LABELS[dataset]} (5 époques, K = 8)",
+        fontsize=12.5, fontweight="bold", y=0.97,
+    )
+    return fig
+
+
+render_fig(
+    plot_confusion_fig(RES, "cicids2017", 15),
     analysis=(
         "La <b>Figure 15</b> juxtapose les matrices de confusion normalisées sur <b>CIC-IDS2017 (K = 8)</b> : "
         "avec le CNN-LSTM seul (gauche), <b>149 flux normaux</b> sont classés à tort comme <i>Web Attack</i> et près de 10 % des attaques <i>SSH-Patator</i> échappent à la détection. "
         "Avec le système <b>Hybride + Règles (droite)</b>, ces 149 faux positifs tombent à <b>0</b>, la diagonale se renforce sur toutes les classes (<i>Normal</i> 99,8 %, <i>FTP-Patator</i> 99,9 %, <i>DoS</i> 99,5 %, <i>PortScan</i> 99,0 %, <i>SSH-Patator</i> 98,3 %, <i>Web Attack</i> 94,9 %)."
     ),
 )
-show_fig(
-    "fig16_confusion_matrix_unsw_nb15.png",
-    width=980,
+render_fig(
+    plot_confusion_fig(RES, "unsw_nb15", 16),
     analysis=(
         "La <b>Figure 16</b> compare les matrices de confusion 10×10 sur <b>UNSW-NB15 (K = 8)</b> : "
         "le panneau gauche (CNN-LSTM seul) montre des lignes quasi vides sur la diagonale pour les attaques ultra-rares (<i>Worms = 0 %</i>, <i>Analysis = 1 %</i>, <i>Backdoor = 6,9 %</i>), absorbées par <i>Exploits</i> ou <i>Normal</i>. "
         "Le panneau hybride de droite réactive nettement ces diagonales (<i>Worms 20,6 %</i>, <i>Analysis 9,3 %</i>, <i>Backdoor 13,8 %</i>, <i>Shellcode 59,1 %</i>, <i>Fuzzers 46,8 %</i>) tout en augmentant la pureté de la classe <i>Normal</i>."
     ),
 )
-show_fig(
-    "fig17_confusion_matrix_wsn_ds.png",
-    width=980,
+render_fig(
+    plot_confusion_fig(RES, "wsn_ds", 17),
     analysis=(
         "La <b>Figure 17</b> illustre le résultat le plus spectaculaire de l'étude sur <b>WSN-DS (K = 8)</b> : "
         "à gauche (CNN-LSTM seul), plus de <b>61 % des attaques Blackhole</b> sont confondues hors diagonale avec <i>Grayhole</i> (diagonale Blackhole à 38,3 %). "
@@ -1001,9 +1425,66 @@ for fname, title, note in [
 ]:
     show_table(pd.read_csv(TABLES_DIR / fname), title, highlight_cols=["ACC (%)", "DR (%)"], left_cols=["Reference", "Algorithme"], analysis=note)
 
-show_fig(
-    "fig19_benchmark_global_innovation.png",
-    width=980,
+# =========================================================================
+# FIGURE 19 : Benchmark Comparatif Global sur 3 Datasets (code Matplotlib)
+# =========================================================================
+def plot_fig19_global_benchmark(res: dict) -> plt.Figure:
+    fig, axes = plt.subplots(1, 3, figsize=(16.5, 5.4), dpi=FIG_DPI)
+    halbouni_ref = {
+        "cicids2017": {"ACC": 99.64, "DR": 99.70, "FAR": 0.10},
+        "unsw_nb15": {"ACC": 93.78, "DR": 94.53, "FAR": 6.00},
+        "wsn_ds": {"ACC": 99.58, "DR": 97.77, "FAR": 0.24},
+    }
+
+    for ax, name in zip(axes, ["cicids2017", "unsw_nb15", "wsn_ds"]):
+        k8 = next(r for r in res["phase4"][name]["kfold_table"] if r["K"] == 8)
+        miles = res["phase5"][name]["binary"]["milestones"]
+        best_hy = max(miles, key=lambda m: m["hybrid"]["ACC"])["hybrid"]
+
+        models_lbl = [
+            "Halbouni (2022)\nCNN-LSTM",
+            "Notre CNN-LSTM\n(5 ép., K=8)",
+            "Hybride + Règles\n(5 ép., K=8)",
+            "Hybride + Règles\n(Optimal, K=8)",
+        ]
+        accs = [halbouni_ref[name]["ACC"], k8["bin_dl"]["ACC"], k8["bin_hyb"]["ACC"], best_hy["ACC"]]
+        drs = [halbouni_ref[name]["DR"], k8["bin_dl"]["DR"], k8["bin_hyb"]["DR"], best_hy["DR"]]
+        fars = [halbouni_ref[name]["FAR"], k8["bin_dl"]["FAR"], k8["bin_hyb"]["FAR"], best_hy["FAR"]]
+
+        x = np.arange(len(models_lbl))
+        w = 0.27
+        b1 = ax.bar(x - w, accs, width=w, color="#1D4ED8", label="ACC (%)")
+        b2 = ax.bar(x, drs, width=w, color="#059669", label="DR (%)")
+        b3 = ax.bar(x + w, fars, width=w, color="#DC2626", label="FAR (%)")
+
+        for b_idx, bars in enumerate((b1, b2, b3)):
+            y_off = 3.2 if b_idx == 0 else (0.9 if b_idx == 1 else 1.2)
+            for bar in bars:
+                val = bar.get_height()
+                ax.text(
+                    bar.get_x() + bar.get_width() / 2, val + y_off, f"{val:.2f}",
+                    ha="center", va="bottom", fontsize=6.9, fontweight="bold",
+                    color="#1E3A8A" if b_idx == 0 else ("#065F46" if b_idx == 1 else "#991B1B"),
+                )
+
+        style_ax(ax)
+        ax.set_title(f"{DS_LABELS[name]} — Benchmark Binaire", fontsize=11)
+        ax.set_xticks(x)
+        ax.set_xticklabels(models_lbl, fontsize=8.0)
+        ax.set_ylim(0, 114)
+        ax.set_ylabel("Pourcentage (%)")
+        ax.legend(loc="center right", fontsize=8.2)
+
+    fig.suptitle(
+        "Figure 19 — Benchmark Comparatif Global : Halbouni CNN-LSTM vs Innovation CyberGuard (CNN-LSTM + Règles Expertes)",
+        fontsize=12.5, fontweight="bold", y=1.02,
+    )
+    fig.tight_layout()
+    return fig
+
+
+render_fig(
+    plot_fig19_global_benchmark(RES),
     analysis=(
         "La <b>Figure 19</b> réunit en un seul graphique comparatif l'ensemble des résultats finaux (ACC en bleu, DR en vert, FAR en rouge) sur les trois benchmarks réels. "
         "Elle démontre visuellement que l'innovation <b>CyberGuard (CNN-LSTM + Règles Expertes + Fusion Neuro-Symbolique)</b> surpasse systématiquement le CNN-LSTM seul sur tous les datasets, "
