@@ -552,10 +552,8 @@
     const stage = document.getElementById("eval-figure-stage");
     const cap = document.getElementById("eval-figure-caption");
     const grid = document.getElementById("eval-figures-grid");
-    const ovHighlights = document.getElementById("overview-sci-highlights");
-    const ovGrid = document.getElementById("overview-figures-grid");
-    const ovSrc = document.getElementById("overview-data-source");
     const evalSrc = document.getElementById("eval-data-source");
+    if (!sel || !stage) return;
 
     let res = null;
     let sourceLabel = "";
@@ -564,11 +562,10 @@
       res = loaded.data;
       sourceLabel = loaded.source;
     } catch (err) {
-      if (stage) stage.innerHTML = `<div style="padding:1.2rem;color:#fca5a5;">Impossible de charger les données scientifiques (${esc(err.message)}).</div>`;
+      stage.innerHTML = `<div style="padding:1.2rem;color:#fca5a5;">Impossible de charger les données scientifiques (${esc(err.message)}).</div>`;
       return;
     }
 
-    if (ovSrc) ovSrc.innerHTML = `<span style="color:#6ee7b7;">● ${esc(sourceLabel)}</span>`;
     if (evalSrc) evalSrc.innerHTML = `<span style="color:#6ee7b7;">● ${esc(sourceLabel)}</span> — utilisez les filtres ci-dessous pour comparer dynamiquement les jeux de données et les plis de validation croisée.`;
 
     const renderCard = (f, activeDs, activeKs) => `
@@ -578,18 +575,6 @@
         <div class="muted" style="font-size:0.79rem;line-height:1.38;">${esc(f.desc)}</div>
       </div>
     `;
-
-    // Intégration directe dans le Tableau de bord (4 figures clés + onglet 19 figures)
-    if (ovHighlights) {
-      const keyIds = ["fig19", "fig18", "fig17", "fig15"];
-      const keyItems = keyIds.map((id) => CATALOG.find((f) => f.id === id)).filter(Boolean);
-      ovHighlights.innerHTML = keyItems.map((f) => renderCard(f, DS_ORDER, [2, 4, 6, 8, 10])).join("");
-    }
-    if (ovGrid) {
-      ovGrid.innerHTML = CATALOG.map((f) => renderCard(f, DS_ORDER, [2, 4, 6, 8, 10])).join("");
-    }
-
-    if (!sel || !stage) return;
 
     const getActiveDs = () => {
       const boxes = Array.from(document.querySelectorAll(".dyn-ds-filter:checked")).map((b) => b.value);
