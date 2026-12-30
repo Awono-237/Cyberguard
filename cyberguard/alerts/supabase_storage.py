@@ -8,20 +8,35 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 from .models import AlertRecord
+
+SCIENTIFIC_RESULTS_SETTING_KEY = "halbouni_hybrid_results_v1"
 
 
 class SupabaseStorage:
     """Client REST Supabase implémentant la même interface que AlertStorage."""
 
-    def __init__(self, url: str, api_key: str, timeout_s: float = 8.0) -> None:
+    def __init__(self, url: str, api_key: str, timeout_s: float = 15.0) -> None:
         self.url = url.strip().rstrip("/")
         self.api_key = api_key.strip()
         self.timeout_s = float(timeout_s)
         self.rest_base = f"{self.url}/rest/v1"
         self.db_path = f"supabase://{self.url.split('//')[-1]}"
         self._session = requests.Session()
+        retry = Retry(
+            total=4,
+            connect=4,
+            read=4,
+            backoff_factor=0.6,
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=frozenset(["GET", "POST", "PATCH", "DELETE"]),
+        )
+        adapter = HTTPAdapter(max_retries=retry)
+        self._session.mount("https://", adapter)
+        self._session.mount("http://", adapter)
         self._session.headers.update(self._headers())
         self._settings_cache: dict[str, tuple[float, str | None]] = {}
 
@@ -285,3 +300,21 @@ class SupabaseStorage:
         )
         r.raise_for_status()
         self._settings_cache[key] = (time.monotonic(), val_str)
+
+    def save_scientific_results(self, payload: dict[str, Any]) -> None:
+        """Persiste les résultats scientifiques 3-datasets (JSON) dans Supabase (app_settings)."""
+        self.set_setting(
+            SCIENTIFIC_RESULTS_SETTING_KEY,
+            json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
+        )
+
+    def load_scientific_results(self) -> dict[str, Any] | None:
+        """Charge les résultats scientifiques 3-datasets depuis Supabase (app_settings)."""
+        raw = self.get_setting(SCIENTIFIC_RESULTS_SETTING_KEY)
+        if not raw:
+            return None
+        try:
+            data = json.loads(raw)
+            return data if isinstance(data, dict) else None
+        except Exception:
+            return None

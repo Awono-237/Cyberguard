@@ -94,6 +94,7 @@
 
         <div class="st-tabs" role="tablist">
           <button class="st-tab active" data-subtab="viz" type="button">Synthèse visuelle</button>
+          <button class="st-tab" data-subtab="figs" type="button">Figures Scientifiques (19 · Supabase)</button>
           <button class="st-tab" data-subtab="recent" type="button">Dernières alertes (<span
               id="recent-count">0</span>)</button>
           <button class="st-tab" data-subtab="runs" type="button">Journal des analyses (<span
@@ -109,13 +110,44 @@
               <div class="chart-paper" id="chart-origin"></div>
             </div>
           </div>
-          <div class="grid-2">
+          <div class="grid-2" style="margin-bottom: 1rem;">
             <div class="chart-box">
               <div class="chart-paper" id="chart-attacks"></div>
             </div>
             <div class="chart-box">
               <div class="chart-paper" id="chart-timeline"></div>
             </div>
+          </div>
+          <div class="grid-2" style="margin-bottom: 1rem;">
+            <div class="chart-box">
+              <div class="chart-paper" id="chart-mitre"></div>
+            </div>
+            <div class="chart-box">
+              <div class="chart-paper" id="chart-sources"></div>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-bottom: 1rem;">
+            <div class="chart-box">
+              <div class="chart-paper" id="chart-confidence"></div>
+            </div>
+            <div class="chart-box">
+              <div class="chart-paper" id="chart-runs"></div>
+            </div>
+          </div>
+          <div class="box" style="margin-top: 1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.6rem;">
+              <h3 style="margin:0;">Nouvelles Figures Scientifiques Codées (3 Datasets · Supabase)</h3>
+              <span id="overview-data-source" class="muted" style="font-size:0.82rem;">Chargement Supabase...</span>
+            </div>
+            <div id="overview-sci-highlights" class="grid-2"></div>
+          </div>
+        </div>
+
+        <div id="subtab-figs" class="subtab-panel">
+          <div class="box">
+            <h3 style="margin-top:0;">Aperçu des 19 Figures Scientifiques Codées (SVG Dynamique · Supabase)</h3>
+            <p class="muted" style="margin:0 0 0.75rem 0; font-size:0.85rem;">Toutes les figures ci-dessous sont générées dynamiquement depuis les données synchronisées avec Supabase (aucune image statique). Utilisez la page <strong>Évaluation des performances</strong> pour les filtres avancés par dataset et par pli K-Fold.</p>
+            <div id="overview-figures-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:0.85rem;"></div>
           </div>
         </div>
 
@@ -423,7 +455,7 @@
 
         <div class="box">
           <h3 style="margin-top:0;">Galerie Interactive des 19 Figures Scientifiques Codées en Direct (SVG Dynamique)</h3>
-          <p class="muted" style="margin:0 0 0.7rem 0; font-size:0.84rem;">Aucune image statique : chaque graphique est généré dynamiquement en SVG depuis <code>/data/results_all.json</code> et s'adapte instantanément aux filtres ci-dessous.</p>
+          <p id="eval-data-source" class="muted" style="margin:0 0 0.7rem 0; font-size:0.84rem;">Aucune image statique : chaque graphique est généré dynamiquement en SVG depuis <strong>Supabase</strong> (repli <code>/data/results_all.json</code>) et s'adapte instantanément aux filtres ci-dessous.</p>
           <div class="btn-row" style="margin-bottom:0.65rem; align-items:center; flex-wrap:wrap; gap:0.85rem;">
             <span style="font-weight:600; font-size:0.86rem;">Datasets :</span>
             <label style="display:inline-flex;align-items:center;gap:0.3rem;margin:0;cursor:pointer;"><input type="checkbox" class="dyn-ds-filter" value="cicids2017" checked /> CIC-IDS2017</label>

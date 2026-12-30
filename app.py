@@ -60,6 +60,7 @@ def main() -> None:
 
     with st.sidebar.container(border=True):
         st.markdown("**État du système**")
+        st.caption(f"Base de données : `{alert_manager.storage_status}`")
         st.caption(f"Modèles IA : `{', '.join(models_avail) if models_avail else 'aucun'}`")
         st.caption("Étude Hybride : `CIC-IDS2017 · UNSW-NB15 · WSN-DS` (19 figures)")
         st.caption(f"Alertes enregistrées : `{stats['total_alerts']}` (Crit/High : `{crit_high}`)")

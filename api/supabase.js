@@ -75,6 +75,44 @@ module.exports = async function handler(req, res) {
     });
   }
 
+  if (req.method === "GET" && query.action === "scientific_results") {
+    try {
+      const endpoint = `${supabaseUrl}/rest/v1/app_settings?key=eq.halbouni_hybrid_results_v1&select=value&limit=1`;
+      const upstream = await fetch(endpoint, {
+        headers: buildSupabaseHeaders(supabaseKey),
+      });
+      const text = await upstream.text();
+      if (!upstream.ok) {
+        return res.status(upstream.status).json({
+          configured: true,
+          error: `Erreur Supabase HTTP ${upstream.status}`,
+          detail: text.slice(0, 300),
+        });
+      }
+      const rows = text ? JSON.parse(text) : [];
+      if (!Array.isArray(rows) || !rows.length || !rows[0].value) {
+        return res.status(404).json({
+          configured: true,
+          found: false,
+          error: "Résultats scientifiques non encore synchronisés dans Supabase.",
+        });
+      }
+      const data = JSON.parse(rows[0].value);
+      return res.status(200).json({
+        configured: true,
+        found: true,
+        source: "supabase",
+        data,
+      });
+    } catch (err) {
+      return res.status(502).json({
+        configured: true,
+        error: "Erreur lors de la lecture des résultats scientifiques Supabase.",
+        detail: String(err && err.message ? err.message : err),
+      });
+    }
+  }
+
   try {
     if (req.method === "GET") {
       const table = String(query.table || "alerts");

@@ -11,23 +11,32 @@ import streamlit as st
 from cyberguard.alerts import AlertManager
 from cyberguard.dashboard.charts import (
     plot_attack_categories_barh,
+    plot_confidence_distribution,
     plot_incidents_timeline,
+    plot_mitre_techniques_barh,
     plot_origin_bar,
+    plot_runs_activity,
     plot_severity_bar,
+    plot_top_sources_barh,
 )
 from cyberguard.dashboard.components import format_severity_badge
 from cyberguard.dashboard.figures_catalog import (
     SCIENTIFIC_FIGURES_CATALOG,
     build_scientific_figure,
-    load_halbouni_results,
+    load_halbouni_results_with_source,
     render_scientific_figures_gallery,
+    sync_scientific_results_to_supabase,
 )
-from cyberguard.dashboard.resources import get_ui_snapshot
+from cyberguard.dashboard.resources import get_ui_snapshot, invalidate_ui_cache
 
 
 def render_overview(alert_manager: AlertManager) -> None:
     st.header("Tableau de bord - Supervision CyberGuard")
-    st.caption("Vue consolidée des flux analysés, détections actives et notifications enregistrées.")
+    res_hal, res_src = load_halbouni_results_with_source()
+    st.caption(
+        f"Base opérationnelle : **{alert_manager.storage_status}** · "
+        f"Données scientifiques (19 figures) : **{res_src}**"
+    )
 
     snap = get_ui_snapshot(alert_manager)
     stats = snap["stats"]
@@ -132,13 +141,65 @@ def render_overview(alert_manager: AlertManager) -> None:
                     st.subheader("Évolution temporelle des incidents")
                     st.caption("Aucun incident.")
 
+        col_n1, col_n2 = st.columns(2)
+        with col_n1:
+            with st.container(border=True):
+                fig = plot_mitre_techniques_barh(alerts)
+                if fig is not None:
+                    st.pyplot(fig, use_container_width=True)
+                    plt.close(fig)
+                else:
+                    st.subheader("Techniques MITRE ATT&CK détectées")
+                    st.caption("Aucune technique MITRE associée.")
+
+        with col_n2:
+            with st.container(border=True):
+                fig = plot_top_sources_barh(alerts)
+                if fig is not None:
+                    st.pyplot(fig, use_container_width=True)
+                    plt.close(fig)
+                else:
+                    st.subheader("Top sources / IP attaquantes")
+                    st.caption("Aucune source enregistrée.")
+
+        col_n3, col_n4 = st.columns(2)
+        with col_n3:
+            with st.container(border=True):
+                fig = plot_confidence_distribution(alerts)
+                if fig is not None:
+                    st.pyplot(fig, use_container_width=True)
+                    plt.close(fig)
+                else:
+                    st.subheader("Distribution de la confiance")
+                    st.caption("Aucune mesure de confiance.")
+
+        with col_n4:
+            with st.container(border=True):
+                fig = plot_runs_activity(runs)
+                if fig is not None:
+                    st.pyplot(fig, use_container_width=True)
+                    plt.close(fig)
+                else:
+                    st.subheader("Détections par session d'analyse")
+                    st.caption("Aucune session enregistrée.")
+
         st.divider()
-        st.subheader("Figures Scientifiques Codées en Direct — Méthode Hybride (3 Datasets)")
+        hdr_l, hdr_r = st.columns([3.5, 1.3])
+        hdr_l.subheader("Figures Scientifiques Codées en Direct — Méthode Hybride (3 Datasets)")
+        if alert_manager.storage_backend == "supabase" and hdr_r.button(
+            "Synchroniser vers Supabase", key="ov_sync_sb_btn", use_container_width=True
+        ):
+            ok_sync, msg_sync = sync_scientific_results_to_supabase()
+            if ok_sync:
+                invalidate_ui_cache()
+                st.success(msg_sync)
+                st.rerun()
+            else:
+                st.error(msg_sync)
         st.caption(
-            "Graphiques générés dynamiquement par Matplotlib depuis les résultats réels (zéro image statique) — "
-            "consultez l'onglet « Figures Scientifiques (19 · 3 Datasets) » pour filtrer par dataset / K-Fold et explorer les 19 figures."
+            f"Source active : **{res_src}** — graphiques générés dynamiquement par Matplotlib (zéro image statique). "
+            "Consultez l'onglet « Figures Scientifiques (19 · 3 Datasets) » pour filtrer par dataset / K-Fold et explorer les 19 figures."
         )
-        res_hal = load_halbouni_results()
         if res_hal:
             highlight_ids = ["fig19", "fig18", "fig17", "fig15"]
             entry_map = {e["id"]: e for e in SCIENTIFIC_FIGURES_CATALOG}
@@ -155,8 +216,8 @@ def render_overview(alert_manager: AlertManager) -> None:
                             st.caption(f"**Explication :** {entry['explanation']}")
 
     with tab_figs:
-        st.subheader("Galerie Interactive des 19 Figures Codées en Direct (Matplotlib)")
-        st.caption("Chaque figure est tracée dynamiquement depuis les données réelles (`results_all.json`) et s'adapte aux filtres ci-dessous.")
+        st.subheader("Galerie Interactive des 19 Figures Codées en Direct (Matplotlib · Supabase)")
+        st.caption("Chaque figure est tracée dynamiquement depuis Supabase (`halbouni_hybrid_results_v1`) avec repli local automatique et s'adapte aux filtres ci-dessous.")
         render_scientific_figures_gallery(key_prefix="overview_figs", default_view="Grille (2 colonnes)")
 
     with tab_recent:

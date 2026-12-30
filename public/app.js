@@ -337,6 +337,45 @@ function renderDashboard(alerts, runs) {
   renderHorizontalBarChart("chart-attacks", "Statistiques par catégorie d'attaque", atkItems);
   renderTimelineChart("chart-timeline", alerts);
 
+  // Nouveaux graphes opérationnels reliés en direct à Supabase
+  const byMitre = new Map();
+  const bySrc = new Map();
+  const confBuckets = new Map([
+    ["50–70%", 0], ["70–80%", 0], ["80–90%", 0], ["90–95%", 0], ["95–100%", 0]
+  ]);
+  alerts.forEach((a) => {
+    const occ = Math.max(Number(a.occurrence_count || 1), 1);
+    const tid = String(a.mitre_technique_id || "").trim();
+    if (tid) {
+      const tname = String(a.mitre_technique_name || "").trim();
+      const lbl = tname ? `${tid} ${tname.slice(0, 18)}` : tid;
+      byMitre.set(lbl, (byMitre.get(lbl) || 0) + occ);
+    }
+    const src = String(a.src_ip || a.endpoint || "").trim();
+    if (src) bySrc.set(src, (bySrc.get(src) || 0) + occ);
+    const c = Number(a.confidence || 0) * 100;
+    if (c >= 95) confBuckets.set("95–100%", confBuckets.get("95–100%") + 1);
+    else if (c >= 90) confBuckets.set("90–95%", confBuckets.get("90–95%") + 1);
+    else if (c >= 80) confBuckets.set("80–90%", confBuckets.get("80–90%") + 1);
+    else if (c >= 70) confBuckets.set("70–80%", confBuckets.get("70–80%") + 1);
+    else if (c > 0) confBuckets.set("50–70%", confBuckets.get("50–70%") + 1);
+  });
+
+  const mitreItems = Array.from(byMitre.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([label, value]) => ({ label, value }));
+  renderHorizontalBarChart("chart-mitre", "Techniques MITRE ATT&CK détectées (Supabase)", mitreItems);
+
+  const srcItems = Array.from(bySrc.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([label, value]) => ({ label, value }));
+  renderHorizontalBarChart("chart-sources", "Top sources / IP attaquantes (Supabase)", srcItems);
+
+  const confItems = Array.from(confBuckets.entries()).map(([label, value]) => ({ label, value }));
+  renderVerticalBarChart("chart-confidence", "Distribution des scores de confiance (Supabase)", "Alertes", confItems, () => "#0284c7");
+
+  const runItems = runs.slice(0, 8).reverse().map((r, i) => ({
+    label: `#${r.id || i + 1} ${String(r.source_name || "").slice(0, 11)}`,
+    value: Number(r.detections_count || 0)
+  }));
+  renderVerticalBarChart("chart-runs", "Détections par session d'analyse (Supabase)", "Détections", runItems, () => "#059669", true);
+
   // Dernières alertes (15)
   const recentTbody = document.getElementById("recent-tbody");
   recentTbody.innerHTML = alerts.length

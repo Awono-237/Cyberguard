@@ -508,22 +508,88 @@
     }
   }
 
+  async function fetchScientificResultsFromSupabaseOrLocal() {
+    // 1. Proxy serveur Vercel connecté à Supabase (/api/supabase?action=scientific_results)
+    try {
+      const resp = await fetch("/api/supabase?action=scientific_results");
+      if (resp.ok) {
+        const payload = await resp.json();
+        if (payload && payload.found && payload.data) {
+          return { data: payload.data, source: "Supabase (temps réel via API sécurisée)" };
+        }
+      }
+    } catch {
+      // poursuit vers les autres sources
+    }
+
+    // 2. Connexion navigateur directe Supabase (si configurée dans Paramètres)
+    try {
+      const sbUrl = (localStorage.getItem("cyberguard_supabase_url") || "").trim().replace(/\/+$/, "");
+      const sbKey = (localStorage.getItem("cyberguard_supabase_key") || "").trim();
+      if (sbUrl.startsWith("https://") && sbUrl.includes(".supabase.co") && sbKey.length > 10) {
+        const headers = { apikey: sbKey, Accept: "application/json" };
+        if (!sbKey.startsWith("sb_publishable_")) headers.Authorization = `Bearer ${sbKey}`;
+        const resp = await fetch(`${sbUrl}/rest/v1/app_settings?key=eq.halbouni_hybrid_results_v1&select=value&limit=1`, { headers });
+        if (resp.ok) {
+          const rows = await resp.json();
+          if (Array.isArray(rows) && rows.length && rows[0].value) {
+            return { data: JSON.parse(rows[0].value), source: `Supabase (${sbUrl.replace(/^https?:\/\//, "")})` };
+          }
+        }
+      }
+    } catch {
+      // poursuit vers le repli JSON local
+    }
+
+    // 3. Repli automatique sur /data/results_all.json
+    const resp = await fetch("/data/results_all.json");
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    return { data: await resp.json(), source: "Données embarquées (/data/results_all.json)" };
+  }
+
   async function initDynamicFigures() {
     const sel = document.getElementById("eval-figure-select");
     const stage = document.getElementById("eval-figure-stage");
     const cap = document.getElementById("eval-figure-caption");
     const grid = document.getElementById("eval-figures-grid");
-    if (!sel || !stage) return;
+    const ovHighlights = document.getElementById("overview-sci-highlights");
+    const ovGrid = document.getElementById("overview-figures-grid");
+    const ovSrc = document.getElementById("overview-data-source");
+    const evalSrc = document.getElementById("eval-data-source");
 
     let res = null;
+    let sourceLabel = "";
     try {
-      const resp = await fetch("/data/results_all.json");
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      res = await resp.json();
+      const loaded = await fetchScientificResultsFromSupabaseOrLocal();
+      res = loaded.data;
+      sourceLabel = loaded.source;
     } catch (err) {
-      stage.innerHTML = `<div style="padding:1.2rem;color:#fca5a5;">Impossible de charger <code>/data/results_all.json</code> (${esc(err.message)}).</div>`;
+      if (stage) stage.innerHTML = `<div style="padding:1.2rem;color:#fca5a5;">Impossible de charger les données scientifiques (${esc(err.message)}).</div>`;
       return;
     }
+
+    if (ovSrc) ovSrc.innerHTML = `Source : <strong style="color:#6ee7b7;">${esc(sourceLabel)}</strong>`;
+    if (evalSrc) evalSrc.innerHTML = `Source active : <strong style="color:#6ee7b7;">${esc(sourceLabel)}</strong> — aucune image statique : chaque graphique est généré dynamiquement en SVG et s'adapte aux filtres ci-dessous.`;
+
+    const renderCard = (f, activeDs, activeKs) => `
+      <div style="background:#161b26;border:1px solid #2b3447;border-radius:8px;padding:0.65rem;display:flex;flex-direction:column;gap:0.45rem;">
+        <div style="font-weight:600;font-size:0.86rem;color:#e2e8f0;">${esc(f.label)}</div>
+        <div style="background:#ffffff;border-radius:6px;padding:0.25rem;">${renderFigureSVG(f.id, res, activeDs, activeKs)}</div>
+        <div class="muted" style="font-size:0.79rem;line-height:1.38;">${esc(f.desc)}</div>
+      </div>
+    `;
+
+    // Intégration directe dans le Tableau de bord (4 figures clés + onglet 19 figures)
+    if (ovHighlights) {
+      const keyIds = ["fig19", "fig18", "fig17", "fig15"];
+      const keyItems = keyIds.map((id) => CATALOG.find((f) => f.id === id)).filter(Boolean);
+      ovHighlights.innerHTML = keyItems.map((f) => renderCard(f, DS_ORDER, [2, 4, 6, 8, 10])).join("");
+    }
+    if (ovGrid) {
+      ovGrid.innerHTML = CATALOG.map((f) => renderCard(f, DS_ORDER, [2, 4, 6, 8, 10])).join("");
+    }
+
+    if (!sel || !stage) return;
 
     const getActiveDs = () => {
       const boxes = Array.from(document.querySelectorAll(".dyn-ds-filter:checked")).map((b) => b.value);
@@ -551,13 +617,7 @@
         if (cap) cap.innerHTML = `<strong>${esc(cur.label)}</strong><br/><span>${esc(cur.desc)}</span>`;
       }
       if (grid) {
-        grid.innerHTML = visible.map((f) => `
-          <div style="background:#161b26;border:1px solid #2b3447;border-radius:8px;padding:0.65rem;display:flex;flex-direction:column;gap:0.45rem;">
-            <div style="font-weight:600;font-size:0.86rem;color:#e2e8f0;">${esc(f.label)}</div>
-            <div style="background:#ffffff;border-radius:6px;padding:0.25rem;">${renderFigureSVG(f.id, res, activeDs, activeKs)}</div>
-            <div class="muted" style="font-size:0.79rem;line-height:1.38;">${esc(f.desc)}</div>
-          </div>
-        `).join("");
+        grid.innerHTML = visible.map((f) => renderCard(f, activeDs, activeKs)).join("");
       }
     };
 

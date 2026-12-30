@@ -89,6 +89,110 @@ def plot_incidents_timeline(ts_series: pd.Series) -> plt.Figure:
     return fig
 
 
+def plot_mitre_techniques_barh(alerts: list[dict[str, Any]], top_n: int = 8) -> plt.Figure | None:
+    """Graphique des techniques MITRE ATT&CK les plus détectées (données live Supabase)."""
+    counts: dict[str, int] = {}
+    for a in alerts:
+        tid = str(a.get("mitre_technique_id") or "").strip()
+        if not tid:
+            continue
+        tname = str(a.get("mitre_technique_name") or "").strip()
+        lbl = f"{tid} — {tname[:26]}" if tname else tid
+        counts[lbl] = counts.get(lbl, 0) + max(int(a.get("occurrence_count") or 1), 1)
+    if not counts:
+        return None
+    items = sorted(counts.items(), key=lambda kv: kv[1])[-top_n:]
+    labels = [k for k, _ in items]
+    values = [v for _, v in items]
+
+    fig, ax = plt.subplots(figsize=(6.2, max(3.6, 0.42 * len(labels) + 1.2)), dpi=120)
+    bars = ax.barh(labels, values, color="#7C3AED", height=0.6)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(axis="x", linestyle="--", alpha=0.35, color="#CBD5E1")
+    ax.set_axisbelow(True)
+    ax.set_xlabel("Occurrences détectées")
+    ax.set_title("Techniques MITRE ATT&CK détectées (Supabase)", fontsize=11, fontweight="bold")
+    for bar, val in zip(bars, values):
+        ax.text(val, bar.get_y() + bar.get_height() / 2, f" {val}", va="center", ha="left", fontsize=8.5)
+    fig.tight_layout()
+    return fig
+
+
+def plot_top_sources_barh(alerts: list[dict[str, Any]], top_n: int = 8) -> plt.Figure | None:
+    """Graphique des adresses IP / sources les plus actives dans les alertes (données live Supabase)."""
+    counts: dict[str, int] = {}
+    for a in alerts:
+        src = str(a.get("src_ip") or a.get("endpoint") or "").strip()
+        if not src:
+            continue
+        counts[src] = counts.get(src, 0) + max(int(a.get("occurrence_count") or 1), 1)
+    if not counts:
+        return None
+    items = sorted(counts.items(), key=lambda kv: kv[1])[-top_n:]
+    labels = [k for k, _ in items]
+    values = [v for _, v in items]
+
+    fig, ax = plt.subplots(figsize=(6.2, max(3.6, 0.42 * len(labels) + 1.2)), dpi=120)
+    bars = ax.barh(labels, values, color="#BE185D", height=0.6)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(axis="x", linestyle="--", alpha=0.35, color="#CBD5E1")
+    ax.set_axisbelow(True)
+    ax.set_xlabel("Occurrences")
+    ax.set_title("Top sources / IP attaquantes (Supabase)", fontsize=11, fontweight="bold")
+    for bar, val in zip(bars, values):
+        ax.text(val, bar.get_y() + bar.get_height() / 2, f" {val}", va="center", ha="left", fontsize=8.5)
+    fig.tight_layout()
+    return fig
+
+
+def plot_confidence_distribution(alerts: list[dict[str, Any]]) -> plt.Figure | None:
+    """Histogramme des scores de confiance des détections actives (données live Supabase)."""
+    confs: list[float] = []
+    for a in alerts:
+        try:
+            c = float(a.get("confidence", 0.0))
+            if 0.0 <= c <= 1.0:
+                confs.append(c * 100.0)
+        except Exception:
+            continue
+    if not confs:
+        return None
+    fig, ax = plt.subplots(figsize=(6.2, 3.6), dpi=120)
+    bins = np.linspace(50, 100, 11)
+    ax.hist(confs, bins=bins, color="#0284C7", edgecolor="white", alpha=0.88)
+    _style_axis(ax)
+    ax.set_xlabel("Score de confiance (%)")
+    ax.set_ylabel("Nombre d'alertes")
+    ax.set_title(f"Distribution de la confiance (moy. {np.mean(confs):.1f} %)", fontsize=11, fontweight="bold")
+    fig.tight_layout()
+    return fig
+
+
+def plot_runs_activity(runs: list[dict[str, Any]], max_runs: int = 10) -> plt.Figure | None:
+    """Graphique des détections par session d'analyse enregistrée (données live Supabase)."""
+    if not runs:
+        return None
+    recent = list(reversed(runs[:max_runs]))
+    labels = [f"#{r.get('id', i+1)} {str(r.get('source_name', ''))[:14]}" for i, r in enumerate(recent)]
+    dets = [int(r.get("detections_count") or 0) for r in recent]
+    evts = [int(r.get("events_count") or 0) for r in recent]
+
+    fig, ax = plt.subplots(figsize=(6.2, 3.6), dpi=120)
+    x = np.arange(len(labels))
+    bars = ax.bar(x, dets, color="#059669", width=0.58, label="Détections")
+    _style_axis(ax)
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, rotation=28, ha="right", fontsize=8)
+    ax.set_ylabel("Nombre de détections")
+    ax.set_title("Détections par session d'analyse (Supabase)", fontsize=11, fontweight="bold")
+    for bar, val, ev in zip(bars, dets, evts):
+        ax.text(bar.get_x() + bar.get_width() / 2, val, f"{val}\n({ev})", ha="center", va="bottom", fontsize=7.5)
+    fig.tight_layout()
+    return fig
+
+
 def plot_class_distribution_log(
     counts: dict[str, int],
     title: str,

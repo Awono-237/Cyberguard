@@ -231,12 +231,79 @@ SCIENTIFIC_FIGURES_CATALOG: list[FigureEntry] = [
 ]
 
 
-def load_halbouni_results(json_path: Path = RESULTS_JSON_PATH) -> dict[str, Any] | None:
-    """Charge dynamiquement les résultats scientifiques JSON (se met à jour dès que le fichier change)."""
+_RESULTS_CACHE: dict[str, Any] = {"ts": 0.0, "data": None, "source": "indisponible"}
+
+
+def invalidate_results_cache() -> None:
+    """Invalide le cache mémoire des résultats scientifiques (ex. après resynchronisation Supabase)."""
+    _RESULTS_CACHE["ts"] = 0.0
+    _RESULTS_CACHE["data"] = None
+
+
+def sync_scientific_results_to_supabase(json_path: Path = RESULTS_JSON_PATH) -> tuple[bool, str]:
+    """Synchronise le fichier results_all.json local vers Supabase (table app_settings)."""
     if not json_path.exists():
-        return None
-    with open(json_path, "r", encoding="utf-8") as f:
-        return json.load(f)
+        return False, f"Fichier introuvable : {json_path}"
+    try:
+        from config.settings import CyberGuardSettings
+        from cyberguard.alerts.supabase_storage import SupabaseStorage
+
+        cfg = CyberGuardSettings.from_env()
+        if not cfg.supabase.is_configured:
+            return False, "Variables SUPABASE_URL / SUPABASE_KEY non configurées."
+        with open(json_path, "r", encoding="utf-8") as f:
+            payload = json.load(f)
+        sb = SupabaseStorage(cfg.supabase.url, cfg.supabase.key)
+        sb.save_scientific_results(payload)
+        invalidate_results_cache()
+        return True, f"Résultats 3-datasets synchronisés dans Supabase ({sb.db_path})."
+    except Exception as exc:
+        return False, f"Échec synchronisation Supabase : {exc}"
+
+
+def load_halbouni_results_with_source(
+    json_path: Path = RESULTS_JSON_PATH,
+    *,
+    prefer_supabase: bool = True,
+    ttl_seconds: float = 45.0,
+) -> tuple[dict[str, Any] | None, str]:
+    """Charge les résultats scientifiques depuis Supabase en priorité, avec repli local automatique."""
+    import time
+
+    now = time.monotonic()
+    if _RESULTS_CACHE["data"] is not None and (now - float(_RESULTS_CACHE["ts"])) < ttl_seconds:
+        return _RESULTS_CACHE["data"], str(_RESULTS_CACHE["source"])
+
+    if prefer_supabase:
+        try:
+            from config.settings import CyberGuardSettings
+            from cyberguard.alerts.supabase_storage import SupabaseStorage
+
+            cfg = CyberGuardSettings.from_env()
+            if cfg.supabase.is_configured:
+                sb = SupabaseStorage(cfg.supabase.url, cfg.supabase.key)
+                sb_data = sb.load_scientific_results()
+                if sb_data:
+                    host = cfg.supabase.url.split("//")[-1]
+                    src = f"Supabase ({host})"
+                    _RESULTS_CACHE.update({"ts": now, "data": sb_data, "source": src})
+                    return sb_data, src
+        except Exception:
+            pass
+
+    if json_path.exists():
+        with open(json_path, "r", encoding="utf-8") as f:
+            local_data = json.load(f)
+        src = f"Fichier local ({json_path.as_posix()})"
+        _RESULTS_CACHE.update({"ts": now, "data": local_data, "source": src})
+        return local_data, src
+    return None, "Aucune source disponible"
+
+
+def load_halbouni_results(json_path: Path = RESULTS_JSON_PATH) -> dict[str, Any] | None:
+    """Charge dynamiquement les résultats scientifiques (Supabase en priorité, sinon JSON local)."""
+    data, _src = load_halbouni_results_with_source(json_path)
+    return data
 
 
 def _style_ax(ax: plt.Axes) -> None:
@@ -700,13 +767,15 @@ def render_scientific_figures_gallery(
     key_prefix: str,
     default_view: str = "Grille (2 colonnes)",
 ) -> None:
-    """Affiche les 19 figures codées dynamiquement en Matplotlib (adaptatives aux données et filtres)."""
+    """Affiche les 19 figures codées dynamiquement en Matplotlib (données Supabase en priorité)."""
     import streamlit as st
 
-    res = load_halbouni_results()
+    res, data_src = load_halbouni_results_with_source()
     if not res:
-        st.warning("Fichier de résultats `reports/halbouni_hybrid/results_all.json` introuvable.")
+        st.warning("Aucune donnée scientifique disponible (ni dans Supabase ni dans `reports/halbouni_hybrid/results_all.json`).")
         return
+
+    st.caption(f"Source des données des figures : **{data_src}**")
 
     categories = ["Toutes les 19 figures"] + list(dict.fromkeys(e["category"] for e in SCIENTIFIC_FIGURES_CATALOG))
     c_cat, c_ds, c_k, c_mode = st.columns([1.8, 1.8, 1.5, 1.4])

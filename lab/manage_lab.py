@@ -82,16 +82,19 @@ def is_docker_available() -> tuple[bool, str]:
 def _images_built_locally(docker_bin: str) -> bool:
     """Vérifie si les 3 images du laboratoire existent déjà localement (mode hors-ligne)."""
     env = _docker_env(docker_bin)
-    proc = subprocess.run(
-        [docker_bin, "compose", "-f", COMPOSE_FILE, "images", "-q"],
-        capture_output=True,
-        text=True,
-        timeout=10,
-        env=env,
-        check=False,
-    )
-    ids = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
-    return proc.returncode == 0 and len(ids) >= 3
+    try:
+        proc = subprocess.run(
+            [docker_bin, "compose", "-f", COMPOSE_FILE, "images", "-q"],
+            capture_output=True,
+            text=True,
+            timeout=25,
+            env=env,
+            check=False,
+        )
+        ids = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
+        return proc.returncode == 0 and len(ids) >= 3
+    except Exception:
+        return False
 
 
 def docker_lab_action(action: str) -> tuple[bool, str]:
