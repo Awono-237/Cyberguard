@@ -339,7 +339,7 @@ def render_evaluation_view() -> None:
 
         st.divider()
         st.markdown("### Galerie Interactive des 19 Figures Codées en Direct (Matplotlib adaptatif aux données)")
-        render_scientific_figures_gallery(key_prefix="eval_hal_figs", default_view="Grille (2 colonnes)")
+        render_scientific_figures_gallery(key_prefix="eval_hal_figs", default_view="Plein écran (1 figure)")
 
     with tab_soc:
         _render_soc_briefing(sel_model, rep, art.get("per_class_df"), art.get("conf_mat_df"), art.get("comparison_df"))

@@ -280,8 +280,11 @@ def load_halbouni_results_with_source(
             from cyberguard.alerts.supabase_storage import SupabaseStorage
 
             cfg = CyberGuardSettings.from_env()
-            if cfg.supabase.is_configured:
-                sb = SupabaseStorage(cfg.supabase.url, cfg.supabase.key)
+            default_db = os.path.normpath("data/cyberguard_alerts.db")
+            is_custom_test_db = os.path.normpath(cfg.alerts_db_path) != default_db
+            force_sb = os.getenv("CYBERGUARD_USE_SUPABASE", "").strip().lower() == "true"
+            if cfg.supabase.is_configured and (force_sb or not is_custom_test_db):
+                sb = SupabaseStorage(cfg.supabase.url, cfg.supabase.key, timeout_s=6.0)
                 sb_data = sb.load_scientific_results()
                 if sb_data:
                     host = cfg.supabase.url.split("//")[-1]
@@ -765,7 +768,7 @@ def build_scientific_figure(
 def render_scientific_figures_gallery(
     *,
     key_prefix: str,
-    default_view: str = "Grille (2 colonnes)",
+    default_view: str = "Plein écran (1 figure)",
 ) -> None:
     """Affiche les 19 figures codées dynamiquement en Matplotlib (données Supabase en priorité)."""
     import streamlit as st
@@ -793,7 +796,7 @@ def render_scientific_figures_gallery(
         default=[2, 4, 6, 8, 10],
         key=f"{key_prefix}_ks",
     ) or [2, 4, 6, 8, 10]
-    view_opts = ["Grille (2 colonnes)", "Plein écran (1 figure)"]
+    view_opts = ["Plein écran (1 figure)", "Grille (2 colonnes)"]
     sel_view = c_mode.radio(
         "Mode",
         options=view_opts,
@@ -812,7 +815,7 @@ def render_scientific_figures_gallery(
         st.info("Aucune figure ne correspond aux filtres sélectionnés.")
         return
 
-    if sel_view == view_opts[1]:
+    if sel_view == view_opts[0]:
         titles = [e["title"] for e in filtered]
         sel_title = st.selectbox(
             f"Sélectionner une figure codée ({len(filtered)} disponible(s))",
@@ -823,7 +826,7 @@ def render_scientific_figures_gallery(
         entry = next(e for e in filtered if e["title"] == sel_title)
         with st.container(border=True):
             st.markdown(f"#### {entry['title']}")
-            fig = build_scientific_figure(entry["id"], res, datasets=sel_ds, k_values=sel_ks, dpi=150)
+            fig = build_scientific_figure(entry["id"], res, datasets=sel_ds, k_values=sel_ks, dpi=135)
             st.pyplot(fig, use_container_width=True)
             plt.close(fig)
             st.info(f"**Analyse & Interprétation :** {entry['explanation']}")
@@ -834,7 +837,7 @@ def render_scientific_figures_gallery(
                 with cols[col_idx]:
                     with st.container(border=True):
                         st.markdown(f"**{entry['title']}**")
-                        fig = build_scientific_figure(entry["id"], res, datasets=sel_ds, k_values=sel_ks, dpi=125)
+                        fig = build_scientific_figure(entry["id"], res, datasets=sel_ds, k_values=sel_ks, dpi=105)
                         st.pyplot(fig, use_container_width=True)
                         plt.close(fig)
                         st.caption(f"**Explication :** {entry['explanation']}")

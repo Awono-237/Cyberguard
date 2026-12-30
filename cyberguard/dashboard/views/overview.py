@@ -218,7 +218,7 @@ def render_overview(alert_manager: AlertManager) -> None:
     with tab_figs:
         st.subheader("Galerie Interactive des 19 Figures Codées en Direct (Matplotlib · Supabase)")
         st.caption("Chaque figure est tracée dynamiquement depuis Supabase (`halbouni_hybrid_results_v1`) avec repli local automatique et s'adapte aux filtres ci-dessous.")
-        render_scientific_figures_gallery(key_prefix="overview_figs", default_view="Grille (2 colonnes)")
+        render_scientific_figures_gallery(key_prefix="overview_figs", default_view="Plein écran (1 figure)")
 
     with tab_recent:
         if alerts:
