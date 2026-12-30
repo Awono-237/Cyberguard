@@ -106,3 +106,100 @@ def test_prepare_fold_data_no_leakage() -> None:
     assert fold["X_te_seq"].shape == (40, 6, 1)
     # StandardScaler centré sur Train : moyenne proche de 0 sur Train
     assert abs(float(fold["X_tr_seq"].mean())) < 1e-4
+
+
+def test_all_19_coded_figures_render_dynamically_with_filters() -> None:
+    """Vérifie que les 19 figures scientifiques codées en Matplotlib se tracent et s'adaptent aux filtres."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    from cyberguard.dashboard.figures_catalog import (
+        SCIENTIFIC_FIGURES_CATALOG,
+        build_scientific_figure,
+        load_halbouni_results_with_source,
+    )
+
+    res, src = load_halbouni_results_with_source(prefer_supabase=False)
+    assert res is not None, f"Résultats introuvables ({src})"
+    assert len(SCIENTIFIC_FIGURES_CATALOG) == 19
+
+    for entry in SCIENTIFIC_FIGURES_CATALOG:
+        fig = build_scientific_figure(
+            entry["id"],
+            res,
+            datasets=["cicids2017", "wsn_ds"],
+            k_values=[2, 6, 8],
+            dpi=90,
+        )
+        assert fig is not None
+        assert len(fig.axes) >= 1
+        plt.close(fig)
+
+
+def test_new_dashboard_supabase_charts_render_cleanly() -> None:
+    """Vérifie les 4 nouveaux graphes opérationnels du Tableau de bord (MITRE, Sources, Confiance, Sessions)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    from cyberguard.dashboard.charts import (
+        plot_confidence_distribution,
+        plot_mitre_techniques_barh,
+        plot_runs_activity,
+        plot_top_sources_barh,
+    )
+
+    sample_alerts = [
+        {"mitre_technique_id": "T1190", "mitre_technique_name": "Exploit Public-Facing App", "src_ip": "172.18.0.4", "confidence": 0.92, "occurrence_count": 3},
+        {"mitre_technique_id": "T1046", "mitre_technique_name": "Network Service Discovery", "src_ip": "10.99.0.50", "confidence": 0.88, "occurrence_count": 1},
+        {"mitre_technique_id": "T1498", "mitre_technique_name": "Network Denial of Service", "src_ip": "10.99.0.70", "confidence": 0.96, "occurrence_count": 2},
+    ]
+    sample_runs = [
+        {"id": 1, "source_name": "sim_zeek_conn.log", "events_count": 18, "detections_count": 4},
+        {"id": 2, "source_name": "sim_http_access.jsonl", "events_count": 14, "detections_count": 7},
+    ]
+
+    for fn, payload in (
+        (plot_mitre_techniques_barh, sample_alerts),
+        (plot_top_sources_barh, sample_alerts),
+        (plot_confidence_distribution, sample_alerts),
+        (plot_runs_activity, sample_runs),
+    ):
+        fig = fn(payload)
+        assert fig is not None
+        plt.close(fig)
+
+
+def test_no_static_figure_images_in_streamlit_and_vercel_ui() -> None:
+    """Garantit qu'aucune figure statique PNG n'est affichée dans le site Streamlit ou Vercel."""
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    for rel in (
+        "cyberguard/dashboard/figures_catalog.py",
+        "cyberguard/dashboard/views/overview.py",
+        "cyberguard/dashboard/views/evaluation_view.py",
+        "public/index.html",
+        "public/app.js",
+        "public/figures.js",
+    ):
+        text = (root / rel).read_text(encoding="utf-8")
+        assert "st.image(" not in text, f"st.image trouvé dans {rel}"
+        assert "/figures/" not in text, f"Lien image statique /figures/ trouvé dans {rel}"
+
+
+def test_supabase_scientific_results_serialization(monkeypatch) -> None:
+    """Vérifie la persistance save/load des résultats scientifiques sur SupabaseStorage (mocké)."""
+    from cyberguard.alerts.supabase_storage import SCIENTIFIC_RESULTS_SETTING_KEY, SupabaseStorage
+
+    store: dict[str, str] = {}
+    sb = SupabaseStorage("https://example.supabase.co", "sb_publishable_test_key")
+    monkeypatch.setattr(sb, "set_setting", lambda k, v: store.__setitem__(k, v))
+    monkeypatch.setattr(sb, "get_setting", lambda k, default=None: store.get(k, default))
+
+    sample = {"cleaning": {"wsn_ds": {"cleaned_total_rows": 365788}}, "phase4": {}}
+    sb.save_scientific_results(sample)
+    assert SCIENTIFIC_RESULTS_SETTING_KEY in store
+    loaded = sb.load_scientific_results()
+    assert loaded == sample
