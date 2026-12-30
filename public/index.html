@@ -93,8 +93,8 @@
         </div>
 
         <div class="st-tabs" role="tablist">
-          <button class="st-tab active" data-subtab="viz" type="button">Synthèse visuelle</button>
-          <button class="st-tab" data-subtab="figs" type="button">Figures Scientifiques (19 · Supabase)</button>
+          <button class="st-tab active" data-subtab="viz" type="button">Supervision temps réel</button>
+          <button class="st-tab" data-subtab="figs" type="button">Performance des modèles (3 Datasets)</button>
           <button class="st-tab" data-subtab="recent" type="button">Dernières alertes (<span
               id="recent-count">0</span>)</button>
           <button class="st-tab" data-subtab="runs" type="button">Journal des analyses (<span
@@ -136,8 +136,8 @@
           </div>
           <div class="box" style="margin-top: 1rem;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.6rem;">
-              <h3 style="margin:0;">Nouvelles Figures Scientifiques Codées (3 Datasets · Supabase)</h3>
-              <span id="overview-data-source" class="muted" style="font-size:0.82rem;">Chargement Supabase...</span>
+              <h3 style="margin:0;">Synthèse de performance — Moteur Hybride CNN-LSTM &amp; Règles Expertes</h3>
+              <span id="overview-data-source" class="muted" style="font-size:0.82rem;">Indicateurs synchronisés</span>
             </div>
             <div id="overview-sci-highlights" class="grid-2"></div>
           </div>
@@ -145,8 +145,8 @@
 
         <div id="subtab-figs" class="subtab-panel">
           <div class="box">
-            <h3 style="margin-top:0;">Aperçu des 19 Figures Scientifiques Codées (SVG Dynamique · Supabase)</h3>
-            <p class="muted" style="margin:0 0 0.75rem 0; font-size:0.85rem;">Toutes les figures ci-dessous sont générées dynamiquement depuis les données synchronisées avec Supabase (aucune image statique). Utilisez la page <strong>Évaluation des performances</strong> pour les filtres avancés par dataset et par pli K-Fold.</p>
+            <h3 style="margin-top:0;">Exploration des 19 analyses scientifiques (CIC-IDS2017 · UNSW-NB15 · WSN-DS)</h3>
+            <p class="muted" style="margin:0 0 0.75rem 0; font-size:0.85rem;">Consultez la page <strong>Évaluation des performances</strong> pour filtrer dynamiquement par jeu de données et par validation croisée K-Fold.</p>
             <div id="overview-figures-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:0.85rem;"></div>
           </div>
         </div>
@@ -454,14 +454,14 @@
         </div>
 
         <div class="box">
-          <h3 style="margin-top:0;">Galerie Interactive des 19 Figures Scientifiques Codées en Direct (SVG Dynamique)</h3>
-          <p id="eval-data-source" class="muted" style="margin:0 0 0.7rem 0; font-size:0.84rem;">Aucune image statique : chaque graphique est généré dynamiquement en SVG depuis <strong>Supabase</strong> (repli <code>/data/results_all.json</code>) et s'adapte instantanément aux filtres ci-dessous.</p>
+          <h3 style="margin-top:0;">Analyses interactives — Validation croisée, Convergence &amp; Matrices de confusion</h3>
+          <p id="eval-data-source" class="muted" style="margin:0 0 0.7rem 0; font-size:0.84rem;">Sélectionnez les jeux de données et les plis de validation croisée K-Fold pour explorer les indicateurs de performance en détail.</p>
           <div class="btn-row" style="margin-bottom:0.65rem; align-items:center; flex-wrap:wrap; gap:0.85rem;">
-            <span style="font-weight:600; font-size:0.86rem;">Datasets :</span>
+            <span style="font-weight:600; font-size:0.86rem;">Jeux de données :</span>
             <label style="display:inline-flex;align-items:center;gap:0.3rem;margin:0;cursor:pointer;"><input type="checkbox" class="dyn-ds-filter" value="cicids2017" checked /> CIC-IDS2017</label>
             <label style="display:inline-flex;align-items:center;gap:0.3rem;margin:0;cursor:pointer;"><input type="checkbox" class="dyn-ds-filter" value="unsw_nb15" checked /> UNSW-NB15</label>
             <label style="display:inline-flex;align-items:center;gap:0.3rem;margin:0;cursor:pointer;"><input type="checkbox" class="dyn-ds-filter" value="wsn_ds" checked /> WSN-DS</label>
-            <span style="font-weight:600; font-size:0.86rem; margin-left:0.6rem;">Plis K-Fold :</span>
+            <span style="font-weight:600; font-size:0.86rem; margin-left:0.6rem;">Validation croisée :</span>
             <label style="display:inline-flex;align-items:center;gap:0.25rem;margin:0;cursor:pointer;"><input type="checkbox" class="dyn-k-filter" value="2" checked /> K=2</label>
             <label style="display:inline-flex;align-items:center;gap:0.25rem;margin:0;cursor:pointer;"><input type="checkbox" class="dyn-k-filter" value="4" checked /> K=4</label>
             <label style="display:inline-flex;align-items:center;gap:0.25rem;margin:0;cursor:pointer;"><input type="checkbox" class="dyn-k-filter" value="6" checked /> K=6</label>
@@ -469,13 +469,13 @@
             <label style="display:inline-flex;align-items:center;gap:0.25rem;margin:0;cursor:pointer;"><input type="checkbox" class="dyn-k-filter" value="10" checked /> K=10</label>
           </div>
           <div class="btn-row" style="margin-bottom:0.85rem; align-items:center;">
-            <label for="eval-figure-select" style="margin:0; font-weight:600;">Sélectionner une figure codée :</label>
+            <label for="eval-figure-select" style="margin:0; font-weight:600;">Analyse sélectionnée :</label>
             <select id="eval-figure-select" style="max-width:560px;"></select>
           </div>
-          <div id="eval-figure-stage" style="background:#ffffff; border-radius:8px; padding:0.55rem; text-align:center;"></div>
+          <div id="eval-figure-stage" style="background:#0f172a; border:1px solid #2b3447; border-radius:10px; padding:0.55rem; text-align:center;"></div>
           <p id="eval-figure-caption" class="muted" style="margin-top:0.6rem; text-align:left; line-height:1.45;"></p>
-          <details style="margin-top:0.9rem;" open>
-            <summary style="cursor:pointer; font-weight:600; color:#93c5fd; margin-bottom:0.75rem;">Afficher la grille complète des 19 figures codées en SVG avec explications</summary>
+          <details style="margin-top:0.9rem;">
+            <summary style="cursor:pointer; font-weight:600; color:#93c5fd; margin-bottom:0.75rem;">Afficher l'ensemble des 19 analyses comparatives</summary>
             <div id="eval-figures-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:0.85rem;"></div>
           </details>
         </div>

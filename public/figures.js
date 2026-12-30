@@ -14,7 +14,7 @@
   const DS_ORDER = ["cicids2017", "unsw_nb15", "wsn_ds"];
 
   const CATALOG = [
-    { id: "fig19", dataset: null, label: "Fig. 19 — Benchmark Global (Halbouni CNN-LSTM vs Innovation CyberGuard)", desc: "Synthèse finale ACC / DR / FAR calculée en direct depuis results_all.json : CyberGuard Hybride bat le CNN-LSTM seul sur tous les benchmarks et dépasse Halbouni (2022) sur CIC-IDS2017 et WSN-DS." },
+    { id: "fig19", dataset: null, label: "Fig. 19 — Benchmark Global (Halbouni CNN-LSTM vs Innovation CyberGuard)", desc: "Synthèse finale ACC / DR / FAR sur les trois jeux de données de référence : l'architecture hybride CyberGuard surpasse le CNN-LSTM seul sur tous les benchmarks et dépasse Halbouni (2022) sur CIC-IDS2017 et WSN-DS." },
     { id: "fig01", dataset: null, label: "Fig. 1 — Organigramme Méthodologique Hybride (Nettoyage, K-Fold, CNN-LSTM & Règles)", desc: "Chaîne complète anti-fuite peuplée avec les effectifs réels nettoyés : prétraitement sur Train, CNN-LSTM 3 blocs + Règles Expertes bicouche et Fusion Adaptative Neuro-Symbolique α(x)." },
     { id: "fig02", dataset: null, label: "Fig. 2 — Architecture Détaillée 3 Blocs CNN-LSTM (16→32→64) + Règles Expertes", desc: "Empilement de 3 blocs Conv1D(ReLU) → MaxPool1D → BatchNorm(0,9) → LSTM → Dropout(0,2) couplé à la branche symbolique et la porte adaptative α(x) = σ(βᵀ·g(x))." },
     { id: "fig03", dataset: null, label: "Fig. 3 — Formules Mathématiques : Convolution 1D, BatchNorm, Portes LSTM & Fusion", desc: "Illustration complète des Équations 1 à 11 : extraction spatiale Conv1D, normalisation BatchNorm, cellule LSTM à 4 portes et pondération entropique u(P)." },
@@ -515,7 +515,7 @@
       if (resp.ok) {
         const payload = await resp.json();
         if (payload && payload.found && payload.data) {
-          return { data: payload.data, source: "Supabase (temps réel via API sécurisée)" };
+          return { data: payload.data, source: "Base cloud synchronisée" };
         }
       }
     } catch {
@@ -533,18 +533,18 @@
         if (resp.ok) {
           const rows = await resp.json();
           if (Array.isArray(rows) && rows.length && rows[0].value) {
-            return { data: JSON.parse(rows[0].value), source: `Supabase (${sbUrl.replace(/^https?:\/\//, "")})` };
+            return { data: JSON.parse(rows[0].value), source: "Base cloud synchronisée" };
           }
         }
       }
     } catch {
-      // poursuit vers le repli JSON local
+      // poursuit vers le repli local
     }
 
-    // 3. Repli automatique sur /data/results_all.json
+    // 3. Repli automatique sur les données locales
     const resp = await fetch("/data/results_all.json");
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    return { data: await resp.json(), source: "Données embarquées (/data/results_all.json)" };
+    return { data: await resp.json(), source: "Référentiel intégré" };
   }
 
   async function initDynamicFigures() {
@@ -568,13 +568,13 @@
       return;
     }
 
-    if (ovSrc) ovSrc.innerHTML = `Source : <strong style="color:#6ee7b7;">${esc(sourceLabel)}</strong>`;
-    if (evalSrc) evalSrc.innerHTML = `Source active : <strong style="color:#6ee7b7;">${esc(sourceLabel)}</strong> — aucune image statique : chaque graphique est généré dynamiquement en SVG et s'adapte aux filtres ci-dessous.`;
+    if (ovSrc) ovSrc.innerHTML = `<span style="color:#6ee7b7;">● ${esc(sourceLabel)}</span>`;
+    if (evalSrc) evalSrc.innerHTML = `<span style="color:#6ee7b7;">● ${esc(sourceLabel)}</span> — utilisez les filtres ci-dessous pour comparer dynamiquement les jeux de données et les plis de validation croisée.`;
 
     const renderCard = (f, activeDs, activeKs) => `
-      <div style="background:#161b26;border:1px solid #2b3447;border-radius:8px;padding:0.65rem;display:flex;flex-direction:column;gap:0.45rem;">
+      <div style="background:#161b26;border:1px solid #2b3447;border-radius:10px;padding:0.7rem;display:flex;flex-direction:column;gap:0.45rem;">
         <div style="font-weight:600;font-size:0.86rem;color:#e2e8f0;">${esc(f.label)}</div>
-        <div style="background:#ffffff;border-radius:6px;padding:0.25rem;">${renderFigureSVG(f.id, res, activeDs, activeKs)}</div>
+        <div style="background:#ffffff;border-radius:6px;padding:0.2rem;">${renderFigureSVG(f.id, res, activeDs, activeKs)}</div>
         <div class="muted" style="font-size:0.79rem;line-height:1.38;">${esc(f.desc)}</div>
       </div>
     `;

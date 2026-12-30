@@ -362,19 +362,19 @@ function renderDashboard(alerts, runs) {
   });
 
   const mitreItems = Array.from(byMitre.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([label, value]) => ({ label, value }));
-  renderHorizontalBarChart("chart-mitre", "Techniques MITRE ATT&CK détectées (Supabase)", mitreItems);
+  renderHorizontalBarChart("chart-mitre", "Techniques MITRE ATT&CK observées", mitreItems);
 
   const srcItems = Array.from(bySrc.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([label, value]) => ({ label, value }));
-  renderHorizontalBarChart("chart-sources", "Top sources / IP attaquantes (Supabase)", srcItems);
+  renderHorizontalBarChart("chart-sources", "Principales sources et adresses IP", srcItems);
 
   const confItems = Array.from(confBuckets.entries()).map(([label, value]) => ({ label, value }));
-  renderVerticalBarChart("chart-confidence", "Distribution des scores de confiance (Supabase)", "Alertes", confItems, () => "#0284c7");
+  renderVerticalBarChart("chart-confidence", "Indice de confiance des détections", "Alertes", confItems, () => "#0284c7");
 
   const runItems = runs.slice(0, 8).reverse().map((r, i) => ({
     label: `#${r.id || i + 1} ${String(r.source_name || "").slice(0, 11)}`,
     value: Number(r.detections_count || 0)
   }));
-  renderVerticalBarChart("chart-runs", "Détections par session d'analyse (Supabase)", "Détections", runItems, () => "#059669", true);
+  renderVerticalBarChart("chart-runs", "Activité des sessions d'analyse", "Détections", runItems, () => "#059669", true);
 
   // Dernières alertes (15)
   const recentTbody = document.getElementById("recent-tbody");

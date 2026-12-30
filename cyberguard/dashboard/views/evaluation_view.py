@@ -338,8 +338,8 @@ def render_evaluation_view() -> None:
                     st.dataframe(pd.read_csv(fp), use_container_width=True, hide_index=True)
 
         st.divider()
-        st.markdown("### Galerie Interactive des 19 Figures Codées en Direct (Matplotlib adaptatif aux données)")
-        render_scientific_figures_gallery(key_prefix="eval_hal_figs", default_view="Plein écran (1 figure)")
+        st.markdown("### Analyses interactives — Validation croisée, Convergence & Matrices de confusion")
+        render_scientific_figures_gallery(key_prefix="eval_hal_figs", default_view="Vue détaillée (1 graphique)")
 
     with tab_soc:
         _render_soc_briefing(sel_model, rep, art.get("per_class_df"), art.get("conf_mat_df"), art.get("comparison_df"))

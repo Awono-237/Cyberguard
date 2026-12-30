@@ -224,8 +224,8 @@ SCIENTIFIC_FIGURES_CATALOG: list[FigureEntry] = [
         "category": "Benchmark Global",
         "dataset": None,
         "explanation": (
-            "Synthèse finale ACC / DR / FAR calculée en direct depuis results_all.json : CyberGuard Hybride bat "
-            "le CNN-LSTM seul sur tous les benchmarks et dépasse Halbouni (2022) sur CIC-IDS2017 et WSN-DS."
+            "Synthèse finale ACC / DR / FAR sur les trois jeux de données de référence : l'architecture hybride CyberGuard "
+            "surpasse le CNN-LSTM seul sur tous les benchmarks et dépasse la référence Halbouni (2022) sur CIC-IDS2017 et WSN-DS."
         ),
     },
 ]
@@ -287,8 +287,7 @@ def load_halbouni_results_with_source(
                 sb = SupabaseStorage(cfg.supabase.url, cfg.supabase.key, timeout_s=6.0)
                 sb_data = sb.load_scientific_results()
                 if sb_data:
-                    host = cfg.supabase.url.split("//")[-1]
-                    src = f"Supabase ({host})"
+                    src = "Base cloud synchronisée"
                     _RESULTS_CACHE.update({"ts": now, "data": sb_data, "source": src})
                     return sb_data, src
         except Exception:
@@ -297,7 +296,7 @@ def load_halbouni_results_with_source(
     if json_path.exists():
         with open(json_path, "r", encoding="utf-8") as f:
             local_data = json.load(f)
-        src = f"Fichier local ({json_path.as_posix()})"
+        src = "Référentiel local"
         _RESULTS_CACHE.update({"ts": now, "data": local_data, "source": src})
         return local_data, src
     return None, "Aucune source disponible"
@@ -768,37 +767,36 @@ def build_scientific_figure(
 def render_scientific_figures_gallery(
     *,
     key_prefix: str,
-    default_view: str = "Plein écran (1 figure)",
+    default_view: str = "Vue détaillée (1 graphique)",
 ) -> None:
-    """Affiche les 19 figures codées dynamiquement en Matplotlib (données Supabase en priorité)."""
+    """Affiche les 19 graphiques scientifiques interactifs (adaptatifs aux données et filtres)."""
     import streamlit as st
+    from cyberguard.dashboard.interactive_charts import render_interactive_scientific_figure
 
-    res, data_src = load_halbouni_results_with_source()
+    res, _data_src = load_halbouni_results_with_source()
     if not res:
-        st.warning("Aucune donnée scientifique disponible (ni dans Supabase ni dans `reports/halbouni_hybrid/results_all.json`).")
+        st.warning("Données d'évaluation scientifique temporairement indisponibles.")
         return
 
-    st.caption(f"Source des données des figures : **{data_src}**")
-
-    categories = ["Toutes les 19 figures"] + list(dict.fromkeys(e["category"] for e in SCIENTIFIC_FIGURES_CATALOG))
+    categories = ["Toutes les 19 analyses"] + list(dict.fromkeys(e["category"] for e in SCIENTIFIC_FIGURES_CATALOG))
     c_cat, c_ds, c_k, c_mode = st.columns([1.8, 1.8, 1.5, 1.4])
     sel_cat = c_cat.selectbox("Thématique", options=categories, key=f"{key_prefix}_cat")
     sel_ds = c_ds.multiselect(
-        "Datasets affichés (adaptation dynamique)",
+        "Jeux de données",
         options=DS_ORDER,
         default=DS_ORDER,
         format_func=lambda k: DS_LABELS[k],
         key=f"{key_prefix}_ds",
     ) or DS_ORDER
     sel_ks = c_k.multiselect(
-        "Plis K-Fold (K)",
+        "Validation croisée (K-Fold)",
         options=[2, 4, 6, 8, 10],
         default=[2, 4, 6, 8, 10],
         key=f"{key_prefix}_ks",
     ) or [2, 4, 6, 8, 10]
-    view_opts = ["Plein écran (1 figure)", "Grille (2 colonnes)"]
+    view_opts = ["Vue détaillée (1 graphique)", "Grille (2 colonnes)"]
     sel_view = c_mode.radio(
-        "Mode",
+        "Affichage",
         options=view_opts,
         index=0 if default_view == view_opts[0] else 1,
         horizontal=True,
@@ -807,29 +805,27 @@ def render_scientific_figures_gallery(
 
     filtered = [
         e for e in SCIENTIFIC_FIGURES_CATALOG
-        if (sel_cat == "Toutes les 19 figures" or e["category"] == sel_cat)
+        if (sel_cat == "Toutes les 19 analyses" or e["category"] == sel_cat)
         and (e["dataset"] is None or e["dataset"] in sel_ds)
     ]
 
     if not filtered:
-        st.info("Aucune figure ne correspond aux filtres sélectionnés.")
+        st.info("Aucune analyse ne correspond aux filtres sélectionnés.")
         return
 
     if sel_view == view_opts[0]:
         titles = [e["title"] for e in filtered]
         sel_title = st.selectbox(
-            f"Sélectionner une figure codée ({len(filtered)} disponible(s))",
+            f"Sélectionner une analyse ({len(filtered)} disponible(s))",
             options=titles,
-            index=len(titles) - 1 if sel_cat == "Toutes les 19 figures" else 0,
+            index=len(titles) - 1 if sel_cat == "Toutes les 19 analyses" else 0,
             key=f"{key_prefix}_single",
         )
         entry = next(e for e in filtered if e["title"] == sel_title)
         with st.container(border=True):
             st.markdown(f"#### {entry['title']}")
-            fig = build_scientific_figure(entry["id"], res, datasets=sel_ds, k_values=sel_ks, dpi=135)
-            st.pyplot(fig, use_container_width=True)
-            plt.close(fig)
-            st.info(f"**Analyse & Interprétation :** {entry['explanation']}")
+            render_interactive_scientific_figure(entry["id"], res, datasets=sel_ds, k_values=sel_ks)
+            st.info(f"**Analyse :** {entry['explanation']}")
     else:
         for i in range(0, len(filtered), 2):
             cols = st.columns(2)
@@ -837,7 +833,5 @@ def render_scientific_figures_gallery(
                 with cols[col_idx]:
                     with st.container(border=True):
                         st.markdown(f"**{entry['title']}**")
-                        fig = build_scientific_figure(entry["id"], res, datasets=sel_ds, k_values=sel_ks, dpi=105)
-                        st.pyplot(fig, use_container_width=True)
-                        plt.close(fig)
-                        st.caption(f"**Explication :** {entry['explanation']}")
+                        render_interactive_scientific_figure(entry["id"], res, datasets=sel_ds, k_values=sel_ks)
+                        st.caption(entry["explanation"])

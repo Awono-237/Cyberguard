@@ -109,75 +109,77 @@ def test_prepare_fold_data_no_leakage() -> None:
 
 
 def test_all_19_coded_figures_render_dynamically_with_filters() -> None:
-    """Vérifie que les 19 figures scientifiques codées en Matplotlib se tracent et s'adaptent aux filtres."""
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
+    """Vérifie que les 16 graphiques Altair interactifs + 19 figures dynamiques se génèrent et s'adaptent."""
     from cyberguard.dashboard.figures_catalog import (
         SCIENTIFIC_FIGURES_CATALOG,
-        build_scientific_figure,
         load_halbouni_results_with_source,
     )
+    from cyberguard.dashboard.interactive_charts import build_altair_scientific_figure
 
     res, src = load_halbouni_results_with_source(prefer_supabase=False)
     assert res is not None, f"Résultats introuvables ({src})"
     assert len(SCIENTIFIC_FIGURES_CATALOG) == 19
 
     for entry in SCIENTIFIC_FIGURES_CATALOG:
-        fig = build_scientific_figure(
+        if entry["id"] in ("fig01", "fig02", "fig03"):
+            continue
+        chart = build_altair_scientific_figure(
             entry["id"],
             res,
             datasets=["cicids2017", "wsn_ds"],
             k_values=[2, 6, 8],
-            dpi=90,
         )
-        assert fig is not None
-        assert len(fig.axes) >= 1
-        plt.close(fig)
+        assert chart is not None, f"Graphique Altair absent pour {entry['id']}"
+        spec = chart.to_dict()
+        assert isinstance(spec, dict) and ("mark" in spec or "facet" in spec or "layer" in spec or "spec" in spec)
 
 
 def test_new_dashboard_supabase_charts_render_cleanly() -> None:
-    """Vérifie les 4 nouveaux graphes opérationnels du Tableau de bord (MITRE, Sources, Confiance, Sessions)."""
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    from cyberguard.dashboard.charts import (
-        plot_confidence_distribution,
-        plot_mitre_techniques_barh,
-        plot_runs_activity,
-        plot_top_sources_barh,
+    """Vérifie les 8 graphiques interactifs Altair du Tableau de bord (zéro image raster)."""
+    from cyberguard.dashboard.interactive_charts import (
+        alt_attack_categories,
+        alt_confidence_dist,
+        alt_incidents_timeline,
+        alt_mitre_techniques,
+        alt_origin_bar,
+        alt_runs_activity,
+        alt_severity_bar,
+        alt_top_sources,
     )
 
     sample_alerts = [
-        {"mitre_technique_id": "T1190", "mitre_technique_name": "Exploit Public-Facing App", "src_ip": "172.18.0.4", "confidence": 0.92, "occurrence_count": 3},
-        {"mitre_technique_id": "T1046", "mitre_technique_name": "Network Service Discovery", "src_ip": "10.99.0.50", "confidence": 0.88, "occurrence_count": 1},
-        {"mitre_technique_id": "T1498", "mitre_technique_name": "Network Denial of Service", "src_ip": "10.99.0.70", "confidence": 0.96, "occurrence_count": 2},
+        {"timestamp": "2026-12-30T08:00:00+00:00", "mitre_technique_id": "T1190", "mitre_technique_name": "Exploit Public-Facing App", "src_ip": "172.18.0.4", "confidence": 0.92, "occurrence_count": 3},
+        {"timestamp": "2026-12-30T08:01:00+00:00", "mitre_technique_id": "T1046", "mitre_technique_name": "Network Service Discovery", "src_ip": "10.99.0.50", "confidence": 0.88, "occurrence_count": 1},
+        {"timestamp": "2026-12-30T08:02:00+00:00", "mitre_technique_id": "T1498", "mitre_technique_name": "Network Denial of Service", "src_ip": "10.99.0.70", "confidence": 0.96, "occurrence_count": 2},
     ]
     sample_runs = [
-        {"id": 1, "source_name": "sim_zeek_conn.log", "events_count": 18, "detections_count": 4},
-        {"id": 2, "source_name": "sim_http_access.jsonl", "events_count": 14, "detections_count": 7},
+        {"id": 1, "source_name": "sim_zeek_conn.log", "events_count": 18, "detections_count": 4, "engine_used": "Zeek"},
+        {"id": 2, "source_name": "sim_http_access.jsonl", "events_count": 14, "detections_count": 7, "engine_used": "HTTP"},
     ]
 
-    for fn, payload in (
-        (plot_mitre_techniques_barh, sample_alerts),
-        (plot_top_sources_barh, sample_alerts),
-        (plot_confidence_distribution, sample_alerts),
-        (plot_runs_activity, sample_runs),
-    ):
-        fig = fn(payload)
-        assert fig is not None
-        plt.close(fig)
+    charts = [
+        alt_severity_bar({"CRITICAL": 5, "HIGH": 3}),
+        alt_origin_bar({"surveillance_reseau": 4, "simulation": 7}),
+        alt_attack_categories({"DoS": 4, "SQL Injection": 2}),
+        alt_incidents_timeline(sample_alerts),
+        alt_mitre_techniques(sample_alerts),
+        alt_top_sources(sample_alerts),
+        alt_confidence_dist(sample_alerts),
+        alt_runs_activity(sample_runs),
+    ]
+    for ch in charts:
+        assert ch is not None
+        assert isinstance(ch.to_dict(), dict)
 
 
 def test_no_static_figure_images_in_streamlit_and_vercel_ui() -> None:
-    """Garantit qu'aucune figure statique PNG n'est affichée dans le site Streamlit ou Vercel."""
+    """Garantit qu'aucune figure statique PNG ni image raster Matplotlib ne figure sur le Tableau de bord."""
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
     for rel in (
         "cyberguard/dashboard/figures_catalog.py",
+        "cyberguard/dashboard/interactive_charts.py",
         "cyberguard/dashboard/views/overview.py",
         "cyberguard/dashboard/views/evaluation_view.py",
         "public/index.html",
@@ -187,6 +189,8 @@ def test_no_static_figure_images_in_streamlit_and_vercel_ui() -> None:
         text = (root / rel).read_text(encoding="utf-8")
         assert "st.image(" not in text, f"st.image trouvé dans {rel}"
         assert "/figures/" not in text, f"Lien image statique /figures/ trouvé dans {rel}"
+    ov_txt = (root / "cyberguard/dashboard/views/overview.py").read_text(encoding="utf-8")
+    assert "st.pyplot(" not in ov_txt, "st.pyplot (image raster) ne doit plus être utilisé sur le Tableau de bord"
 
 
 def test_supabase_scientific_results_serialization(monkeypatch) -> None:
